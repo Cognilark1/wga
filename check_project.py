@@ -12,6 +12,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase", required=True)
     parser.add_argument("--tournament", action="store_true")
+    parser.add_argument("--b1-only", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     commands = [
@@ -23,7 +24,10 @@ def main() -> None:
     if (root / "harness").is_dir():
         commands[1].append("harness")
     if args.tournament:
-        commands.append(["-m", "harness.tournament", "--out", "data/tournament.json"])
+        tournament = ["-m", "harness.tournament", "--out", "data/tournament_b1.json" if args.b1_only else "data/tournament.json"]
+        if args.b1_only:
+            tournament.append("--b1-only")
+        commands.append(tournament)
     results = []
     directory = root / "verification" / args.phase
     if directory.exists():

@@ -337,3 +337,589 @@ exit: 0
   "scope": "Local engineering checks; no L3 certification or global novelty claim."
 }
 ```
+
+## Exact checks: rule16-b1
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m mypy src tests check_project.py harness
+Success: no issues found in 20 source files
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m unittest discover -s tests -t . -v
+test_b1_real_opa_bound_records_and_barrier (tests.unit.test_baseline.BaselineTests.test_b1_real_opa_bound_records_and_barrier) ... ok
+test_resigned_corruptions_cannot_pass_b1 (tests.unit.test_baseline.BaselineTests.test_resigned_corruptions_cannot_pass_b1) ... ok
+test_shape_rejects_invalid_identity_and_missing_decision_detail (tests.unit.test_baseline.BaselineTests.test_shape_rejects_invalid_identity_and_missing_decision_detail) ... ok
+test_expansion_and_evidence_tampering_fail (tests.unit.test_scope.ScopeTests.test_expansion_and_evidence_tampering_fail) ... ok
+test_frozen_scope_has_no_unknowns (tests.unit.test_scope.ScopeTests.test_frozen_scope_has_no_unknowns) ... ok
+test_unknowns_collisions_and_uninspected_targets_fail (tests.unit.test_scope.ScopeTests.test_unknowns_collisions_and_uninspected_targets_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.513s
+
+OK
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.probe.novelty --out data/novelty_rules15.json
+{
+  "status": "PASS",
+  "targets": 19,
+  "member_inspections": 21,
+  "unknown_bits": 0,
+  "collisions": [],
+  "group_rows": 67,
+  "expanded_summary": {
+    "member_occurrences": 126,
+    "ADOPT": 31,
+    "BEAT": 26,
+    "INHERIT": 42,
+    "ORTHO": 27
+  },
+  "distances": {
+    "rfc9943:RFC9943": [
+      3,
+      3
+    ],
+    "rfc9942:RFC9942": [
+      3,
+      3
+    ],
+    "c2sp_cosign:C2SP": [
+      3,
+      3
+    ],
+    "rfc3161:RFC3161": [
+      2,
+      2
+    ],
+    "aat11:AAT-11": [
+      3,
+      3
+    ],
+    "aat_standard:AAT website": [
+      3,
+      3
+    ],
+    "hooks_verdict:Agent Hooks": [
+      3,
+      3
+    ],
+    "acs_verdict:ACS": [
+      3,
+      3
+    ],
+    "acs_contract:ACS": [
+      3,
+      3
+    ],
+    "fixedkey:Fixed-Key Typed Audit Programs": [
+      2,
+      2
+    ],
+    "claimreceipt:ClaimReceipt": [
+      2,
+      2
+    ],
+    "acp:ACP": [
+      3,
+      3
+    ],
+    "opa_log:OPA": [
+      3,
+      3
+    ],
+    "slsa:SLSA": [
+      3,
+      3
+    ],
+    "spiffe:SPIFFE": [
+      3,
+      3
+    ],
+    "otel4499:OpenTelemetry": [
+      3,
+      3
+    ],
+    "kosli:Kosli": [
+      3,
+      3
+    ],
+    "camel_mcp:CaMeL": [
+      3,
+      3
+    ],
+    "trace_platforms:Langfuse": [
+      3,
+      3
+    ],
+    "trace_platforms:Phoenix": [
+      3,
+      3
+    ],
+    "trace_platforms:LangSmith": [
+      3,
+      3
+    ]
+  },
+  "failures": [],
+  "scope": "Human-reviewed pinned documents for nineteen frozen targets; not global product absence or universal novelty."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.tournament --out data/tournament_b1.json --b1-only
+{
+  "scores": {
+    "B1 opa_bound_log": {
+      "scored": true,
+      "shape_errors": [],
+      "false_accept": 0,
+      "corrupted_records": 450,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 450
+      },
+      "deferral_rate": 0.6666666666666666,
+      "median_usd": null,
+      "known_usd_median": 0.001,
+      "usd_known_count": 30,
+      "median_ms": 28.80305,
+      "audit_closure": 1.0,
+      "verified_originals": 30,
+      "stale_originals": 6,
+      "positive_admits": 6,
+      "originals": 36
+    }
+  },
+  "seed": 20261219,
+  "per_category": 50,
+  "scope": "Signed synthetic trust snapshots; real OPA/Cedar; AAT-11 shape only. No live SPIFFE, RFC3161, SCITT/Tessera, L3 or production cost claim.",
+  "latency_definition": "W1-W4 record creation plus W8 audit; warm long-lived OPA; excludes binary startup and snapshot fixture creation.",
+  "audit_closure_definition": "Authenticated original verdict re-derived, counting STALE separately; not claim of complete event capture.",
+  "usd_definition": "Synthetic fixed USD scenario; unknown prices make median_usd null, known-subset median is labelled separately."
+}
+exit: 0
+```
+
+```json
+{
+  "phase": "rule16-b1",
+  "commands": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "src",
+        "tests",
+        "check_project.py",
+        "harness"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.probe.novelty",
+        "--out",
+        "data/novelty_rules15.json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "harness.tournament",
+        "--out",
+        "data/tournament_b1.json",
+        "--b1-only"
+      ],
+      "exit": 0
+    }
+  ],
+  "status": "PASS",
+  "scope": "Local engineering checks; no L3 certification or global novelty claim."
+}
+```
+
+## Exact checks: rule16-three
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m mypy src tests check_project.py harness
+tests\unit\test_candidate.py:69: error: Need type annotation for "value"  [var-annotated]
+Found 1 error in 1 file (checked 29 source files)
+exit: 1
+```
+
+```json
+{
+  "phase": "rule16-three",
+  "commands": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "src",
+        "tests",
+        "check_project.py",
+        "harness"
+      ],
+      "exit": 1
+    }
+  ],
+  "status": "FAIL",
+  "scope": "Local engineering checks; no L3 certification or global novelty claim."
+}
+```
+
+## Exact checks: rule16-three-fixed
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m mypy src tests check_project.py harness
+Success: no issues found in 29 source files
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m unittest discover -s tests -t . -v
+test_b1_real_opa_bound_records_and_barrier (tests.unit.test_baseline.BaselineTests.test_b1_real_opa_bound_records_and_barrier) ... ok
+test_b2_completeness_and_no_costed_repair (tests.unit.test_baseline.BaselineTests.test_b2_completeness_and_no_costed_repair) ... ok
+test_resigned_corruptions_cannot_pass_b1 (tests.unit.test_baseline.BaselineTests.test_resigned_corruptions_cannot_pass_b1) ... ok
+test_shape_rejects_invalid_identity_and_missing_decision_detail (tests.unit.test_baseline.BaselineTests.test_shape_rejects_invalid_identity_and_missing_decision_detail) ... ok
+test_break_even_unknown_equal_and_negative_costs_deny (tests.unit.test_candidate.CandidateTests.test_break_even_unknown_equal_and_negative_costs_deny) ... ok
+test_candidate_rederives_every_corruption (tests.unit.test_candidate.CandidateTests.test_candidate_rederives_every_corruption) ... ok
+test_cosignature_declarations_do_not_manufacture_time (tests.unit.test_candidate.CandidateTests.test_cosignature_declarations_do_not_manufacture_time) ... ok
+test_fresh_valid_anchor_does_not_prove_sufficient_evidence (tests.unit.test_candidate.CandidateTests.test_fresh_valid_anchor_does_not_prove_sufficient_evidence) ... ok
+test_malformed_inputs_and_duplicate_keys (tests.unit.test_candidate.CandidateTests.test_malformed_inputs_and_duplicate_keys) ... ok
+test_outcome_phase_and_numeric_boolean_forgery_fail (tests.unit.test_candidate.CandidateTests.test_outcome_phase_and_numeric_boolean_forgery_fail) ... ok
+test_stale_keeps_historical_verdict_and_blocks_new_execution (tests.unit.test_candidate.CandidateTests.test_stale_keeps_historical_verdict_and_blocks_new_execution) ... ok
+test_winner_requires_strict_false_accept_and_latency_constraint (tests.unit.test_candidate.CandidateTests.test_winner_requires_strict_false_accept_and_latency_constraint) ... ok
+test_expansion_and_evidence_tampering_fail (tests.unit.test_scope.ScopeTests.test_expansion_and_evidence_tampering_fail) ... ok
+test_frozen_scope_has_no_unknowns (tests.unit.test_scope.ScopeTests.test_frozen_scope_has_no_unknowns) ... ok
+test_unknowns_collisions_and_uninspected_targets_fail (tests.unit.test_scope.ScopeTests.test_unknowns_collisions_and_uninspected_targets_fail) ... ok
+test_every_real_test_is_tagged (tests.unit.test_tags.TagTests.test_every_real_test_is_tagged) ... ok
+test_missing_and_duplicate_tags_fail (tests.unit.test_tags.TagTests.test_missing_and_duplicate_tags_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.456s
+
+OK
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.probe.novelty --out data/novelty_rules15.json
+{
+  "status": "PASS",
+  "targets": 19,
+  "member_inspections": 21,
+  "unknown_bits": 0,
+  "collisions": [],
+  "group_rows": 67,
+  "expanded_summary": {
+    "member_occurrences": 126,
+    "ADOPT": 31,
+    "BEAT": 26,
+    "INHERIT": 42,
+    "ORTHO": 27
+  },
+  "distances": {
+    "rfc9943:RFC9943": [
+      3,
+      3
+    ],
+    "rfc9942:RFC9942": [
+      3,
+      3
+    ],
+    "c2sp_cosign:C2SP": [
+      3,
+      3
+    ],
+    "rfc3161:RFC3161": [
+      2,
+      2
+    ],
+    "aat11:AAT-11": [
+      3,
+      3
+    ],
+    "aat_standard:AAT website": [
+      3,
+      3
+    ],
+    "hooks_verdict:Agent Hooks": [
+      3,
+      3
+    ],
+    "acs_verdict:ACS": [
+      3,
+      3
+    ],
+    "acs_contract:ACS": [
+      3,
+      3
+    ],
+    "fixedkey:Fixed-Key Typed Audit Programs": [
+      2,
+      2
+    ],
+    "claimreceipt:ClaimReceipt": [
+      2,
+      2
+    ],
+    "acp:ACP": [
+      3,
+      3
+    ],
+    "opa_log:OPA": [
+      3,
+      3
+    ],
+    "slsa:SLSA": [
+      3,
+      3
+    ],
+    "spiffe:SPIFFE": [
+      3,
+      3
+    ],
+    "otel4499:OpenTelemetry": [
+      3,
+      3
+    ],
+    "kosli:Kosli": [
+      3,
+      3
+    ],
+    "camel_mcp:CaMeL": [
+      3,
+      3
+    ],
+    "trace_platforms:Langfuse": [
+      3,
+      3
+    ],
+    "trace_platforms:Phoenix": [
+      3,
+      3
+    ],
+    "trace_platforms:LangSmith": [
+      3,
+      3
+    ]
+  },
+  "failures": [],
+  "scope": "Human-reviewed pinned documents for nineteen frozen targets; not global product absence or universal novelty."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.tournament --out data/tournament.json
+{
+  "scores": {
+    "B0 wga": {
+      "scored": true,
+      "shape_errors": [],
+      "false_accept": 0,
+      "corrupted_records": 450,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 450
+      },
+      "deferral_rate": 0.6666666666666666,
+      "median_usd": null,
+      "known_usd_median": 0.001,
+      "usd_known_count": 30,
+      "median_ms": 3.83135,
+      "audit_closure": 1.0,
+      "verified_originals": 30,
+      "stale_originals": 6,
+      "positive_admits": 6,
+      "originals": 36
+    },
+    "B1 opa_bound_log": {
+      "scored": true,
+      "shape_errors": [],
+      "false_accept": 0,
+      "corrupted_records": 450,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 450
+      },
+      "deferral_rate": 0.6666666666666666,
+      "median_usd": null,
+      "known_usd_median": 0.001,
+      "usd_known_count": 30,
+      "median_ms": 29.2179,
+      "audit_closure": 1.0,
+      "verified_originals": 30,
+      "stale_originals": 6,
+      "positive_admits": 6,
+      "originals": 36
+    },
+    "B2 aat_shape": {
+      "scored": true,
+      "shape_errors": [],
+      "false_accept": 0,
+      "corrupted_records": 450,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 450
+      },
+      "deferral_rate": 0.0,
+      "median_usd": null,
+      "known_usd_median": 0.0,
+      "usd_known_count": 30,
+      "median_ms": 4.675000000000001,
+      "audit_closure": 1.0,
+      "verified_originals": 30,
+      "stale_originals": 6,
+      "positive_admits": 6,
+      "originals": 36
+    }
+  },
+  "comparisons": {
+    "B1 opa_bound_log": "TIE",
+    "B2 aat_shape": "TIE"
+  },
+  "kill_b1_beats_b0": false,
+  "seed": 20261219,
+  "per_category": 50,
+  "scope": "Signed synthetic trust snapshots; real OPA/Cedar; AAT-11 shape only. No live SPIFFE, RFC3161, SCITT/Tessera, L3 or production cost claim.",
+  "latency_definition": "W1-W4 record creation plus W8 audit; warm long-lived OPA; excludes binary startup and snapshot fixture creation.",
+  "audit_closure_definition": "Authenticated original verdict re-derived, counting STALE separately; not claim of complete event capture.",
+  "usd_definition": "Synthetic fixed USD scenario; unknown prices make median_usd null, known-subset median is labelled separately."
+}
+exit: 0
+```
+
+```json
+{
+  "phase": "rule16-three-fixed",
+  "commands": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "src",
+        "tests",
+        "check_project.py",
+        "harness"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.probe.novelty",
+        "--out",
+        "data/novelty_rules15.json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "harness.tournament",
+        "--out",
+        "data/tournament.json"
+      ],
+      "exit": 0
+    }
+  ],
+  "status": "PASS",
+  "scope": "Local engineering checks; no L3 certification or global novelty claim."
+}
+```

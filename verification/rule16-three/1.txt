@@ -1,0 +1,2 @@
+tests\unit\test_candidate.py:69: error: Need type annotation for "value"  [var-annotated]
+Found 1 error in 1 file (checked 29 source files)
