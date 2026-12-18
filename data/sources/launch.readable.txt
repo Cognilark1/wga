@@ -1,0 +1,207 @@
+[2611.35172] When, Which, and What to Fork: The Launch-Policy Design Space for LLM Agents
+Skip to main content
+Search
+Submit
+Donate
+Log in
+Search arXiv
+Press Enter to search ·
+Advanced search
+Computer Science > Distributed, Parallel, and Cluster Computing
+arXiv:2611.35172
+(cs)
+[Submitted on 25 Nov 2026]
+Title:
+When, Which, and What to Fork: The Launch-Policy Design Space for LLM Agents
+Authors:
+Zirui Wang
+,
+Mohamed M. Kassem
+,
+Adam Barker
+View a PDF of the paper titled When, Which, and What to Fork: The Launch-Policy Design Space for LLM Agents, by Zirui Wang and 2 other authors
+View PDF
+HTML (experimental)
+Abstract:
+Agents built on LLMs are becoming a major workload for inference-serving systems. Because a single attempt often fails, operators run many replicas of the same agent on each task. Each replica, however, is a stateful stream whose context grows over time. When many such streams share an engine, they can exhaust its fixed KV-cache memory and hit the memory wall: the entire batch slows down.
+We argue that the missing control layer lies at the client: when to start each agent and from what state. We propose a launch policy that paces admission by running leaders first, publishes milestones from their trajectories as checkpoints, and then releases followers by forking from selected checkpoints. On SWE-bench Verified, across more than 200 graded runs, we compare our leader-follower policy with fixed-window launches under the same live-concurrency cap. On our main task, for batches of 64 agents, even when fixed-window uses its fastest tested concurrency cap of 26, our policy reduces batch completion time by 20% and yields 1.36 times the solves per lane-hour, with similar mean resolve rates. For a larger batch of 128 agents with a concurrency cap of 32, switching to our policy reduces completion time by 37% and yields 1.7 times the solves per lane-hour. These gains come from the complete policy, and the comparisons do not isolate the contributions of checkpoint inheritance and selection. Everything runs client-side on an unmodified engine.
+Comments:
+7 pages, 4 figures. Presented at the ACM Symposium on Cloud Computing (SoCC 2026), Singapore
+Subjects:
+Distributed, Parallel, and Cluster Computing (cs.DC)
+Cite as:
+arXiv:2611.35172
+[cs.DC]
+(or
+arXiv:2611.35172v1
+[cs.DC]
+for this version)
+https://doi.org/10.48550/arXiv.2611.35172
+Focus to learn more
+arXiv-issued DOI via DataCite (pending registration)
+Related DOI
+:
+https://doi.org/10.1145/3828161.3857903
+Focus to learn more
+DOI(s) linking to related resources
+Submission history
+From: Zirui Wang [
+view email
+]
+[v1]
+Wed, 25 Nov 2026 20:04:24 UTC (249 KB)
+Full-text links:
+Access Paper:
+View a PDF of the paper titled When, Which, and What to Fork: The Launch-Policy Design Space for LLM Agents, by Zirui Wang and 2 other authors
+View PDF
+HTML (experimental)
+TeX Source
+view license
+Additional Features
+Audio Summary
+Current browse context:
+cs.DC
+< prev
+|
+next >
+new
+|
+recent
+|
+2026-11
+Change to browse by:
+cs
+References & Citations
+SciX
+Google Scholar
+Semantic Scholar
+export BibTeX citation
+Loading...
+BibTeX formatted citation
+×
+loading...
+Data provided by:
+Bookmark
+Bibliographic Tools
+Bibliographic and Citation Tools
+Bibliographic Explorer Toggle
+Bibliographic Explorer
+(
+What is the Explorer?
+)
+Connected Papers Toggle
+Connected Papers
+(
+What is Connected Papers?
+)
+Litmaps Toggle
+Litmaps
+(
+What is Litmaps?
+)
+scite.ai Toggle
+scite Smart Citations
+(
+What are Smart Citations?
+)
+Code, Data, Media
+Code, Data and Media Associated with this Article
+alphaXiv Toggle
+alphaXiv
+(
+What is alphaXiv?
+)
+Links to Code Toggle
+CatalyzeX Code Finder for Papers
+(
+What is CatalyzeX?
+)
+DagsHub Toggle
+DagsHub
+(
+What is DagsHub?
+)
+GotitPub Toggle
+Gotit.pub
+(
+What is GotitPub?
+)
+Huggingface Toggle
+Hugging Face
+(
+What is Huggingface?
+)
+ScienceCast Toggle
+ScienceCast
+(
+What is ScienceCast?
+)
+Demos
+Demos
+Replicate Toggle
+Replicate
+(
+What is Replicate?
+)
+Spaces Toggle
+Hugging Face Spaces
+(
+What is Spaces?
+)
+Spaces Toggle
+TXYZ.AI
+(
+What is TXYZ.AI?
+)
+Related Papers
+Recommenders and Search Tools
+Link to Influence Flower
+Influence Flower
+(
+What are Influence Flowers?
+)
+Core recommender toggle
+CORE Recommender
+(
+What is CORE?
+)
+Author
+Venue
+Institution
+Topic
+About arXivLabs
+arXivLabs: experimental projects with community collaborators
+arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+Have an idea for a project that will add value for arXiv's community?
+Learn more about arXivLabs
+.
+Which authors of this paper are endorsers?
+|
+Disable MathJax
+(
+What is MathJax?
+)
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)
