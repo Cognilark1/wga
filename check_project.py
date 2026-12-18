@@ -28,6 +28,12 @@ def main() -> None:
         if args.b1_only:
             tournament.append("--b1-only")
         commands.append(tournament)
+    if (root / "WRITEUP.md").is_file():
+        commands.insert(2, ["-m", "wga.writeup"])
+    if (root / "claims/claims.yaml").is_file():
+        commands.append(["-m", "wga.docs_gate"])
+    if (root / "harness/xseries.py").is_file():
+        commands.append(["-m", "harness.xseries"])
     results = []
     directory = root / "verification" / args.phase
     if directory.exists():

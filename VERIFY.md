@@ -11,16 +11,18 @@ An authoritative normative source can still be `SINGLE_SOURCE`. This does not
 make it unreliable; it does prevent its use in WRITEUP under the requested rule.
 Compound claims take the weakest necessary component's status.
 
-`used_in` lists actual downstream use, including design documents. No WRITEUP
-exists, and no SINGLE_SOURCE or RECALL_ONLY fact has been used in one.
+`used_in` lists actual downstream use, including design documents. The Rule18
+WRITEUP uses corroborated F01/F03 and locally tested claims. SINGLE_SOURCE and
+RECALL_ONLY findings stay outside WRITEUP; historical prerequisite failures are
+retained in RESULTS.
 Statements labelled CONTRADICTED are retained here as rejected inputs; only
 their corrected alternatives can enter later documents.
 
 | fact_id | claim / corrected finding | sources[] | status | used_in |
 | --- | --- | --- | --- | --- |
-| F01 | Consistent authenticated history does not itself establish sufficiency of payload evidence. RFC 9943 §3 defines non-equivocation and §9.2 separates statement accuracy; ClaimReceipt's abstract distinguishes sufficiency and coverage from generic hash-linked logs. | rfc9943, claimreceipt | CONFIRMED_2PLUS | TERMINOLOGY, ATTACKS |
+| F01 | Consistent authenticated history does not itself establish sufficiency of payload evidence. RFC 9943 §3 defines non-equivocation and §9.2 separates statement accuracy; ClaimReceipt's abstract distinguishes sufficiency and coverage from generic hash-linked logs. | rfc9943, claimreceipt | CONFIRMED_2PLUS | TERMINOLOGY, ATTACKS, WRITEUP |
 | F02 | A SCITT transparency receipt is a COSE object; a WGA DR is payload, not that receipt. RFC 9943 §§3,6,7 and RFC 9942 define the wire boundary. The RFCs share originators, so this is one independent source group. | rfc9943, rfc9942 | SINGLE_SOURCE | TERMINOLOGY |
-| F03 | A consistency cosignature alone does not supply trusted wall-clock evidence. Timestamped checkpoint and timestamp-free subtree cosignatures differ; RFC 3161 separately requires a trustworthy time source and token verification. | c2sp_cosign, c2sp_checkpoint, rfc3161 | CONFIRMED_2PLUS | TERMINOLOGY, ATTACKS |
+| F03 | A consistency cosignature alone does not supply trusted wall-clock evidence. Timestamped checkpoint and timestamp-free subtree cosignatures differ; RFC 3161 separately requires a trustworthy time source and token verification. | c2sp_cosign, c2sp_checkpoint, rfc3161 | CONFIRMED_2PLUS | TERMINOLOGY, ATTACKS, WRITEUP |
 | F04 | C2SP identifies cosigners as checkpoint/subtree signers; its witnesses are consistency-checking cosigners. WGA's evidence-item meaning must be distinguished. | c2sp_cosign, c2sp_checkpoint, c2sp_policy | SINGLE_SOURCE | TERMINOLOGY |
 | F05 | RFC 3161 §2.1 requires a trustworthy time source; §2.2 requires checking token fields, signature and requested imprint. It proves a time bound on a datum, not execution or truth of its content. | rfc3161 | SINGLE_SOURCE | TERMINOLOGY, ATTACKS |
 | F06 | AAT-11 is dated 21 November 2026. §3.1 mandatory fields, §3.2 signature/external_timestamp, §7.3 decision details are pinned. AAT trust levels classify identity/authentication, not WGA conformance. | aat11 | SINGLE_SOURCE | TERMINOLOGY |
@@ -47,13 +49,14 @@ their corrected alternatives can enter later documents.
 
 ## Pending source work
 
-1. Find independent evidence for the July19 lab-alert date, or remove the mandated
-   opening fact through an explicit scope change; its public repetition is not
-   independent corroboration.
+1. Rule18 removed the July19-derived interval from WRITEUP; the scoped historical
+   result remains in RESULTS as SINGLE_SOURCE. Independent corroboration is still
+   required before that interval can return to WRITEUP.
 2. Obtain primary RTS25/CAT text and pin exact versions before using any threshold.
 3. Resolve “Chen et al.” and the actual Actions-with-Receipts identifier.
-4. Inspect complete current manifests/procedures for each scored matrix row;
-   missing pages/keywords cannot support an operational absence claim.
+4. Rule15 inspected nineteen pinned document targets. The remaining rows carry
+   exclusion reasons and unknown operational bits; missing pages/keywords cannot
+   establish global absence or deployment capability.
 5. Pin implementable, licensed upstream Cedar/OPA, TSA, COSE/SCITT and ledger
    adapters with positive/negative official vectors before compatibility claims.
 
@@ -62,5 +65,6 @@ their corrected alternatives can enter later documents.
 HTTP200 from the guessed Sigsum GitLab raw path redirected to a sign-in page;
 it is not usable protocol evidence. HTTP202 ELI/CELEX bodies were WAF/empty,
 not legal text. Failed candidates are recorded, not silently dropped.
-README/SPEC/WRITEUP and execution code have not been created because their
-claim/test and source gates have not yet been satisfied.
+The earlier pre-build failure is historical. Rules15-18 add the bounded local
+tournament, README/SPEC/WRITEUP claim checks and X1-X8 fixtures. These do not
+establish full L3, production standard compatibility, X9 or second-machine audit.

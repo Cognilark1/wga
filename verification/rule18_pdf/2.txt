@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\code\wga\src\wga\writeup.py", line 74, in <module>
+    print(json.dumps(render(Path.cwd()), indent=2))
+                     ^^^^^^^^^^^^^^^^^^
+  File "D:\code\wga\src\wga\writeup.py", line 59, in render
+    pages = PdfReader(pdf).pages
+            ^^^^^^^^^^^^^^
+  File "D:\code\wga\.venv\Lib\site-packages\pypdf\_reader.py", line 131, in __init__
+    self._initialize_stream(stream)
+  File "D:\code\wga\.venv\Lib\site-packages\pypdf\_reader.py", line 150, in _initialize_stream
+    with open(stream, "rb") as fh:
+         ^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\code\\wga\\data\\WRITEUP.pdf'

@@ -14,6 +14,9 @@ dependencies = [
   "cedarpy==4.12.2",
 ]
 
+[project.optional-dependencies]
+documents = ["Markdown==3.10.2", "pypdf==6.4.2"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
@@ -27,5 +30,5 @@ select = ["E4", "E7", "E9", "F"]
 python_version = "3.12"
 strict = true
 [[tool.mypy.overrides]]
-module = ["cedarpy", "rfc8785"]
+module = ["cedarpy", "rfc8785", "markdown"]
 ignore_missing_imports = true

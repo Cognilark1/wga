@@ -1,4 +1,28 @@
-# Pre-build source gate — FAIL
+# Current engineering check — FAIL (Rule18 PDF)
+
+User Rule13: "Gate fails -> GATE_FAIL.md with the cause and stop."
+
+Command: `.venv/Scripts/python.exe check_project.py --phase rule18_pdf`.
+Exact command outputs and the FAIL report are pasted in RESULTS.md and retained
+under verification/rule18_pdf/. Ruff and strict mypy exited0. The PDF renderer
+exited1 with FileNotFoundError because Edge's launcher returned before its child
+finished writing data/WRITEUP.pdf. The artifact subsequently appeared and a
+read-only inspection counted four pages; this does not make the failed renderer
+or the unrun remaining checks PASS.
+
+Required correction: wait for the owned PDF writer's completed output before
+reading it, then rerun all changed checks under a fresh verification phase.
+No correction or rerun follows this failure. Rule19 is NOT_RUN. The Rule18
+opening and retained historical interval are prepared; current acceptance is
+incomplete. No L3 or production compatibility result is claimed.
+
+# Historical pre-build source gate — FAIL
+
+Historical result retained. Rule18 removes the required SINGLE_SOURCE opening,
+and Rule15 replaces the all-row absence gate with nineteen scoped inspections.
+The old stop is superseded by the user's Rules15-19 authorization; current
+engineering checks are recorded separately in RESULTS. This does not promote
+the old run to PASS or establish L3 conformance.
 
 Command: the exact PowerShell/Python here-string in RESULTS.md.
 Observed process exit:1. Machine-readable result: data/prebuild_gate.json.
