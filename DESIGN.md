@@ -22,8 +22,11 @@ Analytical counterexample, not a measured revenue claim: let conditional
 wrong-admit loss be1000 USD, probability of a wrong admit0.001, settlement cost10
 USD and expected rework0 USD. The supplied comparison `1000 > 10 + 0` is true,
 while expected admit loss is1 USD and settlement costs10 USD. Add a zero-cost
-DENY alternative and deferral is even less attractive. The original “iff” is
-false. The safety gate still forbids an incomplete ADMIT.
+DENY alternative and deferral is even less attractive. If `wrong_admit_cost`
+already means expected cost, the probability example does not apply, but the
+zero-cost DENY alternative still defeats universal dominance:1000>10 remains
+true while0<10. The original “iff” lacks both a cost definition and a comparison
+with DENY. The safety gate still forbids an incomplete ADMIT.
 
 Define a versioned economic snapshot with:
 

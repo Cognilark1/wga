@@ -41,7 +41,7 @@ it does not decide whether a payload's evidence set is sufficient.
 Completeness is orthogonal to non-equivocation. Its guarantees depend on the
 transparency service, verifiers and trust model, not a bare field name. [F01]
 
-Adoption target: RFC 9943 Sections 5 and 7, with an RFC 9942 COSE transparency
+Adoption target: RFC 9943 Sections 5, 6 and 7, with an RFC 9942 COSE transparency
 receipt and the selected receipt profile. No SCITT wire compatibility is claimed
 until known-good official vectors and corrupted vectors pass. Issuer signatures,
 transparency-service signatures, inclusion proofs and trust roots are separate
