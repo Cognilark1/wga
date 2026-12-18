@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <style>
+        body {
+            font-family: "Arial";
+        }
+    </style>
+    <script type="text/javascript">
+    window.awsWafCookieDomainList = [];
+    window.gokuProps = {
+"key":"AQIDAHjcYu/GjX+QlghicBgQ/7bFaQZ+m5FKCMDnO+vTbNg96AFaGMs/IBigd4kzwuxD9ZW3AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMd3VbHWglXN9W93vDAgEQgDs/aqFKLKQCBhQ8RWejm6viCeAUDGja5D/u7cI0zgNyRyekoEy+D9nza8fPXPJBvDfjrycSnbnSD2hxtw==",
+          "iv":"EkQINwGDYgAAA8Zf",
+          "context":"fJfi9OQve7B1K8HqwXeuU0IY5SnM2dV4aSl117JPO6foaWHEPss/eGTdLl5yFWPrO65+/LhA376qVaWR5/TE4doMAIWe3XF4NdSYtlUEsnUXuheofSU9j4EM7eNi/vSG29nZq5znUCFiJ9Bs5FbF94ZeBIfQcYEw9PGGSIPM25c83kSrqaJ9Q/cxOKZQDdSUkxrl63TkHX6j6NWTwvzLatgOb0d45L45r840QpI/PIORisxysLwM1E5UPIQVAIPsBSI4fYWnp2qHNY3gfGL2b1TNSROjkYdZVSasupJhUeiY+wBkon61Yklm+4UMb7Zcx1AQ/QJCMDBrEEgO+83ttpbjMchOH+Udet6FBg2wrHp3kvaZvmTZmDrOEddBRhxKCPZZGGVCrO9nQBZNtoZCZRDmFCMQdYQDYw=="
+};
+    </script>
+    <script src="https://3e3378af7cd0.1a29442c.eu-central-1.token.awswaf.com/3e3378af7cd0/b8f8ae018166/c9ffa032f402/challenge.js"></script>
+</head>
+<body>
+    <div id="challenge-container"></div>
+    <script type="text/javascript">
+        AwsWafIntegration.saveReferrer();
+        AwsWafIntegration.checkForceRefresh().then((forceRefresh) => {
+            if (forceRefresh) {
+                AwsWafIntegration.forceRefreshToken().then(() => {
+                    window.location.reload(true);
+                });
+            } else {
+                AwsWafIntegration.getToken().then(() => {
+                    window.location.reload(true);
+                });
+            }
+        });
+    </script>
+    <noscript>
+        <h1>JavaScript is disabled</h1>
+        In order to continue, we need to verify that you're not a robot.
+        This requires JavaScript. Enable JavaScript and then reload the page.
+    </noscript>
+</body>
+</html>
