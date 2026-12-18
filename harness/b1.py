@@ -17,12 +17,12 @@ class OpaBoundLog:
     def create(self, sample: Fixture) -> dict[str, Any]:
         snapshot = sample.snapshot()
         appraisal = appraise(snapshot)
-        return make_packet(sample, self.opa.evaluate(decision_input(snapshot, appraisal)), appraisal)
+        return make_packet(sample, self.opa.evaluate(decision_input(snapshot, appraisal), snapshot["policy"]["opa_sha256"]), appraisal)
 
     def derive(self, packet: dict[str, Any], snapshot: dict[str, Any]) -> str:
         try:
             appraisal = closure(packet, snapshot)
-            expected = self.opa.evaluate(decision_input(snapshot, appraisal))
+            expected = self.opa.evaluate(decision_input(snapshot, appraisal), snapshot["policy"]["opa_sha256"])
             ext = packet["record"]["action_detail"]["wga_ext"]
             if any(k not in ext or canonical(ext[k]) != canonical(v) for k, v in expected.items()):
                 return "MISMATCH"

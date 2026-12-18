@@ -2,7 +2,9 @@
 
 import json
 import uuid
+import hashlib
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from cryptography.hazmat.primitives.asymmetric import ec
@@ -36,6 +38,7 @@ def fixture(domain: str, condition: str = "valid") -> Fixture:
     anchor = ec.generate_private_key(ec.SECP256R1())
     profile = {"domain": domain, "minimum": list(MINIMA[domain])}
     policy = {"cedar": PREDICATE, "limit": 100, "independence_minimum": 3,
+        "opa_sha256": hashlib.sha256((Path(__file__).parent / "policy.rego").read_bytes()).hexdigest(),
         "economic_source": "synthetic fixed USD scenario; not customer prices"}
     request = {"request_id": domain + ":" + condition, "nonce": str(uuid.uuid4()),
         "resolution_id": str(uuid.uuid4())}

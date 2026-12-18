@@ -17,6 +17,7 @@ class Opa:
         self.root = root
         self.process: subprocess.Popen[bytes] | None = None
         self.url = ""
+        self.policy_sha256 = hashlib.sha256((root / "harness/policy.rego").read_bytes()).hexdigest()
 
     def __enter__(self) -> "Opa":
         pin = json.loads((self.root / "data/opa_binary.json").read_text(encoding="utf-8"))
@@ -44,7 +45,9 @@ class Opa:
         self.__exit__(None, None, None)
         raise TimeoutError("OPA health deadline")
 
-    def evaluate(self, value: dict[str, Any]) -> dict[str, Any]:
+    def evaluate(self, value: dict[str, Any], expected_policy_sha256: str) -> dict[str, Any]:
+        if expected_policy_sha256 != self.policy_sha256:
+            raise ValueError("snapshot selects a different OPA policy")
         request = urllib.request.Request(self.url + "/v1/data/wga/result",
             data=json.dumps({"input": value}).encode(), headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(request, timeout=5) as response:

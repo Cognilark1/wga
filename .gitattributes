@@ -1,3 +1,8 @@
 *.md text eol=lf
 *.json text eol=lf
+*.py text eol=lf
+*.rego text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+verification/** -text
 data/sources/** -text
