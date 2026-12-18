@@ -1,0 +1,26 @@
+{
+  "source_hashes_checked": 36,
+  "source_hash_mismatches": [],
+  "fetch_attempts": 44,
+  "usable_http200": 31,
+  "matrix": {
+    "rows": 67,
+    "families": 10,
+    "ADOPT": 19,
+    "BEAT": 15,
+    "INHERIT": 21,
+    "ORTHO": 12
+  },
+  "unknown_operational_rows": 67,
+  "opening_fact_status": "SINGLE_SOURCE",
+  "TLC": "unrun: no tla2tools",
+  "TLC_search_scope": "No command on PATH; no jar in wga. Broad workspace scan cancelled without claiming an exhaustive search.",
+  "X1_X9": "NOT_RUN",
+  "L0_L3": "NOT_RUN",
+  "novelty": "NOT_RUN: unresolved inputs",
+  "prebuild_gate": "FAIL",
+  "causes": [
+    "F17: required -3.0-day WRITEUP opening remains SINGLE_SOURCE; Rule0 forbids it.",
+    "NOVELTY: operational booleans remain unknown in 67 reviewed rows; unknown is not false."
+  ]
+}

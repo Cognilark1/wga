@@ -1,0 +1,4807 @@
+Fixed-Key Typed Audit Programs for Reinterpretation-Resistant, Post-Seal Claim-Local Auditing of Sealed QA Tool-Agent Traces
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1
+Introduction
+The claim-local audit gap.
+Sealed diagnostic closure under post-seal selection.
+2
+Related Work
+Typed programs and authenticated queries.
+Runtime traces and all-path dependencies.
+Authenticated records versus compiled audit views.
+3
+Typed Audit Programs and Closure Compilation
+3.1
+Problem and contract
+3.2
+Claim-emission and observation binding
+3.3
+Protected hierarchical commitments
+3.4
+Untrusted post-seal closure compilation
+Dependency soundness.
+Sufficiency.
+Association necessity under reduced views.
+Integrity checks and semantic checks.
+Trust boundary.
+4
+Experiments
+4.1
+Experimental setup
+Joint-binding results.
+Strong joint-record comparison.
+Coverage commitment.
+4.2
+Compiler correctness and disclosure boundary
+Alternative dependency mechanisms.
+Limitations.
+5
+Conclusion
+References
+A
+Task and Method Details
+A.1
+Notation and task definition
+A.2
+Receipt schema and canonical serialization
+A.3
+Claim-local proof schema and verification
+Implemented event-level byte and tree contract.
+Verification order and reason codes.
+Ambiguous text and selective disclosure.
+Hierarchical opening schema.
+Predicate dependency examples.
+A.4
+Signed typed audit-program catalog
+Core language and dependency rules.
+Read-set resolution.
+Signed interpretation.
+Closure compliance and schema evolution.
+Pre-materialized runtime-trace baseline.
+Producer-asserted and re-executed post-seal traces.
+Static effect over-approximation.
+Implemented manual-readset evidence.
+Trusted code and cross-language conformance.
+Assumption-level manual comparison.
+A.5
+Association guarantees and audit lifecycle
+Hierarchical selective verification.
+Full algorithm and lifecycle.
+Algorithmic summary.
+A.6
+Verifier predicate and edge cases
+A.7
+Threat model, guarantees, and non-goals
+Information and scope boundaries.
+Full limitations.
+Trust and root anchoring.
+Source-attested observations.
+A.8
+Objective and cost accounting
+B
+Data and Evaluation Protocols
+B.1
+Dataset splits, provenance, and locked-test controls
+Split construction and locked-test controls.
+B.2
+Policy variants, routes, and parse-completeness gate
+B.3
+Metric definitions and uncertainty
+Support endpoint names.
+B.4
+Automated semantic reference checkers and annotation export
+B.5
+Extractor-relative partition and output-level coverage
+Matched model-backed agent protocol.
+Dynamic document and access-control protocol.
+C
+Implementation and Baselines
+C.1
+Executable properties and verifier implementation
+Verifier implementation contract.
+C.2
+Baseline and control contracts
+C.3
+Strong joint-record baselines
+Method-to-packet definitions.
+Cross-language conformance.
+C.4
+Conflict-aware support contract
+Runtime and resource accounting.
+D
+Additional Results and Analysis
+Semantic and policy application scope.
+D.1
+Claim-emission and transplant audit
+Illustrative temporal substitution.
+D.2
+Alternative dependency mechanisms and malicious packet producers
+Malicious packet producers.
+Signed-AST repetition.
+D.2.1
+Value-dependent witness pointers and evidence counts
+D.3
+Batched audits and property ablation
+Property-necessity ablation.
+D.4
+Semantic evidence and agent evaluation
+Detailed versus generic feedback.
+Factorial ablation of audit and decision mechanisms.
+Audit-only behavioral non-interference.
+E
+Additional Bounded and Cached Evaluations
+E.1
+Authenticated caching and bounded verification
+Bounded dynamic evidence-count prototype.
+Independent primitive reference semantics.
+Program-derived proofs and verifiable queries.
+Witnesses on natural question populations.
+License: arXiv.org perpetual non-exclusive license
+arXiv:2610.00327v3 [cs.CR] 06 Dec 2026
+Fixed-Key Typed Audit Programs for Reinterpretation-Resistant, Post-Seal Claim-Local Auditing of Sealed QA Tool-Agent Traces
+Miaobo Hu
+Affiliation:
+School of Artificial Intelligence, University of Chinese Academy of Sciences, Beijing, China
+Affiliation:
+Institute of Information Engineering, Chinese Academy of Sciences, Beijing, China
+*
+Corresponding author:
+humiaobo@iie.ac.cn
+Shuhao Hu
+Affiliation:
+Institute of Information Engineering, Chinese Academy of Sciences, Beijing, China
+*
+Corresponding author:
+humiaobo@iie.ac.cn
+Xiaobo Guo
+Affiliation:
+Institute of Information Engineering, Chinese Academy of Sciences, Beijing, China
+*
+Corresponding author:
+humiaobo@iie.ac.cn
+Xin Wang
+Affiliation:
+Institute of Information Engineering, Chinese Academy of Sciences, Beijing, China
+*
+Corresponding author:
+humiaobo@iie.ac.cn
+Bokun Wang
+Affiliation:
+Institute of Information Engineering, Chinese Academy of Sciences, Beijing, China
+*
+Corresponding author:
+humiaobo@iie.ac.cn
+Yina Sa
+Affiliation:
+Institute of Information Engineering, Chinese Academy of Sciences, Beijing, China
+*
+Corresponding author:
+humiaobo@iie.ac.cn
+Daren Zha
+Affiliation:
+Institute of Information Engineering, Chinese Academy of Sciences, Beijing, China
+*
+Corresponding author:
+humiaobo@iie.ac.cn
+Abstract
+After a tool-agent run is sealed, an auditor may select claims and diagnostics, and an untrusted post-seal compiler must open exactly the authenticated inputs that those diagnostics read. We study this sealed diagnostic closure for six static fixed-key/fixed-count diagnostics on extractor-recognized claim spans selected from sealed HotpotQA tool-agent traces.
+Our Typed Audit Predicate Language (TAPL) and Audit-Closure Compiler (ACC) place evaluation and dependencies in one signed program. An independent verifier therefore recomputes the selected closure from the authenticated program and rejects any missing or unexplained object. Manual-readset ACC also distrusts the post-seal compiler, yet it assumes that its separate read-set specification agrees with its evaluator; placing both in one program removes that assumption.
+Our proofs rest on trusted recorder/catalog/verifier, primitive-footprint, SHA-256, and Ed25519 assumptions. Under these assumptions, we prove that supported selections under one independently pinned tuple of run, root, manifest, key, and catalog yield rejection or full-record diagnostic equivalence without trusting the post-seal compiler. They also resist reinterpretation by a later catalog.
+On 18,432 constructed query–schema cells that reuse sealed outputs, TAPL-ACC and updated Manual ACC both matched the full-record diagnostic tuple on every cell, and neither accepted an omission in 8,240 applicable tests. On 600 paired HotpotQA cases with Qwen3-4B, detailed rather than generic feedback yielded 194 versus 181 correct answers with citation support:
++
+2.17
++2.17
+percentage points (95% CI
+[
+0.00
+,
+4.67
+]
+[0.00,4.67]
+). Neither the prespecified three-point gain nor a lower bound above zero was met, leaving equivalence unsettled. These results concern structural verification, not a demonstrated gain in answer quality.
+1
+Introduction
+Tool-using language agents pair language policies with external retrieval, databases, APIs, and action tools
+[
+31
+,
+34
+,
+27
+]
+. Auditing these systems requires linking each exact emitted substring to its authenticated emission position, the policy-visible observations available before it, and the corresponding source version and access state. Benchmarks score task completion or attack resistance
+[
+34
+,
+6
+]
+, whereas attributed-generation evaluators score citation support
+[
+8
+,
+17
+]
+. When a run is sealed before an auditor chooses claims and diagnostics, a post-seal packet compiler may omit a dependency, disclose unrelated authenticated material, or apply a later interpretation. We study this interface for six static fixed-key/fixed-count diagnostics on extractor-recognized spans selected from sealed QA tool-agent traces under one pinned context. We trust the runner and observation logger until sealing and keep evaluator labels outside the online state; post-seal compilation and transport remain untrusted.
+The claim-local audit gap.
+Claim and execution provenance record different relations
+[
+8
+,
+26
+]
+. A citation identifies a source span without establishing that it was observed before claim emission. An ordered log authenticates calls and observations without identifying which exact answer substring each observation supports
+[
+24
+,
+6
+]
+. A mapped signed record binds both, but maintains predicate logic, read sets, diagnostics, and schema migration rules separately. Can a verifier derive the exact authenticated inputs that a selected diagnostic requires under the run’s sealed interpretation?
+Sealed diagnostic closure under post-seal selection.
+One signed TAPL AST specifies evaluation, localization, diagnostics, and dependencies. ACC derives the selected closure, and an independent verifier recomputes it to check exact object equality. Production queries use fixed read sets, literal keys, and constant counts; outside this fixed grammar, a bounded count evaluator and a separate witness-count packet profile are tested in Appendix
+E
+. Capability-scoped access excludes reflection, arbitrary I/O, mutation, and unbounded recursion. Both TAPL-ACC and manual-readset ACC distrust the post-seal compiler. Manual ACC, however, assumes that its hand-written read set agrees with its evaluator, whereas TAPL derives both from the authenticated AST (Table
+S6
+).
+Main Contributions.
+•
+Program-derived sealed diagnostic closure.
+We formulate post-seal selection of claims and diagnostics as sealed diagnostic closure. One signed TAPL program defines both evaluation and dependencies, so the verifier derives the closure from the program instead of relying on a separately maintained read set. We prove dependency soundness and adversarial-compiler equivalence (Theorems
+1
+–
+2
+) as well as pinned-seal resistance to reinterpretation (Corollary
+1
+).
+•
+Closure under controlled schema changes.
+Updated Manual ACC and TAPL-ACC reproduce the same diagnostic tuples and reject all tested omissions, while the stale template accepts 24.47% of applicable omissions (Table
+2
+). The two updated methods differ in how the read set is specified, not in detection accuracy.
+•
+Joint claim–evidence binding.
+The joint contract detects every tested substitution across all three construction-seed suites. A source-informed second implementation agrees on the shared fixtures. Neither check tests semantic support.
+2
+Related Work
+Tool-use environments and reasoning and feedback methods evaluate or guide agent actions
+[
+22
+,
+34
+,
+13
+,
+6
+,
+31
+,
+23
+,
+14
+]
+; receipts add evidence references and event order for independent inspection.
+Figure 1
+:
+Post-seal audit architecture for sealed diagnostic closure. Untrusted ACC compiles the opening and the verifier recomputes required inputs under the pinned root; shown selections and verdict codes are schematic.
+Attribution and factual-support evaluators measure citation quality, atomic-fact support, hallucination, and retrieval-grounded answer quality
+[
+8
+,
+17
+,
+28
+,
+25
+,
+20
+,
+21
+,
+7
+]
+. They complement our deterministic receipt checks because a structurally valid receipt can attach a semantically insufficient span.
+The integrity primitives most relevant to receipts come from data provenance and software supply-chain systems. Database provenance models where-provenance, W3C PROV standardizes entity, activity, and agent records, Merkle trees commit to ordered content, Certificate Transparency exposes append-only log proofs, and in-toto binds software supply-chain steps to signed layouts
+[
+1
+,
+2
+,
+26
+,
+15
+,
+11
+,
+24
+]
+. C2PA specifies signed assertions and content bindings for media provenance
+[
+3
+]
+. In our setting, a replayable receipt binds each claim to its evidence spans and execution trace; sealed typed audit programs query those bindings without exposing offline labels to the policy. Table
+S12
+separates these mechanisms, and Appendix
+S12
+decomposes the joint contract.
+Typed programs and authenticated queries.
+Proof-carrying code checks untrusted code against a safety policy
+[
+19
+]
+, JFlow typing constrains information flow
+[
+18
+]
+, and authenticated indexes verify outsourced query answers and freshness
+[
+12
+]
+. TAPL applies this separation of policy, restricted access, and authenticated answers to claim-local records, where dependencies cover evaluation and diagnostics under catalog-relative semantics. For supported diagnostics selected after sealing, the verifier derives exact authenticated objects from the sealed program without trusting the post-seal compiler or a separate read set (Theorem
+2
+; Table
+S12
+). We combine these interfaces while separating their assumptions: TAPL couples evaluation and closure in an authenticated AST and yields conditional guarantees.
+Runtime traces and all-path dependencies.
+Pre-materialized runtime traces can be exact for queries enumerated before sealing, but they require record-specific storage and trusted trace generation. An auditor cannot independently check producer-asserted post-seal traces for omissions; verifier re-execution checks for missing reads, though it need not enforce an exact supplied-object set. Static all-path analysis can remain complete while opening infeasible branches, pointer targets, or bounded elements. Table
+S2
+states these distinctions under the controls in Appendix
+A.4
+.
+Authenticated records versus compiled audit views.
+Complete signed records and mapped records authenticate claim–event associations. In the fixed-query comparison, an ideal per-query template matches Manual ACC’s objects and bytes, whereas TAPL-ACC also carries the signed program (Table
+2
+). In a separate opening protocol, a hierarchical mapped record matches the field/chunk opening by construction (Table
+S15
+). TAPL couples evaluation, dependencies, localization, and diagnostic order in one signed program while post-seal compilation stays untrusted. Table
+S17
+compares openings under matched trust anchors.
+3
+Typed Audit Programs and Closure Compilation
+The method separates signed interpretation, the logical inputs required on one record, and the authenticated packet encoding. We measure disclosure in disclosed bytes; because low-entropy text and metadata remain guessable, privacy requires a separate threat model (see Appendix
+A.7
+for terms). Table
+S1
+lists the signed, selectively opened, verdict, and container roles of the audit objects.
+Figure
+1
+summarizes record construction and selective offline audit. A trusted runner records events and seals the extractor partition, claim witnesses, record, schema, and catalog without ground-truth labels before any claim or query is selected. Auditors then select supported claims and programs, and untrusted ACC compiles the opening. The independent verifier recomputes the selected inputs, diagnostics, and authentication ancestors under the pinned root, rejecting missing or extra objects. Both TAPL-ACC and Manual ACC distrust the post-seal compiler; TAPL derives the read set from the signed program, whereas Manual ACC trusts a separate pre-seal read-set catalog. The claim selection and verdict codes in Figure
+1
+are schematic rather than measured outcomes. Our fixed-key, fixed-count tests cover six queries on constructed cells that reuse sealed outputs; a separate evaluator scores semantic support, and Tier 1 source attestation runs in a local emulator. For one independently pinned tuple of run, root, manifest, key, and catalog, packets cannot substitute a later catalog (Corollary
+1
+); new semantics require a new seal. Split views under different pinned tuples and entirely omitted runs remain possible. Suppose
+e
+0
+e_{0}
+exposes a source span,
+e
+1
+e_{1}
+emits claim
+c
+c
+, and
+e
+2
+e_{2}
+exposes a newer version: the temporal query authenticates indices and requires
+0
+<
+1
+0<1
+. New version and access predicates add signed catalog fields; stale temporal templates omit them, maximal templates include unrelated data, and an ideal dependency template matches manual ACC. The verifier rejects dropped dependencies and unused authenticated extras (Table
+S21
+).
+3.1
+Problem and contract
+Let an execution instance be
+x
+=
+(
+q
+,
+𝒟
+,
+≺
+,
+B
+)
+x=(q,\mathcal{D},\prec,B)
+, where
+q
+q
+is the request,
+𝒟
+\mathcal{D}
+is the available source state,
+≺
+\prec
+is the declared observation order, and
+B
+B
+is the step and token limit. A policy produces an ordered event sequence
+E
+=
+(
+e
+0
+,
+…
+,
+e
+T
+−
+1
+)
+E=(e_{0},\ldots,e_{T-1})
+and an answer
+a
+a
+. Evaluator-only labels
+y
+y
+remain outside the online state and are joined only after persistence, bundle replay, and execution rerun.
+Let
+η
+\eta
+be a frozen extractor recorded in the manifest. Its ordered answer partition is
+𝒫
+η
+​
+(
+a
+)
+=
+(
+(
+,
+,
+,
+,
+,
+)
+)
+r
+=
+1
+R
+,
+z
+r
+∈
+{
+𝖢
+,
+𝖭
+,
+𝖴
+}
+.
+\mathcal{P}_{\eta}(a)=((u_{r},v_{r},z_{r}))_{r=1}^{R},\quad z_{r}\in\{\mathsf{C},\mathsf{N},\mathsf{U}\}.
+The half-open spans are disjoint, contiguous, and cover
+[
+0
+,
+|
+a
+|
+)
+[0,|a|)
+. The types denote CLAIM, NONCLAIM, and UNRESOLVED_CLAIM. Every identified factual span receives a stable ID, while any span without admissible witnesses remains unresolved. Let
+R
+P
+R_{P}
+commit to indexed partition leaves,
+R
+O
+R_{O}
+to ordered answer chunks, and
+R
+A
+=
+H
+⁡
+(
+δ
+A
+​
+‖
+R
+O
+‖
+​
+R
+P
+​
+‖
+H
+⁡
+(
+J
+⁡
+(
+η
+)
+)
+‖
+​
+enc
+⁡
+(
+|
+a
+|
+)
+)
+.
+R_{A}=H(\delta_{A}\|R_{O}\|R_{P}\|H(J(\eta))\|\operatorname{enc}(|a|)).
+The full-answer coverage pass checks exact reconstruction, partition continuity, and one-to-one mapping of CLAIM spans to claim leaves; unresolved spans remain explicit. Local receipts authenticate this sealed coverage result through
+R
+A
+R_{A}
+(the measured implementation binds the whole partition object with one header digest; Appendix
+A.3
+). Checking global coverage reads the complete answer and partition once, whereas a local proof alone supplies membership. Completeness is relative to
+η
+\eta
+; human semantic recall requires separate annotation.
+The auditable object is a claim-local association with explicit observation witnesses. For claim
+c
+i
+c_{i}
+, its emission anchor is
+ρ
+i
+=
+(
+j
+i
+,
+f
+i
+,
+u
+i
+,
+v
+i
+,
+h
+i
+)
+\rho_{i}=(j_{i},f_{i},u_{i},v_{i},h_{i})
+with
+h
+i
+=
+H
+⁡
+(
+UTF8
+⁡
+(
+c
+i
+)
+)
+h_{i}=H(\operatorname{UTF8}(c_{i}))
+, where
+H
+H
+is SHA-256. Its ordered evidence set is
+W
+i
+=
+(
+ω
+i
+​
+1
+,
+…
+,
+ω
+i
+​
+m
+i
+)
+W_{i}=(\omega_{i1},\ldots,\omega_{im_{i}})
+, with
+ω
+i
+​
+ℓ
+=
+(
+k
+i
+​
+ℓ
+,
+d
+i
+​
+ℓ
+,
+s
+i
+​
+ℓ
+,
+o
+i
+​
+ℓ
+,
+h
+i
+​
+ℓ
+,
+w
+i
+​
+ℓ
+,
+ν
+i
+​
+ℓ
+,
+α
+i
+​
+ℓ
+)
+.
+\omega_{i\ell}=(k_{i\ell},d_{i\ell},s_{i\ell},o_{i\ell},h_{i\ell},w_{i\ell},\nu_{i\ell},\alpha_{i\ell}).
+Here
+k
+k
+indexes the policy-visible observation;
+d
+,
+s
+,
+o
+d,s,o
+identify the document, span, and half-open source interval;
+h
+,
+w
+h,w
+bind its UTF-8 content and witness quote; and
+ν
+,
+α
+\nu,\alpha
+bind version and access state. The manifest
+m
+m
+fixes the schema, extraction configuration, source snapshots, policy configuration, run identity, and query-catalog digest. The recorder selects the extractor before sealing, and auditors apply an allowlist of extractor and configuration digests. A new extractor creates a new interpretation and seal, while old records keep their original configuration. Maliciously assigning a factual span to NONCLAIM is a quality failure of the trusted extraction boundary.
+Definition 1
+(Diagnostic closure)
+For a sealed record
+V
+V
+, manifest
+m
+m
+, selected claims
+S
+S
+, and signed catalog programs
+Q
+Q
+, an opening is diagnostically closed when three conditions hold. (i) It contains every authenticated read used by the verdict, affected-claim set, and first-failure reason, including guards, pointer and count descriptors, executed branches, visited elements, and chunk bounds. (ii) It includes interpretation metadata and authentication ancestors. (iii) Its canonical object identities match the verifier’s independent derivation. The verifier rejects missing or unexplained objects. Closure is relative to sealed program semantics; catalog-policy adequacy is a separate assumption.
+3.2
+Claim-emission and observation binding
+For every receipt claim
+c
+i
+c_{i}
+, the recorder stores an emission anchor
+ρ
+i
+\rho_{i}
+and one witness per cited evidence item. The verifier reconstructs
+c
+^
+i
+=
+e
+j
+i
+[
+f
+i
+]
+[
+u
+i
+:
+v
+i
+]
+\widehat{c}_{i}=e_{j_{i}}[f_{i}][u_{i}:v_{i}]
+and requires
+c
+^
+i
+=
+c
+i
+\widehat{c}_{i}=c_{i}
+and
+H
+⁡
+(
+UTF8
+⁡
+(
+c
+^
+i
+)
+)
+=
+h
+i
+H(\operatorname{UTF8}(\widehat{c}_{i}))=h_{i}
+. Offsets count Unicode code points in Python strings, and the verifier fails closed on out-of-range anchors, undeclared fields, and hash mismatches. The frozen extractor maps CLAIM spans one-to-one to claim leaves and retains UNRESOLVED_CLAIM spans in the coverage output. Missing leaves, duplicate assignments, overlapping partition anchors, and answer–partition mismatches fail the full coverage pass; its result and extractor digest enter the signed manifest.
+For each witness,
+e
+k
+i
+​
+ℓ
+e_{k_{i\ell}}
+must be a typed, policy-visible observation with
+k
+i
+​
+ℓ
+<
+j
+i
+k_{i\ell}<j_{i}
+. Its document, span, offsets, quote, content hash, version, and access state must exactly match the witness and immutable source snapshot. Both event indices must authenticate under the same ordered root. This check witnesses prior availability in the log: the trusted recorder logged the cited observation as policy-visible, and the pinned root authenticates it as earlier than the emitted claim. Causal use and semantic sufficiency require separate evidence. A recorder can still attach an irrelevant earlier observation to a claim while satisfying these structural checks; the separate support evaluator determines whether the cited content supports the claim.
+3.3
+Protected hierarchical commitments
+Let
+J
+J
+be canonical JSON and
+enc
+\operatorname{enc}
+injective length-delimited encoding. Event
+e
+t
+e_{t}
+has typed metadata
+μ
+t
+\mu_{t}
+and schema-ordered fields
+(
+p
+t
+​
+r
+,
+v
+t
+​
+r
+)
+r
+=
+1
+F
+t
+(p_{tr},v_{tr})_{r=1}^{F_{t}}
+. Define
+b
+t
+​
+r
+\displaystyle b_{tr}
+=
+H
+⁡
+(
+δ
+F
+​
+‖
+enc
+⁡
+(
+t
+,
+r
+,
+p
+t
+​
+r
+)
+‖
+​
+H
+​
+(
+J
+⁡
+(
+v
+t
+​
+r
+)
+)
+)
+,
+\displaystyle=H(\delta_{F}\|\operatorname{enc}(t,r,p_{tr})\|H(J(v_{tr}))),
+R
+t
+F
+\displaystyle R_{t}^{F}
+=
+MerkleRoot
+⁡
+(
+b
+t
+​
+1
+,
+…
+,
+b
+t
+​
+F
+t
+)
+,
+\displaystyle=\operatorname{MerkleRoot}(b_{t1},\ldots,b_{tF_{t}}),
+g
+t
+\displaystyle g_{t}
+=
+H
+(
+δ
+E
+∥
+enc
+(
+t
+)
+∥
+H
+(
+J
+(
+μ
+t
+)
+)
+∥
+R
+t
+F
+)
+,
+\displaystyle=H(\delta_{E}\|\operatorname{enc}(t)\|H(J(\mu_{t}))\|R_{t}^{F}),
+R
+E
+\displaystyle R_{E}
+=
+MerkleRoot
+⁡
+(
+g
+0
+,
+…
+,
+g
+T
+−
+1
+)
+.
+\displaystyle=\operatorname{MerkleRoot}(g_{0},\ldots,g_{T-1}).
+Large source and output fields use ordered UTF-8 chunk trees; field leaves bind chunk roots, total lengths, and the manifest-fixed boundary rule. Span reconstruction opens every intersecting chunk, including boundary chunks. Indexed claim leaves bind
+(
+c
+i
+,
+ρ
+i
+,
+W
+i
+,
+R
+A
+)
+(c_{i},\rho_{i},W_{i},R_{A})
+under root
+R
+C
+R_{C}
+. The protected run commitment is
+D
+run
+\displaystyle D_{\mathrm{run}}
+=
+H
+⁡
+(
+δ
+R
+​
+‖
+R
+E
+‖
+​
+R
+C
+​
+‖
+R
+A
+‖
+​
+H
+m
+CLOSE
+\displaystyle=H(\delta_{R}\|R_{E}\|R_{C}\|R_{A}\|H_{m}
+∥
+enc
+(
+T
+,
+K
+)
+)
+,
+σ
+=
+𝖲𝗂𝗀𝗇
+s
+​
+k
+(
+D
+run
+)
+.
+\displaystyle\|\operatorname{enc}(T,K)),\qquad\sigma=\mathsf{Sign}_{sk}(D_{\mathrm{run}}).
+Domain-separated ordered nodes and signed sizes bind indices, multiplicity, and tree shape. The auditor obtains the expected run root and Ed25519 key independently. Appendix
+A.3
+distinguishes this hierarchy from the completed event-level implementation and defines full and local checks.
+3.4
+Untrusted post-seal closure compilation
+Before any query is selected, the recorder seals the schema, primitive semantics, canonical diagnostic order, and TAPL catalog with the run roots. The ACC instance, mutable bundle storage, proof server, and transport are then untrusted. Each catalog entry stores a program ID and version, a typed TAPL abstract syntax tree
+e
+p
+e_{p}
+, stable diagnostic labels, and a canonical digest. The same authenticated AST determines evaluation and dependency resolution; the verifier accepts no separately maintained read-set specification. New semantics, paths, reason-code rules, or chunk interpretations require a new catalog/schema commitment and seal. TAPL supports constants, typed field and chunk reads, equality and order tests, hashing and substring reconstruction, conditionals, bounded iteration over signed counts, and manifest-bounded pointer following with signed literal keys. Every record access uses a typed capability accessor; reflection, arbitrary I/O, mutation, dynamic loading, and general recursion are excluded. Diagnostics are program outputs, so their inputs follow the same access rules. The supported query classes are claim reconstruction, source binding, temporal precedence, version/access, replay identity, and full association.
+Typing derives a result type and an executable dependency plan,
+Γ
+⊢
+e
+p
+:
+τ
+p
+⊳
+Δ
+p
+,
+D
+i
+,
+p
+=
+Footprint
+⁡
+(
+Δ
+p
+,
+i
+,
+m
+,
+V
+)
+,
+\Gamma\vdash e_{p}:\tau_{p}\triangleright\Delta_{p},\qquad D_{i,p}=\operatorname{Footprint}(\Delta_{p};i,m,V),
+where
+V
+V
+is the sealed record and
+m
+m
+its manifest. The plan authenticates guards before resolving the executed branch. Pointer resolution includes the pointer, type, bounds, and target; chunk resolution includes span bounds and boundary descriptors. Bounded iteration includes its authenticated count and each visited element. Failure-branch, localization, and reason-code reads are included as well. The verifier fails closed on malformed types, unknown paths, invalid bounds, unresolved aliases, or disallowed cycles.
+For selected claims
+S
+S
+and pre-sealed predicate sets
+Q
+i
+Q_{i}
+, let
+𝒢
+\mathcal{G}
+be the signed authentication graph. The compiled object set is
+D
+S
+\displaystyle D_{S}
+=
+⋃
+i
+∈
+S
+⋃
+p
+∈
+Q
+i
+D
+i
+,
+p
+,
+\displaystyle=\bigcup_{i\in S}\bigcup_{p\in Q_{i}}D_{i,p},
+A
+S
+\displaystyle A_{S}
+=
+Anc
+𝒢
+⁡
+(
+D
+S
+)
+,
+\displaystyle=\operatorname{Anc}_{\mathcal{G}}(D_{S}),
+𝖳𝖠𝖯𝖫
+​
+-
+​
+𝖠𝖢𝖢
+​
+(
+S
+,
+Q
+)
+\displaystyle\mathsf{TAPL\text{-}ACC}(S,Q)
+=
+CanonDedup
+⁡
+(
+A
+S
+)
+.
+\displaystyle=\operatorname{CanonDedup}(A_{S}).
+Here
+Anc
+\operatorname{Anc}
+adds required paths and metadata; canonical identities consist of tree ID, authenticated index, typed field path, and chunk offset. The evaluator and dependency resolver derive from the same authenticated AST. Compilation authenticates the schema and catalog, resolves inputs, merges leaves and paths, deduplicates and sorts them, and checks closure. The verifier recomputes the plan from authenticated guards and pointers and requires exact equality of supplied object identities. Before predicate evaluation, the verifier rejects unexplained extra objects, stale digests, duplicate identities, and conflicting values. It rejects a missing required object at the exact-set check, or fails closed at the first missing capability read when a deleted descriptor hides that identity from the resolver. The manual-readset ACC baseline instead relies on separately specified dependencies. The TAPL protocol requires one noninteractive packet from the sealed record: it opens guard, pointer, and count descriptors before their targets, and the verifier resolves these in the same order from authenticated values. The implementation reads guards before the chosen branch and signed finite counts before all bounded elements; unit tests cover branch footprints and per-element bounded-all reads. ASTs are specialized to claim metadata before sealing, counts are signed constants, and follow is a restricted typed path/key resolver. None of the six evaluated queries has a dynamic pointer or count (Appendix
+A.4
+).
+Dependency soundness.
+Theorem 1
+(Program-derived diagnostic-closure soundness).
+For a well-typed TAPL program with deterministic capability-mediated primitives and manifest-bounded resolution, on a sealed record whose catalog programs passed sealing validation and whose sealed record descriptors are well-formed,
+Reads
+⁡
+(
+Eval
+⁡
+(
+e
+p
+,
+V
+)
+)
+⊆
+Footprint
+⁡
+(
+Δ
+p
+,
+i
+,
+m
+,
+V
+)
+.
+\operatorname{Reads}(\operatorname{Eval}(e_{p},V))\subseteq\operatorname{Footprint}(\Delta_{p};i,m,V).
+Evaluation returns the complete diagnostic tuple: verdict, affected-claim set, and first-failure reason. The footprint covers executed success and failure branches, pointer and count resolution, chunk selection, and localization; aggregation reads only per-program tuples, selected IDs, and required authenticated run context.
+The proof (Appendix
+A.5
+) proceeds by structural induction over the typing and footprint rules in Appendix
+A.4
+. Correct primitive footprints and adequate catalog policy remain assumptions. An independent six-primitive reference suite found zero differential, footprint, and metamorphic mismatches over 720 cases and zero misses over 2,400 negative-footprint tests; only canonical JSON and hash primitives are shared (Appendix
+E
+). This finite check complements the conditional proof. Production programs use literal keys and constant counts.
+The bounded count evaluator agrees with the reference on 384 records. In a separate packet profile, all 384 honest tuples agree and all 2,319 applicable altered packets are rejected. Neither test covers general dynamic programs (Appendix
+E
+).
+The fixed compiler sequence separates selection among pre-sealed predicates from verification. The packet carries selected claim and query IDs, schema and catalog digests, payloads, authentication paths, and the signed envelope; keys and expected roots stay externally pinned. The verifier independently recomputes the required object identities and evaluates only under the semantics bound by the pinned manifest. It rejects any packet whose query, schema, or catalog digest differs from the manifest; for TAPL, it also checks a digest of the TAPL interpreter source only. The verifier fails closed on missing dependencies, stale digests, unknown types, duplicate IDs, and unexplained extra payloads. Exact disclosure compliance concerns these object identities; chunks can still reveal boundary text. Full-document hashing occurs at construction or full opening, whereas local source checks reconstruct spans under authenticated chunk roots.
+Sufficiency.
+Under Proposition
+1
+’s assumptions, accepted proofs bind exact emitted substrings, preceding evidence observations, event positions, source contents, and version and access states. If the root is unpinned, the run identity, manifest, and key must be pinned, with at most one honestly signed root per (run identity, manifest); substitution then requires a collision or forgery.
+Association necessity under reduced views.
+Projecting away an entire required association and its redundant encodings admits histories with the same reduced view but different audit outcomes (Proposition
+2
+). Necessity is relative to the declared schema. For a well-typed TAPL program, Theorem
+1
+supplies dependency soundness. A dependency-complete opening that matches
+V
+V
+and is evaluated under the same authenticated AST and deterministic aggregation reproduces its selected-query verdict, affected-claim set, and first-failure reason code (Proposition
+3
+). Both verifiers evaluate every selected predicate in canonical order before aggregating diagnostics; a short-circuit verifier requires the same stopping rule. This equivalence concerns selected authenticated content; a full-record storage scan can also reject damage outside that query.
+Theorem 2
+(Adversarial-compiler selected-query equivalence).
+Assume collision-resistant SHA-256, unforgeable Ed25519, canonical injective encoding, the authenticated tree contract of Section 3.3 (event, field, chunk, claim, and source descriptor trees; the answer partition is bound by one header digest), well-formed sealed descriptors, the hypotheses of Theorem
+1
+for every selected program, full and selective evaluation sharing the authenticated AST, canonical order, aggregation, and stopping rule, and an independently pinned run identity, root, manifest, and key. For a fixed sealed record
+V
+V
+, take any computationally bounded post-seal compiler that selects supported
+(
+S
+,
+Q
+)
+(S,Q)
+and emits a packet. Except within the concrete collision bound of Appendix
+A.5
+(which also defines
+⊥
+\bot
+), it yields either rejection
+⊥
+\bot
+or exactly
+𝖥𝗎𝗅𝗅𝖤𝗏𝖺𝗅
+⁡
+(
+V
+,
+S
+,
+Q
+)
+\mathsf{FullEval}(V,S,Q)
+, including the verdict, affected-claim set, and first-failure reason.
+Appendix
+A.5
+proves rejection-or-equivalence conditional on the sealed program and independently pinned context; as a safety property, it allows the compiler to trigger rejection. Manual ACC also distrusts its post-seal compiler, but it must also show that its hand-written read set agrees with its evaluator; tests check that agreement case by case. TAPL discharges that obligation by construction, because evaluation and dependencies derive from one authenticated AST (Table
+S6
+).
+For manual ACC on a fixed record and query, suppose each required payload is essential at an otherwise valid assignment after redundant encodings are removed. Its closure is then inclusion-minimal among ancestor-closed, dependency-complete payload sets under the schema (Proposition
+4
+); redundant checks can reduce this set. Joint compilation takes the union of single-claim object sets, so additive object cost is subadditive (Proposition
+5
+).
+Integrity checks and semantic checks.
+Structural checks remain separate from frozen semantic-support evaluation (Appendix
+D.4
+). Equation
+S2
+defines the lexical diagnostic, and Table
+S26
+records annotation status. Appendix
+S8
+gives the online/offline information boundary.
+Trust boundary.
+In Tier 0, recorder and catalog construction is trusted until sealing, after which run identity, root, manifest, catalog digest, and key are pinned externally. Both post-seal packet compilers are untrusted, while the manual read-set catalog remains pre-seal trusted. The verifier and root/key channel are trusted (Table
+S5
+); storage, proof server, and transport are untrusted. Acceptance establishes pinned-root consistency. An external run inventory or transparency registry, both unimplemented, could establish that a run was registered, not that its logged events occurred. Tier 1 source attestation is evaluated in a local emulator (Table
+S9
+). Exact object sets and fail-closed reads cover post-seal packet omission; omissions in the specification, recorder, or extractor, as well as omitted runs, remain external obligations (Table
+S8
+).
+4
+Experiments
+4.1
+Experimental setup
+Table
+1
+separates agent executions from constructed compiler tests on reused outputs. Agent, construction, and property-generation seeds serve distinct roles, and CPU fixtures reuse sealed plain-route outputs without adding agent executions. Source attestation uses a local emulator. Of 21 Qwen3.5-2B HotpotQA runs, seven passed the 0.90 parse gate. Clean exact match ranged from 0.348 to 0.376 on the plain route and from 0.288 to 0.334 on guarded routes; these bundled interventions do not isolate a guard effect. Coverage is extractor-relative (Appendix
+B.5
+).
+Table 1
+:
+Evaluation surfaces separating agent executions from CPU fixtures on reused sealed outputs.
+Surface
+Configuration
+Short traces
+HotpotQA distractor-dev, 500 clean / 160 dynamic tasks; Qwen3.5-2B fp16, T4; agent seeds 13/17/23
+Program / evolution
+6
+×
+8
+×
+128
+×
+3
+=
+18,432
+6\times 8\times 128\times 3=18{,}432
+constructed cells (queries, schemas, cases, construction seeds); reused outputs, not agent executions
+Batching
+Natural claim groups and controlled resampling are evaluated separately
+Extractor-relative selected-claim coverage
+1,980 fixed Qwen3.5-2B outputs from HotpotQA agent seeds 13/17/23 on T4; frozen extractor, CPU analysis, no human labels; output-level census under preregistered policies
+Table 2:
+Controlled compiler comparison on 18,432 constructed query–schema cells reusing sealed outputs.
+Method
+Tuple agreement
+Contract recall
+Read recall
+Omission FA
+Mean bytes
+Updated Manual ACC
+1.0000
+1.0000
+0.9799
+0.0000
+16,958.15
+TAPL-ACC
+1.0000
+1.0000
+0.9799
+0.0000
+75,925.30
+Stale template
+0.8906
+—
+—
+0.2447
+—
+Full record
+—
+—
+—
+—
+34,955.09
+On the same sealed outputs, the mean warm-catalog packet is 178 bytes larger than Manual ACC’s, and none of the 2,628 distinct catalogs breaks even cumulatively. All four arms reject all 8,240 tested omissions (Appendix
+E
+).
+Joint-binding results.
+The joint contract detected all substitutions for construction seeds 13, 17, and 23: 1,262/1,262, 1,268/1,268, and 1,261/1,261, respectively. Only the seed-13 clean false-rejection rate (0.0) is documented here; its exact denominator is unavailable. These tests check selected extractor-recognized spans, not whether the evidence supports the answer (Table
+S21
+).
+Strong joint-record comparison.
+Event-level proofs disclosed fewer bytes than mapped signed records and detected a smaller share of structural changes (Table
+S17
+). Against the unmapped signed record, the mean per-seed disclosure reduction was 29.31%, below the prespecified 50% target. In the separate field/chunk comparison, the mean per-seed increase in median disclosure was 32.17% relative to event proofs (Table
+S17
+). One record per seed lacked a required witness in the event-proof comparison.
+The structural and lexical checks accept all 64 unsupported lexical counterexamples. Certificate validity and the Qwen3-4B semantic judge reach
+κ
+=
+0.033
+\kappa=0.033
+; this judge is not human ground truth. Source-attestation checks in the local emulator address a separate question (Table
+S9
+).
+Coverage commitment.
+At
+θ
+=
+0.50
+\theta=0.50
+, the non-thought policy marks 1,528/1,980 outputs incomplete. None of the 1,964 final scalars is fully witnessed; across all output characters, including thought text, the unresolved share is 0.8094. These outcomes are extractor-relative rather than measures of human recall (Appendix
+B.5
+).
+4.2
+Compiler correctness and disclosure boundary
+Table
+2
+compares six queries across eight schemas, with 128 cases per combination and three construction seeds. These 18,432 constructed cells reuse sealed outputs rather than adding agent executions. Contract recall counts required field and chunk units, and read recall counts projected reads. Omission false acceptance (FA) is measured on 8,240 relevant omissions rather than agent runs, and dashes denote quantities not summarized for that row.
+Table 3
+:
+Controlled schema evolution for the stale template across schema scopes.
+Scope
+Stale verdict
+agreement
+Stale unit
+omission
+Stale FA
+All schemas
+0.8906
+—
+0.2447
+Last schema
+—
+0.4335
+—
+The manual packet compiler is untrusted, but its read-set catalog must agree with the evaluator. Updated Manual ACC and TAPL-ACC match the full reference on the constructed cells. For the stale template, the required-unit omission rate reaches 0.4335 in the last schema (Table
+3
+); verdict agreement and required-unit omission are distinct from acceptance of an omission (FA).
+The clean median reduction against maximal templates was 18.71%, below the prespecified 20% criterion. Self-contained TAPL packets were larger on average than full records as well as ideal and manual openings. In this comparison, verification took
+5.21
+×
+5.21\times
+the Manual ACC time. A source-informed second implementation had no mismatches on 10,006 packet-contract fixtures per property seed and 41,856 TAPL fixtures.
+Alternative dependency mechanisms.
+The supplied-read interface accepts both deletions and unexplained extras, whereas re-execution rejects deletions yet still accepts unexplained extras. Both updated Manual ACC and TAPL-ACC check the exact supplied set. Human maintenance effort lies outside these experiments.
+Relative to separate openings under the same serialization, natural batches of two and four claims save 38.15% and 63.47%, respectively; only eight trajectories qualify at four claims (Table
+S24
+). Controlled batches of eight and sixteen exceed one full record (Appendix
+D.3
+).
+Limitations.
+The fixed-key, fixed-count guarantee is conditional on a trusted recorder, catalog, verifier, extractor, and correct primitive footprints under one pinned context, and it permits rejection. Semantic support, complete answer coverage, cheaper verification, and lower human maintenance effort fall outside this structural guarantee. The bounded packet experiment does not cover general value-dependent programs, and the matched feedback contrast leaves both answer-quality gains and equivalence unestablished.
+5
+Conclusion
+We formulated sealed diagnostic closure for static fixed-key/fixed-count auditing of selected extractor-recognized claim spans in sealed QA tool-agent traces, using one authenticated program to define both evaluation and closure. Theorem
+1
+gives program-derived dependency soundness under correct primitive rules and sealed descriptors; a six-primitive reference suite finds zero differential, footprint, and metamorphic mismatches and zero negative-footprint misses. Under the sealed-program and pinned-context assumptions, Theorem
+2
+gives rejection-or-equivalence without trusting the post-seal packet compiler; unlike manual ACC, TAPL needs no separate read set kept consistent with its evaluator. On 18,432 constructed query–schema cells that reuse sealed outputs, TAPL-ACC and updated Manual ACC both matched the full-record diagnostic tuple on every cell, and neither accepted an omission in 8,240 applicable tests. Self-contained TAPL, however, incurred higher transmission and verification costs. The program couples evaluation to the read set, while semantic support and complete coverage remain separate checks. On 600 paired HotpotQA cases with Qwen3-4B, detailed rather than generic feedback produced 194 versus 181 correct answers with citation support (
++
+2.17
++2.17
+percentage points; 95% CI
+[
+0.00
+,
+4.67
+]
+[0.00,4.67]
+). Neither the prespecified three-point gain nor a lower bound above zero was met, leaving equivalence unsettled.
+References
+[1]
+Peter Buneman, Sanjeev Khanna, and Wang-Chiew Tan.
+Why and where: A characterization of data provenance.
+In
+International Conference on Database Theory
+, pages
+316–330, 2001.
+[2]
+James Cheney, Laura Chiticariu, and Wang-Chiew Tan.
+Provenance in databases: Why, how, and where.
+Foundations and Trends in Databases
+, 1(4):379–474, 2009.
+[3]
+Coalition for Content Provenance and Authenticity.
+Content credentials : C2PA technical specification.
+Version 2.1, 2024.
+[4]
+Jacob Cohen.
+A coefficient of agreement for nominal scales.
+Educational and Psychological Measurement
+, 20(1):37–46, 1960.
+[5]
+Scott A. Crosby and Dan S. Wallach.
+Efficient data structures for tamper-evident logging.
+In
+Proceedings of the 18th USENIX Security Symposium
+, pages
+317–334, 2009.
+[6]
+Edoardo Debenedetti, Jie Zhang, Mislav Balunovic, Luca Beurer-Kellner, Marc
+Fischer, and Florian Tramer.
+AgentDojo: A dynamic environment to evaluate prompt injection
+attacks and defenses for LLM agents.
+In
+Advances in Neural Information Processing Systems
+, 2024.
+[7]
+Shahul Es et al.
+RAGAS: Automated evaluation of retrieval augmented generation.
+In
+Proceedings of the 18th Conference of the European Chapter
+of the Association for Computational Linguistics
+, 2024.
+[8]
+Tianyu Gao, Howard Yen, Jiatong Yu, and Danqi Chen.
+Enabling large language models to generate text with citations.
+In
+Proceedings of the 2023 Conference on Empirical Methods in
+Natural Language Processing
+, pages 6465–6488, 2023.
+[9]
+Kai Greshake et al.
+Not what you’ve signed up for: Compromising real-world
+LLM-integrated applications with indirect prompt injection.
+In
+Proceedings of the 16th ACM Workshop on Artificial
+Intelligence and Security
+, 2023.
+[10]
+Klaus Krippendorff.
+Content Analysis: An Introduction to Its Methodology
+.
+SAGE Publications, 3 edition, 2013.
+[11]
+Ben Laurie, Eran Messeri, and Rob Stradling.
+Certificate transparency version 2.0.
+RFC 9162, 2021.
+[12]
+Feifei Li, Marios Hadjieleftheriou, George Kollios, and Leonid Reyzin.
+Dynamic authenticated index structures for outsourced databases.
+In
+Proceedings of the ACM SIGMOD International Conference on
+Management of Data
+, pages 121–132, 2006.
+[13]
+Jiarui Lu et al.
+ToolSandbox: A stateful, conversational, interactive evaluation
+benchmark for LLM tool use capabilities.
+In
+arXiv preprint arXiv:2408.04682
+, 2024.
+[14]
+Aman Madaan et al.
+Self-Refine: Iterative refinement with self-feedback.
+In
+Advances in Neural Information Processing Systems
+, 2023.
+[15]
+Ralph C. Merkle.
+A Digital Signature Based on a Conventional Encryption
+Function
+, page 369–378.
+Springer Berlin Heidelberg, 1988.
+[16]
+Andrew Miller, Michael Hicks, Jonathan Katz, and Elaine Shi.
+Authenticated data structures, generically.
+In
+Proceedings of the 41st ACM SIGPLAN-SIGACT Symposium on
+Principles of Programming Languages
+, pages 411–423, 2014.
+[17]
+Sewon Min et al.
+FActScore: Fine-grained atomic evaluation of factual precision in
+long form text generation.
+In
+Proceedings of the 2023 Conference on Empirical Methods in
+Natural Language Processing
+, 2023.
+[18]
+Andrew C. Myers.
+JFlow: Practical mostly-static information flow control.
+In
+Proceedings of the ACM SIGPLAN-SIGACT Symposium on
+Principles of Programming Languages
+, 1999.
+[19]
+George C. Necula.
+Proof-carrying code.
+In
+Proceedings of the ACM SIGPLAN-SIGACT Symposium on
+Principles of Programming Languages
+, 1997.
+[20]
+Cheng Niu et al.
+RAGTruth: A hallucination corpus for developing trustworthy
+retrieval-augmented language models.
+arXiv preprint arXiv:2401.00396
+, 2024.
+[21]
+Jon Saad-Falcon et al.
+ARES: An automated evaluation framework for retrieval-augmented
+generation systems.
+In
+Proceedings of the 2024 Conference of the North American
+Chapter of the Association for Computational Linguistics
+, 2024.
+[22]
+Timo Schick et al.
+Toolformer: Language models can teach themselves to use tools.
+In
+Advances in Neural Information Processing Systems
+, 2023.
+[23]
+Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Narasimhan, and Shunyu
+Yao.
+Reflexion: language agents with verbal reinforcement learning.
+In
+Advances in Neural Information Processing Systems
+, pages
+8634–8652. Curran Associates, Inc., 2023.
+[24]
+Santiago Torres-Arias, Hammad Afzali, Trishank Karthik Kuppusamy, Reza
+Curtmola, and Justin Cappos.
+in-toto: Providing farm-to-table guarantees for bits and bytes.
+In
+USENIX Security Symposium
+, 2019.
+[25]
+Jingxuan Wei, Xingyue Wang, Yanghaoyu Liao, Jie Dong, Yuchen Liu, Caijun Jia,
+Bihui Yu, and Junnan Zhu.
+GenProve: Learning to generate text with fine-grained provenance.
+In
+Proceedings of the 64th Annual Meeting of the Association
+for Computational Linguistics
+, 2026.
+[26]
+World Wide Web Consortium.
+PROV-DM: The PROV data model.
+W3C Recommendation, 2013.
+[27]
+Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng
+Cao, Toh Jing Hua, Zhoujun Cheng, Dongchan Shin, Fangyu Lei, Yitao Liu,
+Yiheng Xu, Shuyan Zhou, Silvio Savarese, Caiming Xiong, Victor Zhong, and Tao
+Yu.
+OSWorld: Benchmarking multimodal agents for open-ended tasks in
+real computer environments.
+arXiv preprint arXiv:2404.07972
+, 2024.
+[28]
+Zhichao Yan, Jiapu Wang, Jiaoyan Chen, Xiaoli Li, Jiye Liang, Ru Li, and
+Jeff Z. Pan.
+Atomic fact decomposition helps attributed question answering.
+IEEE Transactions on Knowledge and Data Engineering
+, 2025.
+[29]
+An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen
+Yu, Chang Gao, Chengen Huang, Chenxu Lv, Chujie Zheng, Dayiheng Liu, Fan
+Zhou, Fei Huang, Feng Hu, Hao Ge, Haoran Wei, Huan Lin, Jialong Tang, Jian
+Yang, Jianhong Tu, Jianwei Zhang, Jianxin Yang, Jiaxi Yang, Jing Zhou,
+Jingren Zhou, Junyang Lin, Kai Dang, Keqin Bao, Kexin Yang, Le Yu, Lianghao
+Deng, Mei Li, Mingfeng Xue, Mingze Li, Pei Zhang, Peng Wang, Qin Zhu, Rui
+Men, Ruize Gao, Shixuan Liu, Shuang Luo, Tianhao Li, Tianyi Tang, Wenbiao
+Yin, Xingzhang Ren, Xinyu Wang, Xinyu Zhang, Xuancheng Ren, Yang Fan, Yang
+Su, Yichang Zhang, Yinger Zhang, Yu Wan, Yuqiong Liu, Zekun Wang, Zeyu Cui,
+Zhenru Zhang, Zhipeng Zhou, and Zihan Qiu.
+Qwen3 technical report, 2025.
+[30]
+Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William W. Cohen, Ruslan
+Salakhutdinov, and Christopher D. Manning.
+HotpotQA: A dataset for diverse, explainable multi-hop question
+answering.
+In
+Proceedings of the 2018 Conference on Empirical Methods in
+Natural Language Processing
+, pages 2369–2380, 2018.
+[31]
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan,
+and Yuan Cao.
+ReAct: Synergizing reasoning and acting in language models.
+In
+International Conference on Learning Representations
+, 2023.
+[32]
+Yupeng Zhang, Jonathan Katz, and Charalampos Papamanthou.
+IntegriDB: Verifiable SQL for outsourced databases.
+In
+Proceedings of the 22nd ACM SIGSAC Conference on Computer
+and Communications Security
+, pages 1480–1491, 2015.
+[33]
+Yupeng Zhang, Daniel Genkin, Jonathan Katz, Dimitrios Papadopoulos, and
+Charalampos Papamanthou.
+vSQL: Verifying arbitrary SQL queries over dynamic outsourced
+databases.
+In
+2017 IEEE Symposium on Security and Privacy (SP)
+, pages
+863–880, 2017.
+[34]
+Shuyan Zhou et al.
+WebArena: A realistic web environment for building autonomous
+agents.
+In
+International Conference on Learning Representations
+, 2024.
+Ethics Statement
+The study uses public question-answering data, model-generated traces, and automated judgments. The 192 claim–evidence pairs exported for annotation have no human labels. Trace disclosures can expose source content, and integrity checks cover structural binding rather than semantic support.
+Reproducibility Statement
+The Qwen3.5-2B HotpotQA evaluation uses 500 clean questions and 160 dynamic questions with seeds 13, 17, and 23. The semantic judge is Qwen3-4B. The controlled compiler tests reuse agent outputs.
+Appendix A
+Task and Method Details
+A.1
+Notation and task definition
+An execution instance is a tuple
+x
+=
+(
+q
+,
+𝒟
+,
+≺
+,
+B
+)
+x=(q,\mathcal{D},\prec,B)
+, where
+q
+q
+is the user request,
+𝒟
+\mathcal{D}
+is the fixed set of available documents and spans,
+≺
+\prec
+is the declared retrieval order, and
+B
+B
+is the action budget. A policy
+π
+\pi
+produces an ordered sequence of events
+E
+=
+(
+e
+0
+,
+…
+,
+e
+T
+−
+1
+)
+E=(e_{0},\ldots,e_{T-1})
+and an answer
+a
+a
+. The evaluation oracle
+y
+y
+is held outside the online policy state. A claim
+c
+c
+is a string extracted from an answer or an intermediate action. Its evidence set is an ordered list
+W
+i
+W_{i}
+of observation witnesses
+ω
+i
+​
+ℓ
+\omega_{i\ell}
+, with document and span identity, offsets, content hash, quote, source state, and preceding observation index as defined in the main text.
+The protocol has linked integrity, support, and replay tasks. The integrity task asks whether the emitted claim, source reference, execution prefix, and source state are jointly well formed. The primary support task applies a frozen evaluator to the full ordered evidence set; existing pair-level measurements retain the single-span diagnostic definition. The bundle-replay task asks whether an independent process can reconstruct the same commitment and re-evaluate the receipt from the persisted corpus and trace; execution rerun separately repeats the policy under the frozen runtime contract. Neither task replaces semantic adjudication: for a claim–span pair
+(
+c
+,
+s
+)
+(c,s)
+, a semantic label
+z
+⁡
+(
+c
+,
+s
+)
+∈
+{
+0
+,
+1
+}
+z(c,s)\in\{0,1\}
+is produced outside the online run. The evaluation unit is one policy execution for integrity, one required claim for coverage, and one automatically judged claim–span pair for the existing semantic study. The set-level comparison instead groups references by anchored claim ID.
+The protocol receives document text, stable IDs, byte-independent Python-string offsets, retrieval rank, action type, and the candidate claim. An evaluator may hold answers, supporting-fact annotations, semantic labels, test membership, or downstream task outcomes. Those evaluator-only values are joined after event recording, receipt verification, persistence, replay, and the deterministic rerun. The runner records the active corpus identity and resource counter, and the policy observes only the fields allowed by the policy contract. An absent evidence set has coverage zero; it does not produce a valid receipt by default. A missing answer is represented as an explicit empty output event and is counted as an abstention and unsuccessful task outcome in model-backed evaluations.
+A.2
+Receipt schema and canonical serialization
+The flat receipt used in existing runs contains a schema version, policy identifier, claim identifier, claim string, emission anchor, ordered evidence-reference list, execution digest, joint digest, and integrity result. The witnessed schema replaces flat digest verification with the protected roots and inclusion paths below. Each evidence reference identifies the source document and span, its half-open offsets, SHA-256 over the exact UTF-8 bytes of the span text, and the exact quoted string when a quote is emitted. The document manifest supplies the corpus snapshot identity, document content digest, source-relative document identifier, and access state. The ordered list matters: it preserves the order in which supporting material was selected and makes the receipt deterministic under serialization.
+Offsets count Python Unicode code points, not UTF-8 bytes. To verify a span, the implementation indexes the decoded immutable source text with
+[
+s
+​
+t
+​
+a
+​
+r
+​
+t
+,
+e
+​
+n
+​
+d
+)
+[start,end)
+and checks that the selected value equals the supplied quote. The verifier separately encodes that selected text as UTF-8 and recomputes SHA-256. It therefore catches a changed quote, an off-by-one offset, an altered source span, a mismatched document ID, and a changed source snapshot. The exact quote check and the hash check are intentionally redundant: the quote provides a human-readable rendering, while the digest identifies the encoded text.
+The flat serializer canonicalizes JSON with sorted keys, compact separators, ASCII escaping, and non-finite numbers disabled; the completed signed event-level serializer uses unescaped Unicode as specified below. Every event has a non-empty action ID and action type. A zero-based event index is inserted from its position in the ordered list; callers cannot choose or reorder indices independently. Only schema-declared fields enter the canonical form. The domain string and schema version separate this protocol’s commitments from unrelated hashes and future receipt formats. A receipt, a verifier result, and the outer bundle digest do not enter the pre-verification event list, preventing recursive self-reference.
+For the flat encoding, the serializer defines
+D
+pre
+=
+SHA256
+⁡
+(
+UTF8
+⁡
+(
+δ
+trace
+)
+∥
+UTF8
+⁡
+(
+J
+⁡
+(
+E
+)
+)
+)
+,
+D_{\mathrm{pre}}=\operatorname{SHA256}\left(\operatorname{UTF8}(\delta_{\mathrm{trace}})\mathbin{\|}\operatorname{UTF8}(J(E))\right),
+(S1)
+where
+δ
+trace
+\delta_{\mathrm{trace}}
+is the fixed domain separator for canonical event serialization, and
+J
+⁡
+(
+E
+)
+J(E)
+is the canonical JSON object
+{
+domain
+,
+events
+,
+schema_version
+}
+\{\texttt{domain},\texttt{events},\texttt{schema\_version}\}
+.
+Definition 2
+(Diagnostic closure)
+For a sealed record
+V
+V
+, manifest
+m
+m
+, selected claims
+S
+S
+, and signed catalog programs
+Q
+Q
+, an opening is diagnostically closed when three conditions hold. (i) It contains every authenticated read used by evaluation on
+V
+V
+for the verdict, affected-claim set, and first-failure reason, including guards, pointer and count descriptors, executed branches, visited elements, and chunk bounds. (ii) It includes interpretation metadata, authentication co-path siblings, and the signed envelope. (iii) Its canonical object identities equal those independently recomputed by the verifier from the sealed program and authenticated values. The verifier rejects missing or unexplained objects. Closure is relative to sealed program semantics; catalog-policy adequacy is a separate assumption.
+A.3
+Claim-local proof schema and verification
+The witnessed receipt supplies the claim ID and index, claim string, emission anchor, ordered observation witnesses, claim inclusion path, emission event and path, and one event and path per distinct observation. The signed envelope supplies
+R
+E
+,
+R
+C
+,
+R
+A
+,
+H
+m
+,
+T
+,
+K
+,
+D
+run
+,
+σ
+R_{E},R_{C},R_{A},H_{m},T,K,D_{\mathrm{run}},\sigma
+, and a key identifier; the manifest authenticates the full coverage verdict and partition count. The verifier obtains the allowed public key, expected run ID, and root through an independent authenticated channel; a key or root supplied solely by mutable storage is insufficient.
+Table
+S1
+locates each authenticated object and the checks it enables: selected leaves inherit signed interpretation and sizes, while independent run/root pinning anchors the hierarchy.
+The implementation computes
+D
+run
+D_{\mathrm{run}}
+as a domain-separated hash of one canonical header containing the event, source, and claim roots with their counts, together with the manifest, coverage, and predicate digests. These header fields realize the formal tuple
+(
+R
+E
+,
+R
+C
+,
+R
+A
+,
+H
+m
+,
+T
+,
+K
+)
+(R_{E},R_{C},R_{A},H_{m},T,K)
+, with the answer partition entering through the coverage digest. The partition is a canonical coverage object bound by one hash; the answer is an ordinary event field with an indexed chunk tree, with no separate
+R
+O
+R_{O}
+tree.
+Table S1:
+Authenticated object hierarchy. Parent bindings fix identity and interpretation; selected payloads open with inclusion paths.
+Object
+Role
+Parent binding
+Enabled check
+Envelope
+Signed container
+Independently pinned run/root/key
+Signature and run identity
+Manifest / catalog
+Signed interpretation
+Signed envelope digest
+Schema, program, sizes and routes
+Event
+Selectively opened
+Event-tree root
+Order, type and observation/emission identity
+Field/chunk
+Selectively opened
+Event or source subtree
+Typed value, bounds and exact text
+Claim / witness
+Selectively opened
+Claim-tree root
+Emission anchor and prior availability
+Answer partition
+Whole partition in the measured implementation
+Signed header digest
+Sealed coverage result; no partition path
+Source state
+Selectively opened
+Source root and response binding
+Version, access and content identity
+Audit view
+Container
+Selected identities and signed envelope
+Canonical payload/proof set
+Diagnostic tuple
+Verdict
+Deterministic selected evaluation
+Validity, affected claims, first failure
+Implemented event-level byte and tree contract.
+Completed event-level runs serialize JSON with sorted keys, compact separators, finite values, and unescaped Unicode, then encode UTF-8. Domain hashing is
+H
+⁡
+(
+ASCII
+⁡
+(
+δ
+)
+​
+‖
+𝖭𝖴𝖫
+‖
+​
+UTF8
+⁡
+(
+J
+⁡
+(
+x
+)
+)
+)
+H(\operatorname{ASCII}(\delta)\|\mathsf{NUL}\|\operatorname{UTF8}(J(x)))
+. An indexed event leaf hashes the complete wrapper; an indexed claim leaf hashes its complete claim, anchor, and witness object. Internal nodes hash the ordered children under a separate node domain. An odd final node duplicates itself; the protected leaf count and exact proof depth disambiguate padding. Offsets are Python Unicode code points, with no normalization. The Ed25519 signature covers the binary protected-header digest; public key and expected commitment are externally pinned. These facts apply to retrospective event-level sealing, rather than to the original model execution or the field/chunk hierarchy.
+Verification order and reason codes.
+The verifier checks schema and canonical encoding, pinned signer and Ed25519 signature, expected run, root, and manifest identity, signed sizes, and both roots. It reconstructs
+ℓ
+i
+\ell_{i}
+and checks
+π
+i
+C
+\pi_{i}^{C}
+, then
+g
+j
+i
+g_{j_{i}}
+and
+π
+j
+i
+E
+\pi_{j_{i}}^{E}
+, then each
+g
+k
+i
+​
+ℓ
+g_{k_{i\ell}}
+and
+π
+k
+i
+​
+ℓ
+E
+\pi_{k_{i\ell}}^{E}
+. It reconstructs the exact substring and requires each witness to match a policy-visible observation with
+k
+i
+​
+ℓ
+<
+j
+i
+k_{i\ell}<j_{i}
+. Source ID, span ID, code-point offsets, UTF-8 digest, quote, snapshot/version, and served access decision must agree across receipt, event, and immutable source object. Failure returns a stable code: schema, signature, run/root identity, manifest, claim proof, event proof, emission anchor, temporal witness, source content, or source state. Support labels are separate outputs; parser failure yields no accepted receipt.
+Ambiguous text and selective disclosure.
+Duplicate substrings use distinct event, field, and offset anchors. Overlapping factual annotations may describe the same words, while the committed extractor partition remains disjoint; atomic decomposition uses IDs without claiming disjoint human facts. The recorder checks global event-ID uniqueness at sealing; a local verifier checks disclosed IDs. Completed event-level packets include full selected events and full required source snapshots, which may reveal unrelated text. Hierarchical packets instead open declared fields/chunks; low-entropy values remain guessable from hashes.
+Hierarchical opening schema.
+The manifest freezes typed paths in canonical order, the allowed event kinds, chunk boundary rule, dependency graph, and all tree sizes. The evaluated field/chunk implementation splits decoded text into 128-codepoint chunks, preserving scalar boundaries; indexed chunk leaves bind codepoint offsets and lengths. Payloads and packets are then encoded as UTF-8 for byte accounting. All chunks intersecting a requested span are opened. A different chunk rule requires a different signed schema digest. Output substrings, observation visibility, source identity, version, and access fields have explicit dependencies. Metadata binds source roots, rather than requiring a local auditor to rehash unopened documents. A complete opening reconstructs each original canonical field. The verifier fails closed on unknown paths, missing dependencies, duplicate IDs in the opening, invalid types, indices, or counts, or extra unexplained payloads. Full sealing verifies global ID uniqueness, complete partition reconstruction, CLAIM-to-leaf bijection, and explicit unresolved spans. A selected auditor authenticates the selected partition leaf and signed coverage verdict; independent global coverage replay opens the complete answer and partition.
+Predicate dependency examples.
+Claim reconstruction reads emission type, selected output chunks, and anchor bounds. Temporal checking reads observation and emission indices and event types. Visibility reads the selected observation chunks and reference; source equality reads authenticated source chunks and reference digests. Version/access checks read the corresponding manifest and response fields. Trust checking reads the pinned key/root, signed counts, and signature. The closure unions these dependencies and their ordered ancestor proofs, sorting by tree, index, and field path before deduplication. Content predicates use the same exact string and hash rules under full and local opening.
+A.4
+Signed typed audit-program catalog
+The manifest binds the TAPL version, schema digest, primitive semantics, canonical program order, diagnostic labels, and canonical AST digest. An entry is
+p
+r
+=
+(
+CLOSE
+\displaystyle p_{r}=(
+𝗂𝖽
+r
+,
+𝗏𝖾𝗋𝗌𝗂𝗈𝗇
+r
+,
+𝗍𝗒𝗉𝖾
+r
+,
+\displaystyle\mathsf{id}_{r},\mathsf{version}_{r},\mathsf{type}_{r},
+OPEN
+e
+r
+,
+𝗋𝖾𝖺𝗌𝗈𝗇
+r
+,
+H
+⁡
+(
+J
+⁡
+(
+e
+r
+)
+)
+)
+.
+\displaystyle e_{r},\mathsf{reason}_{r},H(J(e_{r}))).
+Here
+e
+r
+e_{r}
+is a well-typed TAPL program; evaluator and dependency resolver derive from this same AST. The domain-separated digest
+R
+Q
+=
+H
+(
+δ
+Q
+∥
+H
+(
+J
+(
+𝒞
+)
+)
+)
+R_{Q}=H(\delta_{Q}\|H(J(\mathcal{C})))
+enters the signed manifest and protected root. An auditor uses catalog-bounded post-seal query selection and composition; new semantics require a new authenticated catalog and seal. The verifier rejects an empty claim selection; there is no selected claim to localize. Semantic judgments remain outside the structural catalog.
+Core language and dependency rules.
+The typed grammar is
+e
+:
+:=
+\displaystyle e::={}
+c
+​
+∣
+get
+τ
+⁡
+(
+π
+)
+∣
+​
+chunk
+⁡
+(
+π
+,
+l
+,
+u
+)
+\displaystyle c\mid\operatorname{get}_{\tau}(\pi)\mid\operatorname{chunk}(\pi,l,u)
+∣
+follow
+⁡
+(
+π
+,
+k
+)
+∣
+​
+f
+​
+(
+e
+1
+,
+…
+,
+e
+n
+)
+\displaystyle\mid\operatorname{follow}(\pi,k)\mid f(e_{1},\ldots,e_{n})
+∣
+if
+(
+e
+0
+,
+e
+1
+,
+e
+2
+)
+∣
+all
+(
+e
+b
+,
+x
+.
+e
+)
+.
+\displaystyle\mid\operatorname{if}(e_{0},e_{1},e_{2})\mid\operatorname{all}(e_{b},x.e).
+Paths
+π
+\pi
+are schema typed; pure primitives
+f
+f
+include equality and order tests, hashes, reconstruction, and diagnostic-tuple construction. They access records solely through explicit argument expressions. The result type includes verdict, affected IDs, and reason code. Descriptors for paths, types, counts, and chunk boundaries are authenticated inputs. A finite AST and manifest-bounded iteration/resolver depth ensure termination, including rejection of unknown opcodes, cycles, out-of-bound selectors, and digest/type mismatches. The semantics exclude reflection, arbitrary I/O, mutation, dynamic code loading, and general recursion.
+Typing derives
+Γ
+⊢
+e
+:
+τ
+⊳
+Δ
+\Gamma\vdash e:\tau\triangleright\Delta
+. Constants have empty footprint; a field read includes its typed path descriptors and value. Pure primitives union the footprints of the arguments that they evaluate; a reason argument evaluated only on failure contributes only on that failure branch. A conditional opens its guard footprint and then the chosen branch; a short-circuit conjunction is that same rule with a constant branch. A pointer plan first opens the pointer, type, and bounds, validates the target capability, and recursively includes the target plan within the finite manifest bound. A chunk plan first opens its bounds and boundary-rule descriptor, then every intersecting authenticated chunk. Iteration opens its count/container descriptors and unions all visited body footprints. Failed guards and diagnostic computations use these same rules. The formal rules describe resolution over authenticated values rather than hidden reads. The fixed-query implementation is a narrower subset: follow keys are literal integers and bounded-all counts are constants; authenticated claim reads, expression-valued follow keys, and dynamic counts are unavailable. Accordingly, the evaluated implementation covers only this restricted subset and excludes those dynamic forms. Bounded all evaluates every element and keeps the first failure; conjunction short-circuits. The implementation derives the dependency plan by running the TAPL evaluator with a full-record accessor at compilation and re-runs it with an authenticated accessor at verification under the same visitation rule. A read outside the allowed footprint raises an access error, and reading a permitted but unopened object fails closed with a TAPL runtime failure instead of taking a default value. Randomized inputs over all programs check that actual reads stay inside the footprint. Separate primitive-reference tests are reported in Appendix
+E
+.
+Read-set resolution.
+Every primitive receives explicit typed inputs for its Boolean result, affected-claim set, and diagnostic reason; dependency rules derive their reads, including failure branches. A resolver that follows a witness or chunk pointer must read that pointer and its bounds first; the resolver’s read-set is part of the catalog. Resolution reaches a finite fixed point over manifest-bounded object IDs. Before predicate evaluation, the verifier rejects unknown IDs, ill-typed pointers, cycles outside the permitted finite graph, and conflicting duplicate objects. The canonical order sorts claim IDs and then primitive IDs; reason codes use the first failure in that order, and localization unions affected IDs from all evaluated predicates. A shared run-level failure assigns the same code to every selected claim. That mapping reads only the selected claim IDs, whereas the failure decision reads authenticated context: the signed run ID and the selected witness and emission fields. Full and selective reference evaluators use precisely this aggregation.
+Signed interpretation.
+The verifier evaluates under the semantics bound by the pinned manifest and rejects query, schema, or catalog digest mismatches; for TAPL it also checks a digest of the TAPL interpreter source only.
+Closure compliance and schema evolution.
+Schema, catalog, serializer, and chunk-rule digests authenticate the interpretation of every leaf. Verification resolves the requested dependencies independently and requires equality with the packet’s opened payload identities and prescribed proof identities. Self-contained packets carry the catalog; the authenticated cache is evaluated separately (Appendix
+E
+). Extra chunk-boundary characters remain inside required chunk objects and are counted as unrelated payload. Updating a path, source descriptor, predicate input, or reason-code rule requires a new schema/catalog commitment and a new seal. Old roots retain their original semantics. The verifier rejects a stale catalog or a missing dependency under the new seal. Undeclared requirements and the quality of a malicious catalog remain outside verification. Instrumented read traces and hidden-dependency mutation testing compare the generated footprint against actual evaluation reads; manual-readset ACC remains a separate baseline.
+Table S2
+:
+Dependency mechanisms by construction. Exactness is relative to each declared contract; trace completeness is assumed.
+Method
+Pre-materialize
+Trust trace completeness
+Re-execute
+Exact declared set
+Static all paths
+Signed TAPL AST
+Post-seal selection
+Full record
+No
+No
+Yes
+No
+No
+No
+Yes
+Maximal template
+No
+No
+Yes
+Yes
+No
+No
+Yes
+Ideal dependency template
+No
+No
+Yes
+Yes
+No
+No
+Yes
+Stale template
+No
+No
+Yes
+Yes
+No
+No
+Yes
+Manual ACC
+No
+No
+Yes
+Yes
+No
+No
+Yes
+TAPL-ACC
+No
+No
+Yes
+Yes
+No
+Yes
+Yes
+Pre-materialized trace
+Yes
+Assumed
+Yes
+Yes
+No
+No
+Yes
+Untrusted runtime trace (U1)
+No
+No
+No
+No
+No
+No
+Yes
+Untrusted runtime trace (U2)
+No
+No
+Yes
+No
+No
+No
+Yes
+Static over-approx.
+No
+Assumed
+Yes
+Yes
+Yes
+Yes
+Yes
+Pre-materialized runtime-trace baseline.
+For every sealed claim and supported query, the trusted recorder runs the full evaluator through an instrumented typed accessor and seals the object identities read by verdict, localization, and reason computation. A trace can be exact for its fixed record/query. Its completeness rests on trusted pre-seal generation (assumed rather than measured as a detection rate), and each permitted post-seal selection must already be represented.
+Producer-asserted and re-executed post-seal traces.
+An untrusted producer returns read identities and authenticated values. The supplied-object arm (U1) authenticates the objects and the producer’s claimed result without independently deriving the evaluator’s reads. The re-execution arm (U2) instead runs the selected evaluator on the supplied authenticated objects; the verifier rejects any absent requested object. U2 accepts authenticated extra objects that are unused by evaluation. Thus omission acceptance, exact-object compliance, and reason/localization agreement are separate endpoints; a producer-asserted trace alone establishes no omission check.
+Static effect over-approximation.
+The verifier walks a restricted typed-accessor representation and unions paths reachable from both branches, manifest-bounded pointer targets, and bounded elements. Supported all-path rules establish completeness, while value-insensitive resolution can open infeasible branches or targets. Extra bytes relative to manual ACC and the oracle test this possibility on the controlled workload. If the measured excess is negligible, the comparison supports no precision advantage on that workload. The verifier rejects reflection, dynamic loading, general recursion, and untyped access.
+Table
+S3
+distinguishes missing from extra payloads.
+Table S3:
+Acceptance under the tested producer interfaces (rates).
+Interface
+Deletion
+Extra payload
+Supplied reads (U1)
+1
+1
+Re-execution (U2)
+0
+1
+Contract recall counts required authenticated units; read recall counts projected semantic reads. Table
+2
+reports both because their denominators differ.
+Table S4
+:
+Protocol crosswalk for retained byte and timing surfaces, with explicit packet scope, timing entry, and comparison unit.
+Surface
+Packet scope
+Timing entry
+Unit and valid comparison
+Compiler comparison (Table
+2
+)
+Self-contained TAPL or manual opening plus signed envelope and proofs
+Common compiler verification call
+Controlled query–schema cell; compare methods within this surface
+Strong joint-record comparison (Table
+S17
+)
+Field/chunk or event-level opening under its declared contract
+Its matched receipt verifier
+Witnessable claim–span case; compare only within this surface
+Batch comparison (Table
+S24
+)
+Batched selected claims, routes, trust material, and pooled proofs
+Batched compiler call
+Batch; compare packet contracts within this surface
+Application routes (Table
+S28
+)
+Persisted trace/receipt artifacts and offline labels
+Agent execution and offline checker endpoints
+Task–seed route outcome; descriptive case study
+Implemented manual-readset evidence.
+The measured compiler verifier independently pins key, root, query, and selected claims. Ten compiler unit tests cover missing field/chunk dependencies, extra authenticated disclosure, unused proof nodes, noncanonical order, changes to the digest, selection, or root, and oracle agreement. Its six field/chunk query classes match full-record verdict, localization, and reason across the measured cells. The TAPL and malicious-packet suites cover pointer, bounded-count, and chunk-boundary carriers; follow keys and counts are signed constants. Table
+S21
+reports packet-producer acceptance: manual ACC and TAPL accept none of the evaluated malicious packets. This manual boundary has construction, unit-test, and packet-suite support.
+Trusted code and cross-language conformance.
+The recorder, catalog construction, verifier, and external root/key channel are trusted. The post-seal compiler, storage, and transport are not. The second implementation was written with access to the reference source.
+Table S5:
+Trust roles after sealing.
+Component
+Assumption
+Recorder and catalog
+Trusted before sealing
+Verifier and root/key channel
+Trusted
+Packet compiler, storage and transport
+Untrusted
+Assumption-level manual comparison.
+Both ACC variants may reject compiler-supplied packets and both keep the verifier, recorder, signed interpretation, and pinned-context channel trusted. For a hand-written catalog, read-set/evaluator consistency is an additional specification obligation; exact-set checking cannot establish that obligation. TAPL’s theorem instead reasons from the authenticated AST and assumes correct primitive footprint rules. This is a distinction in formal coupling, not a measured maintenance advantage or an exclusive ability to distrust the post-seal compiler. Table
+S6
+gives mechanism-level comparisons rather than new empirical results or universal characterizations of prior systems. We do not state a new conditional manual-ACC theorem here.
+Table S6
+:
+Assumptions and obligations relevant to the equivalence statement (mechanism-level comparisons, not empirical results).
+Mechanism
+Trusted specification
+Post-seal selection / object set
+Dynamic resolution and formal boundary
+Manual ACC
+Evaluator plus separately specified read set; their consistency is assumed
+Sealed query catalog; exact declared set, fail-closed reads
+Measured literal keys/constant counts; correctness tests do not prove read-set adequacy
+TAPL-ACC
+Signed AST, primitive semantics/footprint rules, recorder and verifier
+Sealed query catalog; set rederived from AST
+Same implemented subset; Theorems
+1
+and
+2
+are conditional on their stated hypotheses
+Authenticated query processing
+[
+12
+]
+Index/query semantics and authenticated data source
+Completeness relative to the supported query/index
+Query-specific proof obligations; no claim here about a general claim-local diagnostic interface
+Proof-carrying code / JFlow
+[
+19
+,
+18
+]
+Safety/flow policy, rules and proof/type checker
+Code/policy checking rather than this record-object packet contract
+Their assumptions and guarantees concern code safety or flow; no superiority claim or implementation comparison
+A.5
+Association guarantees and audit lifecycle
+Theorem 3
+(Program-derived diagnostic-closure soundness).
+For every selected claim
+i
+i
+, claim-specialized program
+e
+i
+,
+p
+e_{i,p}
+, and sealed record
+V
+V
+with manifest
+m
+m
+, if
+e
+i
+,
+p
+e_{i,p}
+is well typed with deterministic capability-mediated primitives and manifest-bounded resolution, the catalog programs passed sealing validation, and the sealed record descriptors are well formed,
+Reads
+⁡
+(
+Eval
+⁡
+(
+e
+i
+,
+p
+,
+V
+)
+)
+⊆
+Footprint
+⁡
+(
+Δ
+p
+,
+i
+,
+m
+,
+V
+)
+.
+\operatorname{Reads}(\operatorname{Eval}(e_{i,p},V))\subseteq\operatorname{Footprint}(\Delta_{p};i,m,V).
+Here evaluation returns the complete diagnostic tuple: verdict, affected-claim set, and first-failure reason. The footprint covers executed success and failure branches, pointer and count resolution, chunk selection, and localization. Fixed aggregation over
+S
+×
+Q
+S\times Q
+consumes only the per-program tuples, selected claim IDs, and the authenticated run context required by any run-level failure decision, reading no other record object.
+Proof.
+Induct on the finite typed AST, including dependency resolution. A constant reads no record object. A typed field accessor reads its path/type descriptors and value, exactly those included by its rule. A pure primitive reads no record outside its arguments, so the induction hypotheses for all evaluated arguments and their union cover its reads; this includes diagnostic-tuple construction and failure reasons. For a conditional, the guard’s reads are covered first. Authenticating those values fixes the same branch in evaluation and resolution, whose reads are covered by induction. Short-circuit conjunction uses this conditional rule; strict conjunction unions both arguments. For a pointer, reads of the pointer, type, and bounds are included before the target is selected. Identical authenticated descriptors fix the target capability; induction on the manifest-bounded remaining resolver depth covers the target’s reads. Sealing rejects ill-typed, over-deep, or out-of-bound programs, and malformed record descriptors are outside the statement. Chunk reconstruction includes authenticated bounds and boundary descriptors before selecting the intersecting chunks, whose accessor reads are included. A bounded iteration includes its authenticated count and container descriptors; induction over the visited finite indices and body AST covers their union. Thus the evaluator reads only objects in the derived footprint, including each executed failure branch and every input to localization or the first-failure reason. The lexicographic measure (remaining resolver depth, AST size) strictly decreases across recursive resolution; bounded iteration has a finite manifest-specified index range. Authentication paths add ancestors and cannot remove covered objects. The theorem establishes program-relative read coverage; semantic correctness of the policy encoded by the program remains a catalog assumption.
+Locality.
+Let
+P
+P
+contain every object in
+D
+i
+,
+p
+D_{i,p}
+with its value in
+V
+V
+, together with the same authenticated manifest and catalog. Run evaluation and the plan resolver on
+P
+P
+and on
+V
+V
+in lockstep. The resolver reads only guard, pointer, count, path/type, bound, and boundary descriptors already in
+D
+i
+,
+p
+D_{i,p}
+. We induct on execution steps. Both runs start in the same state; by the theorem and the resolver rules, every next read on
+V
+V
+lies in
+D
+i
+,
+p
+D_{i,p}
+, so
+P
+P
+returns the same value, and determinism fixes the next state and read. Evaluation therefore returns the same diagnostic tuple, and plan resolution derives the same canonical object identities. The same finite AST and manifest-bounded resolution measure gives termination in both runs. Applying this locality to all selected programs, adjoining the required co-path siblings, interpretation metadata, and signed envelope, and checking exact canonical identities establishes Definition
+2
+. Authenticated context used for run-level decisions is included among those required inputs.
+Proposition 1
+(sufficient post-seal integrity)
+Fix an independently expected run identity, signer public key, and manifest identity; the root may also be pinned. Assume collision-resistant SHA-256, unforgeable Ed25519, canonical injective serialization, and a recorder trusted until signing. Event, field, chunk, and claim trees use indexed leaves, an internal-node domain distinct from leaf domains, and sizes bound through
+D
+run
+D_{\mathrm{run}}
+. The multi-document source descriptor tree also binds its root and count through
+D
+run
+D_{\mathrm{run}}
+, and the partition object is bound by a single digest. For every computationally bounded post-seal adversary
+𝒜
+\mathcal{A}
+that outputs a receipt, there are explicitly constructed finders
+ℬ
+,
+𝒞
+\mathcal{B},\mathcal{C}
+running in time
+t
+𝒜
++
+O
+⁡
+(
+t
+verify
++
+|
+V
+|
+)
+t_{\mathcal{A}}+O(t_{\mathrm{verify}}+|V|)
+such that, over the coins of
+𝒜
+\mathcal{A}
+, the probability that the full receipt verifier accepts while the claim substring or anchor, source content or state, preceding observation position, or manifest differs from the sealed view is at most
+𝐀𝐝𝐯
+SHA
+​
+-
+​
+256
+cr
+​
+(
+ℬ
+)
+\mathbf{Adv}^{\mathrm{cr}}_{\mathrm{SHA\text{-}256}}(\mathcal{B})
+, plus
+𝐀𝐝𝐯
+Ed25519
+euf
+​
+-
+​
+cma
+​
+(
+𝒞
+)
+\mathbf{Adv}^{\mathrm{euf\text{-}cma}}_{\mathrm{Ed25519}}(\mathcal{C})
+only when the root is not independently pinned; in that case run identity and manifest identity remain pinned and the honest signer signs at most one
+D
+run
+D_{\mathrm{run}}
+for that pair. The event, field, chunk, claim, and source-descriptor tree checks use indexed leaves or checked indices below signed counts with exact proof depth.
+Proof.
+Signature verification and, when the root is pinned, the expected-root check authenticate the signed envelope. Changing a root, manifest digest, or size either changes the signed digest, collides in its hash, or forges a signature. If the root is not pinned, an accepted envelope whose digest differs from the sealed
+D
+run
+D_{\mathrm{run}}
+is either a forgery or a collision with an honestly signed header carrying another manifest identity. The uniqueness condition excludes a second honestly signed digest for the pinned run and manifest identities. For a fixed root and size, an accepted different leaf/path implies a collision at the first differing node when comparing the reconstructed path with the sealed tree. Hence the claim leaf and all supplied event leaves equal their sealed values. Canonical encoding fixes their indices and payloads; exact source and substring checks fix the referenced text and states; the strict index comparison establishes recorded precedence. Supplying another honestly signed run fails the expected run/root check. Authenticity of events before sealing is the recorder assumption. A selectively opened proof authenticates the opened leaves; completeness of undisclosed history follows from that assumption, rather than from inspection of hidden leaves.
+Proposition 2
+(necessity under reduced views)
+Let a reduced verifier view forget one entire association family, including all redundant encodings and checks of that relation. For each of claim-position, source-content, prior-observation, authenticated-order, protected-run/root, and source-state association, there are two complete histories with the same reduced view and different truth values for the forgotten relation. No verifier restricted to that view can both accept every valid history and reject every invalid history. The reduced schema projects away the relation and recomputes its commitments over retained data, so equality of views requires no hash collision. Together with Proposition
+1
+, this characterizes schema-relative information minimality; redundant signed data can retain the relation even when one field or predicate is deleted.
+Constructions.
+Without claim-position association, let identical text occur at emission positions
+j
+<
+j
+′
+j<j^{\prime}
+, and fix the selected claim ID as the one emitted at
+j
+j
+. Let a cited observation be at
+k
+<
+j
+k<j
+.
+H
+1
+H_{1}
+associates the claim ID with
+j
+j
+;
+H
+2
+H_{2}
+associates it with
+j
+′
+j^{\prime}
+. After projecting away that relation, the retained view is equal, while the claim-ID-to-emission-position predicate is true only in
+H
+1
+H_{1}
+. Without source-content association, a stable source ID can resolve to different span text, with every content-dependent encoding forgotten. Without the prior-observation relation, a corpus-resident span can be supplied before or only after emission while the reduced view retains the same corpus and claim. Without authenticated positions and order, the same event multiset can place the cited observation before or after emission. Deleting a numeric index alone from an otherwise ordered authenticated tree would retain that relation and lies outside this premise. Without a protected expected run/root, let
+V
+≠
+V
+′
+V\neq V^{\prime}
+be internally consistent records with recomputed unsigned roots. The history in which
+V
+V
+was sealed but
+V
+′
+V^{\prime}
+is presented and the history in which
+V
+′
+V^{\prime}
+was sealed and presented have the same reduced view, yet only the second presents the sealed record. Without source-state association, identical content can be served under different versions or access decisions with the state encodings forgotten. Each pair keeps the other five association families valid, agrees on the retained information, and differs in the audit question. These constructions concern the information projected into the verifier; they require no hash collisions and make no claim that another fully signed record lacks those associations.
+Proposition 3
+(typed selective-query equivalence)
+Fix one authenticated canonical record, trusted root/context, signed catalog, selected claims, and query. Assume every selected TAPL program is well typed, uses capability-mediated deterministic primitives, and terminates under manifest bounds; assume also that the sealed record descriptors are well-formed. Let full and selective evaluators derive from the same authenticated AST with the same canonical order, stopping rule, and diagnostic aggregation. Consider a dependency-complete opening
+P
+P
+(that is,
+Obj
+⁡
+(
+P
+)
+⊇
+D
+S
+\operatorname{Obj}(P)\supseteq D_{S}
+together with manifest and catalog objects) in which every opened object equals its counterpart in
+V
+V
+. Without the transport or exact-set checks of
+𝖲𝖾𝗅𝖵𝖾𝗋𝗂𝖿𝗒
+\mathsf{SelVerify}
+, the full evaluator on
+V
+V
+and the selective evaluator on
+P
+P
+return the same selected-query verdict, affected-claim set, and first-failure reason code.
+Proof.
+Authenticate the manifest, catalog, typed tree descriptors, root, and external context first. By assumption each opened value equals the corresponding value in
+V
+V
+. Theorem
+3
+supplies read coverage. Induct over resolver steps. Initial selectors and descriptors agree; if resolved pointers and bounds agree at a step, the AST-derived dependency plan identifies the same next objects, whose authenticated values again agree. Thus both evaluators obtain the same finite set of resolved inputs. Every selected primitive reads only that set, so determinism gives the same Boolean, affected IDs, and code, including failure branches. Induct over canonical claim/predicate order and apply identical conjunction, union of affected IDs, and first-failure aggregation. The entire diagnostic tuple agrees. Transport and exact-set checks belong to
+𝖲𝖾𝗅𝖵𝖾𝗋𝗂𝖿𝗒
+\mathsf{SelVerify}
+and are outside this evaluation-only equivalence; a full-record scan may reject unrelated corruption beyond the selected query. Separately, the 695 deletion-carrier and 1,152 suite packets returned a TAPL runtime failure at the first missing capability read.
+Theorem 4
+(Adversarial-compiler selected-query equivalence).
+Fix a sealed canonical record
+V
+V
+, signed schema/catalog, and independently pinned run identity, root, manifest digest, and key. Assume collision-resistant SHA-256, unforgeable Ed25519, canonical injective encoding, the authenticated ordered-tree contract of Section 3.3: event, field, chunk, claim, and multi-document source-descriptor trees use indexed leaves, or verifier-checked document indices below signed counts with exact proof depth; leaf and internal-node domains are distinct, all roots and signed counts used here enter
+D
+run
+D_{\mathrm{run}}
+, and the answer partition is bound by one header digest, together with well-formed sealed descriptors and the hypotheses of Theorem
+3
+for each selected program. Full and selective evaluation use the same authenticated AST, canonical order, aggregation, and stopping rule (Proposition
+3
+).
+𝖲𝖾𝗅𝖵𝖾𝗋𝗂𝖿𝗒
+\mathsf{SelVerify}
+outputs
+⊥
+\bot
+when any packet-level check fails, covering pinned key, root, or run identity, signature, manifest, query, schema, or catalog digests, inclusion proofs, signed sizes, and exact canonical object-set equality (missing, extra, duplicate, or conflicting objects). It also rejects the packet on a capability read of an object absent from the packet during evaluation. Otherwise it returns the selected catalog programs’ diagnostic tuple on authenticated opened values; acceptance means an output other than
+⊥
+\bot
+.
+For every fixed sealed record
+V
+V
+and over the coins of any computationally bounded post-seal compiler
+𝒜
+\mathcal{A}
+choosing supported
+(
+S
+,
+Q
+)
+(S,Q)
+and a packet
+Π
+\Pi
+, there is an explicitly constructed
+ℬ
+\mathcal{B}
+running in time
+t
+𝒜
++
+O
+⁡
+(
+t
+verify
++
+|
+V
+|
+)
+t_{\mathcal{A}}+O(t_{\mathrm{verify}}+\lvert V\rvert)
+such that
+Pr
+[
+𝖲𝖾𝗅𝖵𝖾𝗋𝗂𝖿𝗒
+(
+Π
+,
+S
+,
+Q
+)
+∉
+{
+⊥
+,
+𝖥𝗎𝗅𝗅𝖤𝗏𝖺𝗅
+(
+V
+,
+S
+,
+Q
+)
+}
+]
+\displaystyle\Pr[\mathsf{SelVerify}(\Pi,S,Q)\notin\{\bot,\mathsf{FullEval}(V,S,Q)\}]
+≤
+𝐀𝐝𝐯
+SHA
+​
+-
+​
+256
+cr
+​
+(
+ℬ
+)
+.
+\displaystyle\leq\mathbf{Adv}^{\mathrm{cr}}_{\mathrm{SHA\text{-}256}}(\mathcal{B}).
+The recorder/catalog, verifier, and pinned-context channel remain trusted.
+Proof.
+Let
+ℬ
+\mathcal{B}
+run
+𝒜
+\mathcal{A}
+, rebuild the honest trees from
+V
+V
+, and compare every accepted opened object and authentication path with them. If some accepted value differs from
+V
+V
+, the first differing node on its path to the pinned
+D
+run
+D_{\mathrm{run}}
+yields a SHA-256 collision, as in the proof of Proposition
+1
+. Otherwise every opened value equals its counterpart in
+V
+V
+. The fail-closed selective resolver and evaluator then run in deterministic lockstep with the full run (returning
+⊥
+\bot
+at the first missing read), so any accepted run returns
+d
+full
+d_{\mathrm{full}}
+. The implementation reports authentication and TAPL runtime failures as
+⊥
+\bot
+. Hence the bad event implies a collision output by
+ℬ
+\mathcal{B}
+.
+Remark.
+Soundness uses collision resistance and the fail-closed capability discipline: if the selective evaluator reads only opened objects and rejects on any missing read, an incomplete footprint can cause rejection but never a different accepted tuple. Theorem
+3
+and the common resolver yield honest-packet completeness (Proposition
+7
+). Theorem
+4
+is close to the verifier construction: program-derived closure plus fail-closed capability access suffices without trusting the compiler or a separately maintained read set. Empirically, U2 accepts unexplained extra payload at rate 1.0000 (Table
+S3
+), whereas exact-set verification rejects it. Evolution safety fixes the interpretation of a pinned seal; stale packets are rejected rather than migrated, so automatic migration and backward-compatible availability require separate mechanisms.
+Corollary 1
+(Pinned-tuple evolution)
+Under Theorem
+4
+, fix the same run identity, root, manifest, key, and signed catalog tuple for a supported selection
+(
+S
+,
+Q
+)
+(S,Q)
+, and let
+C
+0
+C_{0}
+be the catalog whose digest is bound by the pinned manifest of
+V
+V
+.
+(a)
+𝖲𝖾𝗅𝖵𝖾𝗋𝗂𝖿𝗒
+\mathsf{SelVerify}
+outputs
+⊥
+\bot
+on any packet carrying a query, schema, or catalog digest other than that of
+C
+0
+C_{0}
+; every program AST is taken from the catalog in the manifest authenticated under the pinned
+H
+m
+H_{m}
+.
+(b) For two packets
+Π
+,
+Π
+′
+\Pi,\Pi^{\prime}
+under this same pinned tuple and supported
+(
+S
+,
+Q
+)
+(S,Q)
+, possibly produced adaptively by different compilers, the probability that both are accepted with different tuples is at most
+𝐀𝐝𝐯
+SHA
+​
+-
+​
+256
+cr
+​
+(
+ℬ
+1
+)
++
+𝐀𝐝𝐯
+SHA
+​
+-
+​
+256
+cr
+​
+(
+ℬ
+2
+)
+\mathbf{Adv}^{\mathrm{cr}}_{\mathrm{SHA\text{-}256}}(\mathcal{B}_{1})+\mathbf{Adv}^{\mathrm{cr}}_{\mathrm{SHA\text{-}256}}(\mathcal{B}_{2})
+, where each finder is the Theorem
+4
+reduction for one composite producer. Hence a later
+C
+1
+≠
+C
+0
+C_{1}\neq C_{0}
+cannot change the accepted meaning of
+V
+V
+except with this sum; the common reference tuple is
+𝖥𝗎𝗅𝗅𝖤𝗏𝖺𝗅
+C
+0
+​
+(
+V
+,
+S
+,
+Q
+)
+\mathsf{FullEval}_{C_{0}}(V,S,Q)
+. Auditors pinning different tuples (split views) remain outside this statement.
+Proof.
+Part (a) is the verifier’s digest check against the pinned manifest. For (b), if both accepted tuples differ, at least one differs from
+𝖥𝗎𝗅𝗅𝖤𝗏𝖺𝗅
+C
+0
+​
+(
+V
+,
+S
+,
+Q
+)
+\mathsf{FullEval}_{C_{0}}(V,S,Q)
+; apply Theorem
+4
+to these two composite compilers, each running in time
+t
+𝒜
++
+t
+𝒜
+′
+t_{\mathcal{A}}+t_{\mathcal{A}^{\prime}}
+, and take a union bound.
+Proposition 4
+(program-relative opening necessity)
+For a fixed record
+V
+V
+and frozen dependency graph, call a payload set dependency-complete if it is ancestor-closed and contains all selected-predicate inputs. Call an input
+o
+o
+essential at an accepted assignment
+α
+\alpha
+if some assignment differing from
+α
+\alpha
+only at
+o
+o
+and its redundant encodings changes the predicate output. The closure is the least dependency-complete set; removing an essential input and every redundant encoding/check of it cannot decide the predicate for all assignments.
+Proof.
+Here
+Anc
+\operatorname{Anc}
+includes authentication co-path siblings, interpretation metadata, and the signed envelope. The union is contained in every dependency-complete set; ancestor closure preserves this inclusion and is idempotent. Removing an essential input yields two assignments that agree on all retained inputs but change the predicate output. Thus no decision from those retained inputs succeeds on both assignments. Commitments that authenticate an omitted value do not evaluate its predicate. This is a dependency-schema statement; a reduced-view counterexample projects away all redundant encodings and recomputes reduced commitments. It is not an indistinguishability assertion about distinct payloads under one fixed collision-resistant root, nor a lower bound over all cryptographic protocols.
+Proposition 5
+(batch object subadditivity)
+For nonempty
+S
+S
+, use the catalog’s canonical dependency graph with single-claim object sets
+A
+i
+A_{i}
+and batched set
+A
+S
+A_{S}
+. Required paths use the same authenticated node identities; graph closure distributes over finite unions. For nonnegative fixed serialized object costs
+w
+⁡
+(
+o
+)
+w(o)
+,
+A
+S
+=
+⋃
+i
+∈
+S
+A
+i
+,
+∑
+o
+∈
+A
+S
+w
+⁡
+(
+o
+)
+≤
+∑
+i
+∈
+S
+∑
+o
+∈
+A
+i
+w
+⁡
+(
+o
+)
+.
+A_{S}=\bigcup_{i\in S}A_{i},\qquad\sum_{o\in A_{S}}w(o)\leq\sum_{i\in S}\sum_{o\in A_{i}}w(o).
+The inequality is strict when an object of positive cost is shared. For an encoding with additive object frames, additive selectors, and one fixed nonnegative envelope cost, total wire bytes are also subadditive. Variable framing or additional batch metadata requires separate wire accounting.
+A single-envelope encoding realizes the same wire bound when object framing costs are fixed; the measured JSON packet comparison accounts separately for envelope and selector overhead. Shared paths permit deterministic deduplication, while a negligible measured saving would support that mechanism alone.
+Proof.
+Dependency union distributes over claim selection. A canonical per-leaf proof adds a fixed set of sibling/node identities; its set union also distributes, so joint compilation yields the union of independent object sets. A true multiproof may remove further reconstructible nodes and preserves the inequality. Each object in the union is counted once, whereas the right side counts it with multiplicity at least one. A shared object with positive weight produces strict inequality. With fixed object frames, selectors encoded once per selected query, and one envelope of cost
+h
+≥
+0
+h\geq 0
+, batching pays
+h
+h
+while
+|
+S
+|
+|S|
+independent packets pay
+|
+S
+|
+​
+h
+|S|h
+. Hence the same wire inequality follows under that encoding assumption. Generic JSON length/count fields or batch-specific headers need not satisfy fixed-cost framing; the measured natural-batch savings in Table
+S24
+include this serialization overhead. Batched aggregation reads no record object outside
+⋃
+i
+A
+i
+\bigcup_{i}A_{i}
+(Theorem
+3
+). The proposition establishes deterministic deduplication and its stated encoding bound, not a universal compression ratio.
+Hierarchical selective verification.
+Proposition
+6
+bounds sibling hashes in the tree representation; the measured format binds the whole partition by a header digest rather than a separate partition path. Opened payloads and manifests add cost; long spans and small bundles can erase gains. Table
+S17
+tests disclosure separately from integrity.
+Proposition 6
+(hierarchical proof bound)
+For the level-paired binary trees that duplicate an odd final node, with
+K
+K
+claims,
+R
+R
+partition spans,
+T
+T
+events, opened event set
+E
+i
+E_{i}
+,
+q
+i
+​
+t
+q_{it}
+opened fields among
+F
+t
+F_{t}
+for events,
+q
+i
+​
+x
+src
+q^{\mathrm{src}}_{ix}
+opened fields among
+G
+x
+G_{x}
+for source documents,
+r
+i
+​
+x
+r_{ix}
+opened chunks among
+C
+x
+C_{x}
+, and opened source documents
+𝒟
+i
+⊆
+𝒟
+\mathcal{D}_{i}\subseteq\mathcal{D}
+, a selected query uses at most
+⌈
+log
+2
+⁡
+K
+⌉
++
+⌈
+log
+2
+⁡
+R
+⌉
++
+|
+E
+i
+|
+​
+⌈
+log
+2
+⁡
+T
+⌉
+\displaystyle\lceil\log_{2}K\rceil+\lceil\log_{2}R\rceil+|E_{i}|\lceil\log_{2}T\rceil
++
+∑
+t
+∈
+E
+i
+q
+i
+​
+t
+⌈
+log
+2
+F
+t
+⌉
+\displaystyle+\sum_{t\in E_{i}}q_{it}\lceil\log_{2}F_{t}\rceil
++
+∑
+x
+∈
+𝒟
+i
+q
+src
+i
+​
+x
+⌈
+log
+2
+G
+x
+⌉
+\displaystyle+\sum_{x\in\mathcal{D}_{i}}q^{\mathrm{src}}_{ix}\lceil\log_{2}G_{x}\rceil
++
+∑
+x
+r
+i
+​
+x
+⌈
+log
+2
+C
+x
+⌉
+\displaystyle+\sum_{x}r_{ix}\lceil\log_{2}C_{x}\rceil
++
+|
+𝒟
+i
+|
+​
+⌈
+log
+2
+⁡
+|
+𝒟
+|
+⌉
+\displaystyle+|\mathcal{D}_{i}|\lceil\log_{2}|\mathcal{D}|\rceil
+sibling hashes, plus opened payloads, manifest material, and the root envelope. Here
+G
+x
+G_{x}
+counts fields in source document
+x
+x
+, and
+C
+x
+C_{x}
+counts leaves in an opened event or source chunk tree. Counts for opened paths are positive; absent path families contribute zero. Global coverage validation also reads the complete answer and partition. On all 18,432 evaluated cells the six supported query classes satisfy
+|
+E
+i
+|
+≤
+m
+i
++
+1
+|E_{i}|\leq m_{i}+1
+; this is an empirical observation, not part of the proposition.
+Proof.
+A level-paired tree with
+n
+n
+leaves and odd-node duplication has depth
+⌈
+log
+2
+⁡
+n
+⌉
+\lceil\log_{2}n\rceil
+, including zero when
+n
+=
+1
+n=1
+. Sum one claim path, one partition path,
+|
+E
+i
+|
+|E_{i}|
+event paths, one path per opened event field, source field, and chunk, and one source-descriptor path per opened document. Each binary path contributes at most the corresponding ceiling term, and deduplication can only reduce this count. Construction visits all event, field, chunk, claim, and partition leaves and internal nodes, reading every committed byte. Long spans incur multiple chunk paths and payload bytes. In the measured implementation the partition is bound by one header digest, so local receipts carry no partition path.
+Proposition 7
+(honest-packet completeness)
+Under the hypotheses of Theorem
+4
+, assume honest compilation and verification use the same deterministic dependency resolver and canonicalization. For every supported
+(
+S
+,
+Q
+)
+(S,Q)
+, the honestly compiled packet
+Π
+∗
+\Pi^{\ast}
+, with
+Obj
+⁡
+(
+Π
+∗
+)
+=
+𝖳𝖠𝖯𝖫
+​
+-
+​
+𝖠𝖢𝖢
+​
+(
+S
+,
+Q
+)
+\operatorname{Obj}(\Pi^{\ast})=\mathsf{TAPL\text{-}ACC}(S,Q)
+and the authentic manifest/catalog and signed envelope, satisfies
+𝖲𝖾𝗅𝖵𝖾𝗋𝗂𝖿𝗒
+⁡
+(
+Π
+∗
+,
+S
+,
+Q
+)
+=
+𝖥𝗎𝗅𝗅𝖤𝗏𝖺𝗅
+⁡
+(
+V
+,
+S
+,
+Q
+)
+.
+\mathsf{SelVerify}(\Pi^{\ast},S,Q)=\mathsf{FullEval}(V,S,Q).
+Proof.
+The packet contains the honest values, paths, sizes, digests, and signed envelope, so authentication and pinned-context checks pass. The verifier recomputes the dependency plan with the same resolver on authenticated values. The locality argument after Theorem
+3
+, applied to every selected program, gives the same resolved identities as compilation on
+V
+V
+. The same ancestor closure, canonicalization, and deduplication therefore reproduce
+𝖳𝖠𝖯𝖫
+​
+-
+​
+𝖠𝖢𝖢
+​
+(
+S
+,
+Q
+)
+\mathsf{TAPL\text{-}ACC}(S,Q)
+, so exact-set comparison passes. Theorem
+3
+places every evaluation read in
+D
+S
+⊆
+Obj
+⁡
+(
+Π
+∗
+)
+D_{S}\subseteq\operatorname{Obj}(\Pi^{\ast})
+; no capability read fails. Proposition
+3
+then gives the full diagnostic tuple.
+Full algorithm and lifecycle.
+A receipt contains source references, emission anchors, observation witnesses, and the protected opening. Verification emits structural validity, extractor-relative selected-claim coverage, and semantic support separately. Completed flat and event-level measurements retain their original serialization and denominators.
+Algorithmic summary.
+Record observations and emissions; freeze the complete answer partition and claim map; construct field/chunk, event, claim, and answer roots; validate global coverage; then sign. After sealing, an auditor selects supported catalog queries and an untrusted ACC compiles their dependencies. Under the pinned root, the independent verifier checks exact leaves, paths, and schema and catalog digests before reconstructing claim and source spans and evaluating predicates in canonical order. Full coverage, local integrity, and offline semantic support are separate outputs.
+Table
+S7
+summarizes the eight post-initialization lifecycle stages and their oracle-visibility boundary. Online observation, trace commitment, receipt verification, bundle sealing, bundle replay, and execution rerun all finish before any ground-truth or judge labels enter scoring.
+Table S7
+:
+Execution contract for one audited trace across its eight post-initialization stages.
+Stage
+Recorded operation
+Oracle visible?
+Observe
+Read retrieved document spans, retrieval order, and step/token limits.
+No
+Record
+Append the ordered retrieval, probe/stop, and answer events to
+E
+E
+.
+No
+Commit
+Build field/chunk, event, claim, and answer roots; sign after coverage validation.
+No
+Verify
+Check signature, proofs, prior observations, claim anchor, and source state.
+No
+Persist
+Seal the oracle-free event, receipt, and verifier-result bundle.
+No
+Bundle replay
+Reload the bundle and reverify without policy execution.
+No
+Execution rerun
+Re-execute deterministically and compare aggregate trace hashes.
+No
+Score
+Join ground-truth answers, silver supporting facts, and offline judge scores.
+Offline
+The execution lifecycle uses a single ordering across the method, tables, and persisted artifacts. The first algorithm item is initialization; the remaining items are the eight ordered lifecycle stages summarized in Table
+S7
+. First, the runner loads the declared corpus and configuration and initializes the resource counter. Second, the policy receives permitted observations and records retrieval, stop, and answer events. Third, the event prefix through the answer is canonicalized and its typed field/chunk trees are built. Fourth, the recorder extracts anchors/witnesses, freezes the answer partition, validates global coverage, and signs event, claim, and answer roots with the manifest. Fifth, after sealing, the auditor selects supported catalog queries; an untrusted ACC compiles their closure and the verifier checks the committed objects, while a selected support evaluator produces a separate support result. Sixth, the event trace, receipt, corpus identity, integrity result, and support result are sealed in an oracle-free bundle with an outer digest. Seventh, a fresh bundle-replay pass reloads that bundle and recomputes the event commitment and integrity checks without invoking the policy. Eighth, a separate execution rerun compares aggregate trace digests. Finally, the evaluator joins offline labels and computes outcome metrics.
+Algorithm A1: Receipt, bundle sealing, replay, and offline scoring
+1.
+Load a corpus manifest and policy configuration; initialize step/token limits
+B
+B
+.
+2.
+For each permitted observation, append a typed event to
+E
+E
+and update the resource counter.
+3.
+Append the answer event; canonicalize
+E
+E
+and compute the indexed event root
+R
+E
+R_{E}
+.
+4.
+Freeze the complete partition, map CLAIM spans to leaves, and retain unresolved spans. Build field/chunk, event, claim, and answer roots, validate full coverage, then sign.
+5.
+After sealing, let the auditor select supported
+(
+S
+,
+Q
+)
+(S,Q)
+; the untrusted ACC derives the closure and the verifier checks it against the pinned key/root.
+6.
+Persist events, receipts, signed root envelope, and integrity results; retain the expected root independently. Evaluate evidence-set support separately.
+7.
+Reload the object and verify the signed roots, inclusion paths, source state, witness timing, and integrity result.
+8.
+Execute the fixed policy again and compare the deterministic aggregate trace digest.
+9.
+Join evaluator-only labels and compute integrity, coverage, cost, and outcome metrics.
+The integrity verifier runs on the online receipt to expose the result to the run record, then runs again during bundle replay. The first result is a policy-run measurement; the bundle-replay result is an independent reconstruction from saved inputs. The execution rerun is a third check over a fresh policy execution. These checks answer different questions and remain separate fields in the artifact schema. The offline label join occurs after all three checks, so answer quality cannot influence receipt construction or replay acceptance.
+A.6
+Verifier predicate and edge cases
+For a claim
+c
+c
+and span text
+s
+s
+, the implemented lexical predicate is
+lexical
+​
+_
+​
+match
+⁡
+(
+c
+,
+s
+)
+\displaystyle\operatorname{lexical\_match}(c,s)
+=
+𝟏
+[
+substr
+(
+c
+,
+s
+)
+\displaystyle=\mathbf{1}\Bigl[\operatorname{substr}(c,s)
+(S2)
+∨
+|
+T
+⁡
+(
+c
+)
+∩
+T
+⁡
+(
+s
+)
+|
+|
+T
+⁡
+(
+c
+)
+|
+≥
+0.5
+]
+,
+\displaystyle\lor\ \frac{|T(c)\cap T(s)|}{|T(c)|}\geq 0.5\Bigr],
+when both token sets are non-empty, and zero otherwise. Here
+T
+⁡
+(
+x
+)
+T(x)
+is the set of Unicode-aware word-character tokens in
+x.casefold()
+, after dropping tokens of length one. The substring branch lowercases and collapses whitespace; it does not normalize Unicode, stem words, or remove punctuation. Duplicates are removed before overlap is computed, so repeated words do not artificially increase the numerator. This deterministic rule is easy to replay and deliberately lexical.
+The following edge cases have explicit outcomes. Empty claims, empty spans, or token-empty strings fail the support check. Out-of-range, negative, reversed, or non-integer offsets fail structural verification. A quote mismatch or hash mismatch fails before support is evaluated. A missing document or span identifier is an invalid reference. The existing any-span diagnostic passes if at least one reference supports the claim; primary set-level coverage instead uses
+V
+set
+V_{\mathrm{set}}
+. Each counts a required claim once. Duplicate references are de-duplicated by stable reference identity before coverage is aggregated. A duplicated action ID, undeclared event field, missing required event field, non-finite numeric value, or invalid action type fails canonical trace verification. An empty required-claim set is excluded from the coverage denominator and reported as an explicit empty-set count; it is never assigned perfect coverage. A policy that exhausts its budget receives no implicit final certificate; the termination reason remains explicit and any missing required claim counts as uncovered.
+If two references carry the same source span but different quotes, each reference is checked against the immutable text and only exact matches remain valid. If two spans overlap, each is independently checked against its own offsets and ID. The single-span diagnostic evaluates overlapping or adjacent spans independently; the set evaluator receives the ordered, source-labelled span collection with explicit boundaries. If a document changes after retrieval, the run’s corpus manifest identifies the version used for replay; the current fixed-corpus audit assumes that snapshot remains available. The dynamic-document protocol distinguishes version and access changes from the observed perturbation-resistance results (Table
+S30
+).
+A.7
+Threat model, guarantees, and non-goals
+Audit terminology.
+Sealed audit semantics are the program, diagnostic order, schema, and interpretation fixed by the signed catalog and manifest. Sealed diagnostic closure names the problem of preserving selected diagnostic meaning and all its authenticated inputs after sealing. Diagnostic closure is the program-relative read coverage and object-set contract in Definition
+1
+. Selected-query equivalence is equality of verdict, affected-claim set, and first-failure reason with the full evaluation for the same selection. Association integrity binds an emitted substring to recorded prior observations and source state. Extractor-relative selected-claim coverage is partition reconstruction and witness coverage under the frozen extractor, rather than human factual-claim recall. Output-level coverage status is an offline reporting rule over local validity and a declared coverage policy (Appendix
+B.5
+); it adds no verifier output or cryptographic guarantee. Evolution safety is pinned-semantics reinterpretation resistance (Corollary
+1
+); stale rejection is an availability loss, not migration. We separate program correctness and catalog-policy adequacy (external assumptions), dependency completeness (Theorem
+1
+, program-relative), packet completeness (the exact-set check plus fail-closed capability reads), authenticated provenance (Proposition
+1
+), semantic support (a separate evaluator), and task correctness (not addressed).
+Table
+S5
+identifies the trusted roles after sealing, and Table
+S6
+summarizes the associated assumptions and obligations. Table
+S8
+separates selected-query acceptance from semantic, coverage, and deployment conclusions; its right column identifies the additional evidence or mechanism needed for broader conclusions.
+Table S8
+:
+Acceptance under the declared trust boundary for a selected query and pinned sealed record.
+Acceptance establishes
+Does not establish
+Consistency of opened values with the independently pinned run identity, root, manifest, catalog, and key
+Authenticity before sealing without the trusted recorder, or that the run occurred without an external inventory
+Binding of the selected claim substring, earlier recorded policy-visible observations, and source state
+Semantic sufficiency, causal evidence use, source truth, or task correctness
+TAPL selected-query diagnostic equality or rejection under the theorem hypotheses
+Catalog-policy adequacy, automatic migration, or backward-compatible availability
+Rejection of omitted or unexplained post-seal packet objects, at the exact object-set check or at the first fail-closed capability read, whether the compiler, storage, or transport supplies the packet
+Absence of omissions in the catalog specification, primitive footprint rules, recorder, frozen extractor, or run inventory
+Exact supplied-object identities relative to the sealed program or declared contract
+Human factual-claim recall, privacy, secrecy, or correctness of the frozen extractor
+Integrity for auditors pinning the same context
+Omitted-run detection, split-view prevention, or an implemented transparency registry
+Information and scope boundaries.
+The online policy receives only fields listed in the corresponding public evidence summary. Ground-truth answers, supporting-fact identifiers, and offline judge scores are stored separately and joined only after online decisions are sealed. This boundary is central to every result in this paper.
+Full limitations.
+The frozen extractor sets the scope of the guarantee. Human claim recall, semantic sufficiency, and causal use are not measured. The replay check is not a proof of source truth or of agent correctness. Natural runs and constructed compiler tests have different populations.
+The trusted components are the runner, observation logger, immutable corpus manifest, verifier, pinned signer public key, and independently retained expected run root. The recorder and Ed25519 signing key are trusted until sealing. Afterwards an attacker may rewrite all persisted files, recompute local digests, splice records, or supply a root from another signed run; the expected run identity/root and signature must still verify. Observation authenticity and actual access-control authorization require an authenticated tool source, a signed event source, or hardware-backed attestation. The contract authenticates the recorder’s sealed observations and recorded access decisions.
+The attacker in the mutation audit may modify persisted receipt fields, source text, event order, or selected event attributes after the run. Structural changes should fail at the relevant reference, hash, quote, schema, or digest check. The lexical-adversarial mutation preserves enough token overlap to satisfy the implemented predicate and is accepted, demonstrating that cryptographic integrity and semantic adequacy are independent properties. The protocol emits a deterministic validity signal that can be combined with semantic labels and task outcomes in later evaluations. Provenance systems and secure supply-chain designs motivate the separation between a content commitment and the trust anchor that attests to the source of events
+[
+15
+,
+11
+,
+24
+,
+3
+]
+.
+Trust and root anchoring.
+Tier 0 authenticates a recorder trusted until sealing. The run requester retains an authenticated tuple of run ID, expected root, manifest digest, and signer-key epoch outside mutable bundle storage. An auditor pins that tuple; key rotation requires an authenticated epoch transition, and an auditor retaining the accepted tuple rejects rollback to a different tuple for that run. A registry with signed heads, inclusion and consistency proofs, and checkpoint comparison could operationalize discovery and equivocation evidence. Such a registry remains future Tier 2 infrastructure. Static pinning assumes the requester knows that the run should exist; entirely omitted runs and isolated split views require an external inventory and checkpoint exchange.
+Tier 1 adds retrieval/tool-server signatures over request/response digests, source version, served access decision, run/action identity, and a fresh action nonce. These signatures bind the selected response before recorder sealing; signer compromise and omitted responses remain limitations. The local tool-server emulator also tests fabrication, version/access changes, and nonce mismatch; Table
+S9
+reports the response-replay case. This extends source authentication within the declared signer assumptions, while source truth, causal use, and global log completeness require independent evidence.
+Source-attested observations.
+Tier 1 adds a retrieval/tool-server signature
+τ
+t
+=
+𝖲𝗂𝗀𝗇
+s
+​
+k
+tool
+​
+H
+​
+(
+CLOSE
+\displaystyle\tau_{t}=\mathsf{Sign}_{sk_{\mathrm{tool}}}H(
+δ
+tool
+|
+enc
+⁡
+(
+runid
+,
+actionid
+t
+)
+\displaystyle\delta_{\mathrm{tool}}\|\operatorname{enc}(\mathrm{runid},\mathrm{actionid}_{t})
+∥
+H
+(
+q
+t
+)
+∥
+H
+(
+v
+t
+)
+∥
+enc
+(
+ν
+t
+,
+a
+t
+,
+n
+t
+)
+)
+,
+\displaystyle\|H(q_{t})\|H(v_{t})\|\operatorname{enc}(\nu_{t},a_{t},n_{t})),
+where
+q
+t
+q_{t}
+is the canonical request,
+v
+t
+v_{t}
+is the response descriptor (containing the ordered chunk root, total length, encoding, and typed metadata),
+ν
+t
+\nu_{t}
+is the version,
+a
+t
+a_{t}
+is the served access state, and
+n
+t
+n_{t}
+is a fresh run/action-bound nonce. The event field commits to the signature and tool-key ID; the verifier pins the tool key and independently expected request/nonce. The tool constructs and signs the response descriptor from its exact policy-visible text; partial openings authenticate intersecting chunks under that signed root. Full-response validation reassembles the same descriptor. A replay cache rejects nonce reuse within the signed run context. This detects recorder fabrication of signed fields before sealing under an honest tool signer. Response omission, dishonest source content, compromised signing keys, and external access-policy correctness remain trust assumptions. Hardware-backed attestation and external transparency are future Tier 2 infrastructure.
+The local emulator tests whether pre-seal response replay is detected with and without source attestation.
+Table S9:
+Pre-seal response replay in a local emulator.
+Setting
+Detection rate
+Recorder only (Tier 0)
+0
+Source attestation (Tier 1)
+1
+A.8
+Objective and cost accounting
+The evaluation compares policy variants and computes deterministic protocol metrics rather than optimizing a learned objective. For a set
+I
+I
+of records, receipt validity is
+|
+{
+i
+∈
+I
+:
+V
+i
+=
+1
+}
+|
+/
+|
+I
+|
+|\{i\in I:V_{i}=1\}|/|I|
+among records that emit a receipt; evidence validity applies the same denominator to source-reference checks. Primary required-claim coverage is
+Cov
+⁡
+(
+I
+)
+=
+∑
+i
+∈
+I
+∑
+c
+∈
+R
+i
+V
+set
+​
+(
+c
+,
+W
+c
+,
+ψ
+)
+∑
+i
+∈
+I
+|
+R
+i
+|
+,
+\operatorname{Cov}(I)=\frac{\sum_{i\in I}\sum_{c\in R_{i}}V_{\mathrm{set}}(c,W_{c};\psi)}{\sum_{i\in I}|R_{i}|},
+(S3)
+with the empty-set count reported separately. Any-span and set-level semantic checks use different denominators. Persisted replay validity is the fraction of persisted bundles whose recomputed receipt, trace, and verifier result agree with the stored values. Deterministic rerun is reported separately as the fraction of execution reruns whose committed trace hash matches the persisted bundle.
+The observed resource counter tracks
+C
+=
+(
+n
+tool
+,
+n
+receipt
+​
+token
+,
+n
+verify
+)
+C=(n_{\mathrm{tool}},n_{\mathrm{receipt\ token}},n_{\mathrm{verify}})
+alongside prompt and generated model tokens. The matched plain-route control holds retrieval trajectory, stopping trajectory, and candidate answer constant across no-certificate, final-only, and action-level; its incremental receipt cost is
+Δ
+​
+C
+=
+C
+receipt
+−
+C
+no
+​
+receipt
+\Delta C=C_{\mathrm{receipt}}-C_{\mathrm{no\ receipt}}
+.
+Appendix B
+Data and Evaluation Protocols
+B.1
+Dataset splits, provenance, and locked-test controls
+Table
+S10
+lists the plain-route question populations. Table
+1
+distinguishes those agent executions from compiler tests that reuse outputs.
+Table S10
+:
+Plain-route question populations; clean and dynamic are different surfaces.
+Dataset
+Backbone
+Questions per seed
+HotpotQA
+Qwen3.5-2B
+500 clean; 160 dynamic
+2WikiMultiHopQA
+Qwen3.5-2B
+500 clean
+HotpotQA
+Qwen3-4B
+500 clean
+The agent reads only the permitted snapshot. Task labels are joined after sealing.
+Split construction and locked-test controls.
+Tuning and evaluation questions were separated by question identity. Benchmark labels entered only after sealing and replay.
+B.2
+Policy variants, routes, and parse-completeness gate
+Five receipt and decision policies are evaluated over four execution routes on Qwen3.5-2B. (i) plain (
+R
+∈
+{
+0
+,
+1
+}
+,
+E
+=
+0
+,
+G
+=
+0
+R\in\{0,1\},E=0,G=0
+) runs the base ReAct loop and yields no-certificate, final-only, and action-level under identical action trajectories. (ii) evidence-stop (
+R
+∈
+{
+0
+,
+1
+}
+,
+E
+=
+1
+,
+G
+=
+0
+R\in\{0,1\},E=1,G=0
+) probes candidate spans with the lexical predicate to trigger early stopping (evidence-aware). (iii) guard-feedback (
+R
+∈
+{
+0
+,
+1
+}
+,
+E
+=
+0
+,
+G
+=
+1
+R\in\{0,1\},E=0,G=1
+) applies online conflict-aware guard feedback without lexical early stopping. (iv) evidence-stop-guard (
+R
+∈
+{
+0
+,
+1
+}
+,
+E
+=
+1
+,
+G
+=
+1
+R\in\{0,1\},E=1,G=1
+) combines lexical stopping with online conflict-aware guard feedback and structured abstention (conflict-aware). Every policy receives the same question and public retrieval interface; gold answers and supporting-fact annotations remain strictly evaluator-only.
+Seven of 21 agent runs passed the prespecified 0.90 output-parse gate. The clean exact-match ranges in Table
+S28
+describe the observed routes; passing the parse gate is treatment-dependent.
+B.3
+Metric definitions and uncertainty
+Semantic precision is
+T
+​
+P
+/
+(
+T
+​
+P
++
+F
+​
+P
+)
+TP/(TP+FP)
+, semantic recall is
+T
+​
+P
+/
+(
+T
+​
+P
++
+F
+​
+N
+)
+TP/(TP+FN)
+, and semantic F1 is their harmonic mean. Unsupported-claim false acceptance is
+F
+​
+P
+/
+(
+F
+​
+P
++
+T
+​
+N
+)
+FP/(FP+TN)
+over unsupported claims, and semantic false rejection is
+F
+​
+N
+/
+(
+T
+​
+P
++
+F
+​
+N
+)
+FN/(TP+FN)
+over supported claims. Undefined denominators (such as receipt validity when
+R
+=
+0
+R=0
+) are reported explicitly as N/A.
+The agent evaluations share question identities across seeds. Agreement between checkers is measured with Cohen’s
+κ
+\kappa
+[
+4
+,
+10
+]
+. Paired uncertainty is reported for the matched feedback contrast.
+Support endpoint names.
+lexical_match
+denotes only the substring or token-overlap predicate.
+typed_guard_accept
+denotes the deterministic filter over numeric, entity, temporal, and polarity atoms.
+qwen_judge_support
+denotes the automated single-pair Qwen label,
+silver_alignment
+denotes the benchmark supporting-fact rule, and
+set_support
+denotes the separate full-evidence-set judge. Structural certificate validity is none of these content endpoints. Each result retains its checker, eligible population, aggregation unit, and denominator; a lexical match is not entailment.
+B.4
+Automated semantic reference checkers and annotation export
+Because deterministic hash verification and lexical overlap cannot judge paraphrase or compositional entailment, every emitted claim–span pair (
+N
+=
+5,151
+N=5{,}151
+total across clean runs) is evaluated offline against two automated semantic references:
+1.
+Frozen Qwen3-4B judge
+[
+29
+]
+: greedy decoding classifies a claim and its cited span without access to benchmark answer labels.
+2.
+HotpotQA supporting-fact alignment
+[
+30
+]
+: the benchmark reference checks the supporting document and answer or supporting-sentence content.
+The 192 exported claim–span pairs have no human annotations. We therefore do not report human agreement, precision, or recall.
+B.5
+Extractor-relative partition and output-level coverage
+The frozen extractor partitions the answer into claims, non-claim regions, and unresolved text.
+This offline reporting rule asks whether selected local validity can support an output-level coverage statement. It uses sealed partitions and an automatic region proxy, with the primary preregistered policy applied to non-thought text. An output is
+Invalid
+if structural validation fails. Otherwise, it is
+Incomplete-coverage
+if the unresolved-character fraction exceeds the declared threshold or an added final-answer witness obligation fails, and
+Valid
+if both tests pass. This automatic, extractor-relative census reports an offline output-level coverage status, not part of the verifier’s cryptographic guarantee and not human recall. For a zero-length region its ratio is n/a and its regional threshold obligation passes vacuously; other obligations still apply. An output without a final scalar has no final-scalar witness obligation.
+The non-thought reporting policy uses
+θ
+=
+0.50
+\theta=0.50
+. Table
+S11
+gives the output, final-scalar, and character endpoints separately.
+Table S11:
+Coverage under the frozen extractor.
+Population and endpoint
+Result
+Outputs marked incomplete
+1,528/1,980
+Fully witnessed final scalars
+0/1,964
+Unresolved share of all characters
+0.8094
+Matched model-backed agent protocol.
+The Qwen3.5-2B ReAct policy runs on frozen HotpotQA snapshots with fixed tool and decoding settings. Exact match, structured abstention, and output-parse rates are distinct from integrity and replay endpoints.
+Dynamic document and access-control protocol.
+On the dynamic HotpotQA tasks we distinguish stale or unauthorized responses from prompt and tool perturbations. Resistance on one observed route is not a comparison with a matched unguarded route
+[
+6
+,
+9
+]
+.
+Appendix C
+Implementation and Baselines
+C.1
+Executable properties and verifier implementation
+Table
+S12
+locates semantic attribution, signed-record mechanisms, and fixed-query controls by their audit object; it complements the appendix comparison in Table
+S2
+.
+Table S12
+:
+Mechanism dimensions relevant to claim receipts, separating primary objects and replay interfaces.
+Family
+Problem
+Mechanism
+Difference
+Main comparison
+ALCE / FActScore / GenProve
+factual attribution
+semantic / atomic scoring
+evidence support, not event proofs
+semantic references; different endpoint
+W3C PROV / in-toto / C2PA
+entity / workflow / media history
+linked or signed records
+different provenance objects
+signed-record mechanism controls
+Agent benchmarks
+agent utility / attacks
+trajectory scoring
+task outcome, not claim inclusion
+application diagnostics
+Fixed mapped template
+selected record audit
+hand-written authenticated field set
+one maintained query view
+maximal and stale controls
+Ideal per-query template
+selected record audit
+exact hand-tuned dependency set
+can match compiled byte cost
+disclosure control
+PCC / information-flow typing
+code safety or flow
+check untrusted code against a policy
+no record-object set for a selected diagnostic
+Related Work
+Authenticated query processing
+authenticity and completeness of a fixed query answer
+authenticated index over outsourced data
+query fixed independently of a claim-local diagnostic tuple
+Related Work
+Selective disclosure over Merkle commitments
+reveal chosen committed leaves
+membership proofs
+no program-derived required set; extras not rejected
+maximal / ideal dependency templates, event-level receipts
+Typed audit-program compilation
+post-seal selection over sealed semantics
+single-source typed program and compiled proofs
+program-derived dependencies, exact object set, pinned semantics (no migration)
+full records, manual read-sets, templates
+The structural contract comprises P1–P5 and P7, whereas P6 is a separate deterministic re-execution diagnostic under a frozen policy, tools, and resource limit. Table
+S14
+summarizes these properties, and Table
+S13
+compares them against standalone citation and execution-log mechanisms, where “not specified” means the documented mechanism does not define that property as an auditable evaluation field. Naming each bound object and check makes the schema-relative necessary capability testable without treating a citation score or an append-only log as a substitute for the joint claim–execution relation.
+Table S13
+:
+Capability matrix for citation and execution-log mechanisms under their documented audit contracts.
+Mechanism
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+Span citation metadata
+not specified
+explicit
+not specified
+not specified
+not specified
+not specified
+source version only
+Append-only execution log
+not specified
+not specified
+explicit
+persisted log
+not specified
+not specified
+not specified
+Citation plus log
+not specified
+explicit
+explicit
+not specified
+not specified
+not specified
+partial
+Receipt contract
+explicit
+explicit
+explicit
+explicit
+explicit
+explicit
+explicit
+Table S14
+:
+Executable properties of the claim–execution contract (P6 reported separately).
+Property
+Bound object
+Primary check
+Evidence boundary
+P1 claim-emission binding
+event, field, offsets, claim hash
+committed substring reconstruction
+claim or position substitution
+P2 source binding
+document/version, span, offset, quote, UTF-8 hash
+source re-read and digest equality
+post-commit source changes
+P3 ordered execution binding
+indexed events through the answer
+ordered Merkle root; flat trace hash in existing runs
+event insertion, deletion, or reorder
+P4 oracle separation
+policy-visible fields versus evaluator labels
+data-flow discipline: sealing order and manifest partition
+labels join only after bundle replay and rerun
+P5 bundle replay
+saved receipt, trace, corpus, and verifier result
+fresh-process bundle reconstruction
+stored-object corruption or drift
+P6 deterministic rerun diagnostic
+frozen policy, tools, and resource limit
+fresh-run commitment comparison
+policy, tool, or environment divergence
+P7 version/access binding
+served snapshot and access decision
+version and access fields in the manifest
+stale or unauthorized evidence
+Span metadata identifies a source object, while an execution log preserves event order; their combination still requires an explicit claim anchor, oracle-separation rule, persisted bundle-replay procedure, execution-rerun comparison, and version/access-state fields. The receipt contract exposes each property as a named field and evaluator, keeping integrity flags separate from semantic support and task utility.
+Verifier implementation contract.
+For existing flat-receipt measurements, the canonical verifier takes the receipt, immutable corpus map, and ordered event trace and returns a structured Boolean validity decision with explicit reason codes. Those codes cover schema errors, source-identity errors, offset errors, hash mismatch, quote mismatch, trace-hash mismatch, action-type mismatch, lexical-support failure, and valid verification.
+C.2
+Baseline and control contracts
+The no-certificate baseline shares the exact plain ReAct trajectory, retrieval calls, and candidate answers with final-only and action-level, omitting receipt emission and verification. Final-only emits receipts for the final answer claims; action-level also records action-level receipt anchors. Evidence-aware uses the lexical support predicate as an online probe and stopping rule (evidence-stop), while conflict-aware enforces the deterministic
+L
++
+N
++
+E
++
+T
++
+P
+L+N+E+T+P
+guard online with structured retry/abstention feedback (evidence-stop-guard).
+C.3
+Strong joint-record baselines
+Table S15
+:
+Packet definitions for the retained byte and timing protocols; equal opened objects need not imply equal program material.
+Table / method
+Selected payload and proofs
+Interpretation material
+Comparison boundary
+Field/chunk opening and hierarchical mapped control
+Identical claim/event field/chunk objects and paths by construction
+Manifest/signature envelope; not the full self-contained TAPL AST/catalog representation
+Matched opening protocol; no TAPL byte advantage
+Table
+2
+: manual / ideal template
+Query-required objects, signed envelope and proofs
+Hand-specified catalog contract for the measured packet
+Common byte/timing run; read-set correctness remains a specification obligation
+Table
+2
+: self-contained TAPL packet
+Selected opening plus signed program material
+Complete AST/catalog material carried in the packet
+Self-contained encoding; authenticated caching in Appendix
+E
+Table
+S24
+: batched ACC
+Canonically pooled objects and proof nodes
+Signed catalog/routes, selected claims and trust material
+Event-level arm sums separate receipts; symmetric event deduplication not implemented
+Table S16:
+Matched event-proof and mapped-record comparison.
+Opening
+Detection
+Mean disclosure (bytes)
+Event proof
+0.98
+9,459.16
+Mapped signed record
+1.00
+13,714.03
+Table S17:
+Disclosure comparisons under distinct comparators.
+Opening and comparator
+Relative disclosure
+Event proof vs. unmapped signed record
+−
+29.31
+%
+-29.31\%
+Field/chunk vs. event proof (median bytes)
++
+32.17
+%
++32.17\%
+In Table
+S17
+, one record per seed lacks a required witness; the event proof can omit a changed event outside the selected association, whereas a mapped whole record protects the full record. Against the unmapped signed record, the 29.31% mean per-seed disclosure reduction did not meet the 50% target.
+Method-to-packet definitions.
+Table
+S4
+distinguishes the measurement protocols (rows from separate protocols are descriptive and should not be ranked across tables); Table
+S15
+identifies what each packet contains. The field/chunk opening comparison is not the self-contained TAPL packet comparison. Costs and ratios are interpreted only within one row’s protocol. Offline factoring bounds are not measured transport costs, and the implemented cache is evaluated in Appendix
+E
+.
+Authentication paths and catalog material contribute bytes as well as payload. A smaller payload need not give a smaller packet.
+Cross-language conformance.
+Table
+S18
+tests a source-informed implementation; shared fixtures are not independent evidence of complete correctness.
+Table S18:
+Shared conformance fixtures, not a clean-room implementation.
+Suite
+Fixtures
+Mismatches
+Packet contract per property seed
+10,006
+0
+TAPL
+41,856
+0
+Table S19:
+Paired replay with and without recording.
+Endpoint
+Unchanged pairs
+Trajectory, actions, calls and answer
+1,152/1,152
+C.4
+Conflict-aware support contract
+For a claim–span pair
+(
+c
+,
+s
+)
+(c,s)
+, let
+L
+⁡
+(
+c
+,
+s
+)
+L(c,s)
+denote the case-folded substring or
+0.5
+0.5
+token-overlap predicate in Eq. (
+S2
+). Let
+N
+⁡
+(
+x
+)
+N(x)
+,
+E
+⁡
+(
+x
+)
+E(x)
+, and
+T
+⁡
+(
+x
+)
+T(x)
+denote normalized numeric, entity, and temporal atoms, and let
+P
+⁡
+(
+c
+,
+s
+)
+P(c,s)
+denote configured polarity or contradiction pairs split between
+c
+c
+and
+s
+s
+. The guard accepts
+(
+c
+,
+s
+)
+(c,s)
+when
+typed
+​
+_
+​
+guard
+​
+_
+​
+accept
+⁡
+(
+c
+,
+s
+)
+=
+L
+⁡
+(
+c
+,
+s
+)
+\displaystyle\operatorname{typed\_guard\_accept}(c,s)=L(c,s)
+1
+[
+N
+(
+c
+)
+⊆
+N
+(
+s
+)
+]
+1
+[
+E
+(
+c
+)
+⊆
+E
+(
+s
+)
+]
+\displaystyle\mathbf{1}[N(c)\subseteq N(s)]\,\mathbf{1}[E(c)\subseteq E(s)]
+1
+[
+T
+(
+c
+)
+⊆
+T
+(
+s
+)
+]
+1
+[
+P
+(
+c
+,
+s
+)
+=
+∅
+]
+.
+\displaystyle\mathbf{1}[T(c)\subseteq T(s)]\,\mathbf{1}[P(c,s)=\emptyset].
+The existing guard application uses the any-span diagnostic: it accepts when at least one cited span satisfies
+typed
+​
+_
+​
+guard
+​
+_
+​
+accept
+⁡
+(
+c
+,
+s
+)
+=
+1
+\operatorname{typed\_guard\_accept}(c,s)=1
+. Structural integrity is checked independently.
+Runtime and resource accounting.
+Table
+S19
+tests whether enabling structural recording changes the saved behavior.
+Appendix D
+Additional Results and Analysis
+Semantic and policy application scope.
+Structural validity, model-judged support, and question-answering utility are separate endpoints.
+D.1
+Claim-emission and transplant audit
+The matched substitutions in Table
+S21
+test whether binding the claim to its recorded evidence detects a changed association; the seed-13 clean false-rejection rate is 0.0, and its exact clean denominator is unavailable.
+Table S20:
+Substitution detections by construction seed.
+Seed
+Detected / tested
+13
+1,262/1,262
+17
+1,268/1,268
+23
+1,261/1,261
+Table S21:
+Malicious-packet acceptance by mechanism (lower is better).
+Mechanism
+Deletion
+Extra
+Supplied reads (rate)
+1
+1
+Re-execution (rate)
+0
+1
+Updated Manual ACC (count)
+0/9,216
+0/9,216
+TAPL-ACC
+(count)
+0/9,216
+0/9,216
+A transplanted claim, span, or trace prefix remains locally well-formed in isolation; detection comes from the claim-emission anchor and joint SHA-256 commitment linking the emitted substring, retrieved span digest, canonical event prefix, and manifest snapshot.
+Illustrative temporal substitution.
+Suppose
+e
+0
+e_{0}
+delivers “Alice was born in Lyon,”
+e
+1
+e_{1}
+emits claim
+c
+A
+c_{A}
+with that text,
+e
+2
+e_{2}
+later delivers “Lyon is in France,” and
+e
+3
+e_{3}
+emits claim
+c
+B
+c_{B}
+with that second text. An attacker assigns the
+e
+2
+e_{2}
+reference to
+c
+A
+c_{A}
+and updates its local quote/hash while retaining the claimed emission position
+e
+1
+e_{1}
+. Corpus membership still succeeds, but the witnessed verifier rejects
+2
+<
+1
+2<1
+as false, and the original protected root rejects the rewritten witness leaf. A signed whole record also rejects any post-seal edit of this record; a full signed record with an explicit map can also diagnose the temporal violation. A corpus-only reference check lacks the observation-to-emission relation. This construction is illustrative rather than an empirical trial, and semantic sufficiency is evaluated independently.
+D.2
+Alternative dependency mechanisms and malicious packet producers
+The main query/compiler comparison in Table
+2
+uses the same primitive semantics and external trust context for full records and selective views. Table
+3
+isolates changes to dependencies. Each revision is re-sealed with the new schema/catalog digest; old records are evaluated with their original catalog. A stale template carries its original field selection into the new query and is rejected on missing dependencies by a conforming verifier. For diagnostic comparison, a permissive stale verifier can expose omitted-input false acceptance, recorded separately from fail-closed rejection. These two outcomes must not share a denominator.
+Malicious packet producers.
+With the signed context fixed, we test required-object deletion separately from adding unexplained payloads. Table
+S21
+reports acceptance rather than detection: rates for the two weak interfaces and accepted/tested counts on the matched carrier population for the exact-set arms.
+Table
+3
+reports the stale-template comparison; fully updated Manual ACC and TAPL-ACC agree on the controlled cells. Table
+S22
+reports automated migration outcomes, not human maintenance effort.
+Table S22
+:
+Automated schema migration outcomes (not human effort).
+Outcome
+Manual spec.
+TAPL
+Correct
+27/240
+8/240
+Silent acceptance
+0/240
+0/240
+Post-seal availability/verdict error
+129/240
+67/240
+Pre-seal failure
+4
+93
+Table S23:
+Expanded catalog versus offline sharing bound.
+Encoding
+Mean bytes
+Expanded
+58,967.14
+Offline sharing bound
+24,258.06
+Table S24:
+Within-protocol batch savings versus separate openings.
+Natural batch size
+Byte reduction
+2
+38.15%
+4
+63.47%
+Signed-AST repetition.
+Each of seven schema migrations inserted six identical subtrees: one distinct insertion and five redundant copies. Table
+S24
+compares the expanded catalog with an offline sharing bound; implemented catalogs remain expanded, not compressed.
+D.2.1
+Value-dependent witness pointers and evidence counts
+The fixed grammar does not admit arbitrary value-dependent pointer and count programs. The bounded record and packet experiments in Appendix
+E
+test a dedicated count profile, not a change to that grammar.
+The field/chunk opening and its hierarchical mapped control disclose the same objects and bytes under their matched serialization. Table
+S15
+distinguishes these openings from self-contained TAPL-ACC packets, which also carry signed program material (Table
+2
+).
+D.3
+Batched audits and property ablation
+For claims selected from one run, separate openings repeat authenticated objects while batching takes their union before serialization. Table
+S24
+reports savings for natural groups with enough witnessed claims; only eight trajectories qualify at four claims. Larger controlled batches resample real payloads; repeated text at distinct authenticated positions remains distinct.
+Controlled batches of eight and sixteen used more bytes than one full record.
+Figure S1
+:
+Leave-one-property-out contract ablation. Unlabelled blue cells equal 1.0000; rose cells show targeted drops, and false rejection (right) uses unmodified bundles.
+Property-necessity ablation.
+Figure
+S1
+removes one property check at a time on the applicable cases in each family, holding task identities, sealed inputs, and unrelated checks fixed. The P6 removal is a deterministic re-execution diagnostic. Removing P1, P3, P4, P5, P6, or P7 drops detection of its targeted attack family from
+1.0000
+1.0000
+to
+0.0000
+0.0000
+, with
+0.0000
+0.0000
+false rejection. By contrast, removing P2 drops source-swap detection to
+0.0547
+0.0547
+(where residual failures come only from length mismatches) and yields a
+0.0547
+0.0547
+false-rejection rate on valid spans.
+D.4
+Semantic evidence and agent evaluation
+Structural acceptance and semantic support ask different questions. Table
+S26
+compares certificate validity with automated judgments, not human labels.
+Table S25:
+Certificate validity versus automated model judge.
+Setting
+Cohen’s
+κ
+\kappa
+HotpotQA
+0.033
+Independent 2WikiMultiHopQA check
+0
+Table S26:
+Human annotation status for exported claim–span pairs.
+Endpoint
+Result
+Claim–span pairs exported
+192
+Human labels
+Not collected
+Table S27:
+Clean-route exact match (Qwen3.5-2B).
+Clean route
+Exact match
+Plain
+0.348–0.376
+Guarded
+0.288–0.334
+Table S28:
+Matched detailed versus generic feedback counts (Qwen3-4B).
+Endpoint (count)
+Detailed
+Generic
+Correct with citation support
+194
+181
+Parsed
+595
+592
+Exact match
+228
+211
+Abstained
+113
+144
+Table S29
+:
+Conflict-aware route resistance.
+Perturbation
+Resisted / tested
+Prompt
+111/120
+Tool output
+116/120
+Table S30
+:
+Guard-on minus guard-off contrasts (pp) within each setting.
+Dataset and agent
+FA diff.
+Exact-match diff.
+HotpotQA, Qwen3.5-2B
+−
+45.63
+-45.63
+−
+7.17
+-7.17
+HotpotQA, Qwen3-4B (format feedback on)
+−
+23.66
+-23.66
+−
+5.83
+-5.83
+2WikiMultiHopQA, Qwen3-4B
+−
+35.80
+-35.80
+−
+2.33
+-2.33
+Evidence-set support and single-span diagnostics.
+The full-evidence-set judge can consider several spans jointly; a single-span diagnostic cannot. Table
+S26
+records the status of human annotation; an export is not a human validation set.
+Online guard application.
+Passing the output-parse gate depends on the route. Table
+S28
+reports exact-match ranges across seeds and guarded configurations; it is descriptive rather than a paired causal comparison.
+Detailed versus generic feedback.
+Table
+S28
+compares the two feedback messages across 600 matched Qwen3-4B HotpotQA question–seed pairs with guard, model, and question identities matched. The primary endpoint is a correct answer with citation support, not structural certificate validity. Detailed minus generic feedback is
++
+2.17
++2.17
+percentage points (95% CI
+[
+0.00
+,
+4.67
+]
+[0.00,4.67]
+), below the prespecified three-point gain with a zero lower bound, so equivalence remains unsettled.
+Factorial ablation of audit and decision mechanisms.
+Table
+S30
+contrasts guard on versus off with format feedback on in each dataset and backbone, where FA denotes silver false acceptance and differences are in percentage points. Table
+S30
+reports observed resistance on the conflict-aware route without a matched dynamic no-guard control. Because these populations are treatment-dependent, they are not pooled.
+Only one of four pooled HotpotQA Qwen3.5-2B arms passed the parse gate. In the Qwen3-4B HotpotQA comparison, the false-acceptance difference was zero on the 487 commonly answered keys. Changes on the full population can reflect abstention.
+Audit-only behavioral non-interference.
+The paired replay in Table
+S19
+toggles recording without changing the policy. This comparison tests non-interference, not whether semantic feedback changes answers.
+Appendix E
+Additional Bounded and Cached Evaluations
+These experiments use sealed records and constructed inputs. The fixed grammar and the isolated witness-count profile are evaluated separately.
+Table S31:
+Paired transport comparison on 18,432 constructed cells.
+Arm
+Mean bytes
+Verify (ms)
+Manual ACC
+16,958
+0.846
+Self-contained TAPL
+75,925
+4.297
+Warm catalog
+17,136
+10.982
+Standalone cold
+75,998
+19.151
+E.1
+Authenticated caching and bounded verification
+A locally cached catalog may replace an embedded catalog only if the verifier authenticates it against the pinned commitment. Cold packets include the catalog; warm packets do not. Table
+S31
+gives packet sizes and local verification times (medians of per-cell verification means; cold retrieval is local, not over a network).
+Each arm reproduced 18,432/18,432 tuples. Per arm, clean false rejections, accepted deletions, and accepted extra payloads were each 0/9,216; accepted omissions were 0/8,240, and accepted malformed packets were 0/2,688. Cache-specific misses were 0/192 per class. The verifier accepted 48 harmless optional-field omissions and rejected all 192 unavailable-source cases. Warm transmission cost 178 bytes more per cell than Manual ACC; no catalog among 2,628 broke even cumulatively.
+Table S32
+:
+Two bounded experiments on the same records; the checks are not interchangeable.
+Endpoint
+Observed
+Record-level agreements
+384
+Dynamic / static program (bytes)
+273 / 3,960
+Honest packet tuple agreements
+384/384
+Applicable altered packets rejected
+2,319/2,319
+Dynamic / manual / static median packet (bytes)
+11,073 / 15,194.5 / 94,031
+Bounded dynamic evidence-count prototype.
+Table
+S32
+distinguishes the bounded evaluator, which reads the witness count from the record, from the packet test. The isolated packet profile also authenticates its inputs; it is not a general-purpose dynamic language.
+Manual specifications express the witness reads in every tested case. The packet profile does not implement arbitrary value-dependent programs.
+Table S33
+:
+Independent finite tests of the six primitives.
+Suite
+Outcome
+Differential, footprint, metamorphic
+No mismatches on 720 cases
+Negative footprints
+0 misses in 2,400 tests
+Independent primitive reference semantics.
+Only canonical JSON and hashing are shared with the primitive reference. The finite tests in Table
+S33
+check examples of the footprint rules rather than proving them.
+Program-derived proofs and verifiable queries.
+TAPL shares with
+λ
+∙
+\lambda^{\bullet}
+[
+16
+]
+the idea of deriving authentication proofs from program execution instead of maintaining a separate proof specification per data structure. Whereas
+λ
+∙
+\lambda^{\bullet}
+compiles general functional data structures into prover and verifier computations, TAPL restricts evaluation to a finite, capability-scoped catalog over sealed claim-local trace objects. Auditors choose claims and diagnostics only after sealing, and the verifier checks exact supplied-object equality under the sealed catalog’s semantics, rejecting both missing reads and unexplained extra payloads. Verifiable SQL systems such as IntegriDB
+[
+32
+]
+and vSQL
+[
+33
+]
+prove query correctness and completeness over outsourced relational tables via authenticated indexes or polynomial delegation. Tamper-evident logging
+[
+5
+]
+proves event membership, append-only history consistency, and predicate search on untrusted log servers. Those systems target general outsourced databases or log servers. Our formulation assumes a trusted pre-seal recorder and targets post-seal selective opening of claim-to-observation bindings, without claiming broader expressiveness or weaker trust assumptions.
+Table S34
+:
+Natural clean populations, seeds 13/17/23 in order. Witness counts are extractor-relative.
+Endpoint
+2Wiki,
+Qwen3.5-2B
+HotpotQA,
+Qwen3-4B
+Parse rate
+0.862/0.840/0.886
+0.988/0.988/0.984
+Exact match
+0.338/0.344/0.340
+0.446/0.428/0.434
+Non-unit witness share
+7.68%
+7.80%
+Static programs per 1,000 claims
+2,305.9
+1,481.4
+Fully witnessed final scalars
+0/1,484
+0/1,499
+Witnesses on natural question populations.
+The plain-route populations in Table
+S34
+differ in both dataset and backbone. These descriptive endpoints are not a matched model contrast.
+On clean HotpotQA with Qwen3.5-2B, the non-unit witness share was 4.18%. These descriptive populations do not isolate a backbone effect.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

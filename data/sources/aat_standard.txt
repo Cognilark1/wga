@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agent Audit Trail (AAT) — AI Agent Audit Log & Evidence Standard</title>
+<link rel="canonical" href="https://aat-standard.org/" />
+<meta name="description" content="The Agent Audit Trail (AAT) is the open standard for AI agent audit logs and evidence: tamper-evident, hash-chained, court-grade records of every AI agent action. Built on IETF draft-sharif-agent-audit-trail, mapped to the EU AI Act, independently implemented and cited." />
+<meta name="keywords" content="AI agent audit trail, AI audit logs, agent audit trail standard, AI evidence, tamper-evident AI logs, AI agent logging, court-admissible AI evidence, EU AI Act logging, AI agent accountability, AAT standard, draft-sharif-agent-audit-trail, AI decision evidence, agent evidence trail" />
+<meta name="author" content="Raza Sharif, CyberSecAI Ltd" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://aat-standard.org/" />
+<meta property="og:site_name" content="Agent Audit Trail (AAT)" />
+<meta property="og:title" content="Agent Audit Trail — The Open Standard for AI Agent Audit Logs & Evidence" />
+<meta property="og:description" content="Tamper-evident, hash-chained, court-grade records of every AI agent action. 182 normative requirements. Built on IETF draft-sharif-agent-audit-trail. Supported by global leaders in law and evidence." />
+<meta property="og:image" content="https://aat-standard.org/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://aat-standard.org/og-card.png" />
+<meta name="twitter:title" content="Agent Audit Trail — AI Agent Audit Log & Evidence Standard" />
+<meta name="twitter:description" content="The evidence-grade record of what an AI agent actually did. Open, IETF-drafted, independently implemented." />
+<meta name="theme-color" content="#faf8f4" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='14' width='72' height='72' rx='16' fill='none' stroke='%23d97706' stroke-width='12'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&f[]=jetbrains-mono@400,500,700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#faf8f4; --bg2:#f4f1ea; --card:#ffffff;
+  --ink:#1c1917; --ink2:#44403c; --dim:#78716c;
+  --line:#e7e2d8; --line2:#efeae0;
+  --amber:#d97706; --amber2:#b45309; --honey:#f59e0b;
+  --grad:linear-gradient(120deg,#f59e0b,#ea580c);
+  --green:#047857; --navy:#1e3a5f;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;
+  --sans:"Switzer","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 var(--sans);overflow-x:clip}
+a{color:var(--amber2);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.28em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+@media(max-width:640px){.wrap{padding:0 20px}}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;height:80px;max-width:1900px}
+.markk{display:flex;align-items:center;gap:11px;font-weight:700;font-size:18px;letter-spacing:-.02em;color:var(--ink)}
+.markk svg{width:27px;height:27px}
+.markk b{color:var(--amber);font-weight:700}
+nav{margin-left:auto;margin-right:18px;display:flex;gap:6px;font-family:var(--mono);font-size:15px;font-weight:650;flex:none;align-items:center}
+nav a{color:var(--ink2);white-space:nowrap;padding:10px 15px;border-radius:99px;transition:background .15s,color .15s}
+nav a:hover{color:var(--amber2);background:rgba(217,119,6,.09);text-decoration:none}
+@media(max-width:1560px){nav{display:none}}
+.hcta{font-family:var(--mono);font-size:14px;font-weight:700;background:var(--ink);color:#faf8f4;
+  padding:13px 26px;border-radius:99px;transition:background .2s;white-space:nowrap;flex:none}
+.hcta:hover{background:#000;text-decoration:none}
+
+/* hero */
+.hero{padding:110px 0 90px;background:
+  radial-gradient(900px 420px at 85% -10%, rgba(245,158,11,.10), transparent 60%), var(--bg)}
+.kicker{display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);font-size:clamp(15px,1.8vw,20px);font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--amber2);margin-bottom:32px;border:1.5px solid rgba(217,119,6,.35);
+  background:#fff;border-radius:99px;padding:14px 30px;box-shadow:0 2px 10px rgba(217,119,6,.08)}
+.kicker i{width:9px;height:9px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+h1{font-size:clamp(38px,5.6vw,64px);font-weight:700;letter-spacing:-.032em;line-height:1.05;max-width:21ch;margin-bottom:28px}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:clamp(17px,1.9vw,20px);color:var(--ink2);max-width:66ch;line-height:1.75;margin-bottom:20px}
+.sub b{color:var(--ink);font-weight:600}
+.rev{font-size:clamp(18px,2vw,22px);color:var(--ink2);margin:6px 0 40px;max-width:62ch;line-height:1.6;
+  border-left:4px solid var(--amber);padding:18px 26px;background:#fff;border-radius:0 16px 16px 0;
+  box-shadow:0 1px 2px rgba(28,25,23,.05)}
+.rev b{color:var(--ink);font-weight:700}
+.rev .draftname{font-family:var(--mono);font-size:.86em;color:var(--amber2);font-weight:700}
+.ctarow{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:52px}
+.cta{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:14.5px;font-weight:700;
+  background:var(--ink);color:#faf8f4;padding:16px 30px;border-radius:99px;transition:background .2s,transform .15s}
+.cta:hover{background:#000;transform:translateY(-1px);text-decoration:none}
+.cta--ghost{background:transparent;color:var(--amber2);border:1.5px solid var(--amber);padding:14.5px 28px}
+.cta--ghost:hover{background:rgba(217,119,6,.07)}
+.cred{display:flex;flex-wrap:wrap;gap:34px;border-top:1px solid var(--line);padding-top:30px;max-width:960px}
+.cred div{max-width:290px}
+.cred b{display:block;font-size:15px;font-weight:650;margin-bottom:5px;color:var(--ink)}
+.cred p{font-size:14px;color:var(--dim);line-height:1.6}
+
+/* leadership band */
+.leads{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:64px 0}
+.leads .kick{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--amber2);text-align:center;margin-bottom:10px}
+.leads h2{text-align:center;margin:0 auto 18px;max-width:30ch}
+.leads .intro{font-size:17px;color:var(--ink2);line-height:1.7;max-width:76ch;margin:0 auto 46px;text-align:center}
+.leads .intro b{color:var(--ink);font-weight:650}
+.leadgrid{display:grid;gap:0;max-width:980px;margin:0 auto;border:1px solid var(--line);border-radius:20px;
+  overflow:hidden;box-shadow:0 2px 24px -12px rgba(28,25,23,.12)}
+@media(min-width:860px){.leadgrid{grid-template-columns:1fr 1fr}}
+.leadcard{padding:40px 42px;background:var(--bg)}
+.leadcard:first-child{border-right:1px solid var(--line)}
+@media(max-width:859px){.leadcard:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+.leadcard .lane{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--amber2);display:block;margin-bottom:18px}
+.leadcard .markrow{height:110px;display:flex;align-items:center;margin-bottom:20px}
+.leadcard .markrow img{height:104px;width:auto;display:block}
+.leadcard .apmark{display:flex;align-items:center;gap:14px}
+.leadcard .apmark svg{width:64px;height:64px}
+.leadcard .apmark .nm{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.leadcard .apmark .nm b{color:var(--amber)}
+.leadcard .apmark .co{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+.leadcard .who{font-size:23px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.leadcard .role{font-size:14.5px;color:var(--dim);margin-bottom:12px;line-height:1.5;min-height:44px}
+.leadcard .award{margin-bottom:14px}
+.leadcard .award a{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--amber2);
+  border:1.5px solid rgba(217,119,6,.35);background:rgba(217,119,6,.06);border-radius:99px;padding:7px 14px;line-height:1.45}
+.leadcard .award a:hover{background:rgba(217,119,6,.12);text-decoration:none}
+.leadcard p{font-size:14.5px;color:var(--ink2);line-height:1.68}
+.leads .joint{font-size:15.5px;color:var(--ink2);line-height:1.7;max-width:76ch;margin:38px auto 0;text-align:center}
+.leads .joint b{color:var(--ink)}
+.leadquote{max-width:66ch;margin:34px auto 0;text-align:center;border:0}
+.leadquote p{font-size:clamp(19px,2.2vw,24px);font-style:italic;font-weight:500;color:var(--ink);line-height:1.5;margin-bottom:12px}
+.leadquote cite{font-family:var(--mono);font-size:13px;font-style:normal;color:var(--dim)}
+
+/* stats */
+.stats{background:var(--ink);color:#faf8f4}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.stats .wrap{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:46px 22px;text-align:center;border-left:1px solid rgba(250,248,244,.12)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:clamp(30px,3.6vw,46px);font-weight:700;letter-spacing:-.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat span{font-family:var(--mono);font-size:11px;color:rgba(250,248,244,.55);text-transform:uppercase;
+  letter-spacing:.12em;line-height:1.7;display:block;margin-top:8px}
+
+/* sections */
+section{padding:110px 0}
+section.alt{background:var(--bg2)}
+.shead{display:grid;grid-template-columns:280px 1fr;gap:48px;margin-bottom:64px;align-items:start}
+@media(max-width:900px){.shead{grid-template-columns:1fr;gap:14px}}
+.sk{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);padding-top:10px}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:700;letter-spacing:-.028em;line-height:1.12;max-width:24ch;margin-bottom:22px}
+.lead{font-size:17.5px;color:var(--ink2);max-width:62ch;line-height:1.75;margin-bottom:18px}
+.lead b{color:var(--ink);font-weight:600}
+.lead i{font-style:italic}
+
+/* requirements grid */
+.reqgrid{display:grid;gap:22px}
+@media(min-width:880px){.reqgrid{grid-template-columns:1fr 1fr}}
+.reqcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 34px 30px;
+  box-shadow:0 1px 2px rgba(28,25,23,.04);transition:box-shadow .25s,transform .25s}
+.reqcard:hover{box-shadow:0 14px 40px -18px rgba(28,25,23,.18);transform:translateY(-2px)}
+.reqcard .rid{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--amber);display:block;margin-bottom:14px}
+.reqcard h3{font-size:19px;font-weight:650;letter-spacing:-.015em;margin-bottom:10px}
+.reqcard p{font-size:15px;color:var(--ink2);line-height:1.7}
+.reqcard code{font-family:var(--mono);font-size:.85em;color:var(--amber2);background:rgba(217,119,6,.07);
+  padding:.12em .45em;border-radius:5px;border:1px solid rgba(217,119,6,.15)}
+
+/* differentiators */
+.diffs{display:grid;gap:0;border-top:1px solid var(--line)}
+.diffrow{display:grid;grid-template-columns:70px 300px 1fr;gap:40px;padding:34px 6px;border-bottom:1px solid var(--line);align-items:baseline}
+@media(max-width:900px){.diffrow{grid-template-columns:1fr;gap:8px}}
+.diffrow .n{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--amber)}
+.diffrow h3{font-size:20px;font-weight:650;letter-spacing:-.018em}
+.diffrow p{font-size:16px;color:var(--ink2);line-height:1.7;max-width:62ch}
+.diffrow p b{color:var(--ink);font-weight:600}
+
+/* adoption */
+.adopt{display:grid;gap:22px}
+@media(min-width:880px){.adopt{grid-template-columns:1fr 1fr}}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 32px;
+  box-shadow:0 1px 2px rgba(28,25,23,.04)}
+.acard .top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.acard .who{font-size:18px;font-weight:650;letter-spacing:-.015em}
+.acard .sub2{font-family:var(--mono);font-size:11px;color:var(--dim);display:block;margin-top:2px}
+.tag{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 13px;border-radius:99px;border:1.5px solid;white-space:nowrap}
+.tag.impl{color:var(--green);border-color:rgba(4,120,87,.35);background:rgba(4,120,87,.05)}
+.tag.cite{color:var(--navy);border-color:rgba(30,58,95,.3);background:rgba(30,58,95,.05)}
+.tag.fmt{color:var(--amber2);border-color:rgba(217,119,6,.35);background:rgba(217,119,6,.05)}
+.acard p{font-size:14.5px;color:var(--ink2);line-height:1.65;margin-bottom:14px}
+.acard a{font-family:var(--mono);font-size:13px}
+.claimnote{margin-top:40px;font-size:14px;color:var(--dim);max-width:82ch;line-height:1.75;
+  border-left:3px solid var(--amber);padding:16px 22px;background:#fff;border-radius:0 12px 12px 0}
+.claimnote b{color:var(--ink2)}
+
+/* implementations */
+.navlive{position:relative}
+.navlive i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);
+  margin-left:7px;vertical-align:middle;animation:npulse 2s infinite}
+@keyframes npulse{0%{box-shadow:0 0 0 0 rgba(4,120,87,.5)}70%{box-shadow:0 0 0 6px rgba(4,120,87,0)}100%{box-shadow:0 0 0 0 rgba(4,120,87,0)}}
+.implgrid{display:grid;gap:22px}
+@media(min-width:960px){.implgrid{grid-template-columns:1fr 1fr 1fr}}
+.icard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 32px;
+  box-shadow:0 1px 2px rgba(28,25,23,.04);transition:transform .25s,box-shadow .25s,border-color .25s}
+.icard:hover{transform:translateY(-4px);box-shadow:0 14px 34px -14px rgba(28,25,23,.18);border-color:rgba(217,119,6,.4)}
+.icard .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.icard .who{font-size:19px;font-weight:700;letter-spacing:-.015em;font-family:var(--mono)}
+.icard .meta{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-bottom:14px}
+.icard p{font-size:14.5px;color:var(--ink2);line-height:1.65;margin-bottom:16px}
+.icard p b{color:var(--ink)}
+.icard .links{display:flex;flex-wrap:wrap;gap:14px}
+.icard .links a{font-family:var(--mono);font-size:13px}
+.tag.ref{color:#fff;border-color:transparent;background:var(--grad)}
+.interop{margin-top:44px;background:var(--card);border:1.5px solid rgba(4,120,87,.35);border-radius:20px;
+  padding:38px 40px;box-shadow:0 2px 20px -10px rgba(4,120,87,.15)}
+@media(max-width:700px){.interop{padding:26px 22px}}
+.interop .ik{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--green);margin-bottom:16px}
+.interop p{font-size:16.5px;color:var(--ink2);line-height:1.75;max-width:80ch}
+.interop p b{color:var(--ink)}
+.iflow{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:26px 0 8px;font-family:var(--mono)}
+.iflow .node{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 22px;
+  font-size:13.5px;font-weight:700;color:var(--ink)}
+.iflow .node small{display:block;font-weight:500;font-size:10.5px;color:var(--dim);margin-top:3px}
+.iflow .beam{flex:1;min-width:90px;height:2px;position:relative;margin:0 4px;
+  background:repeating-linear-gradient(90deg,var(--green) 0 8px,transparent 8px 16px);
+  background-size:200% 100%;animation:beamflow 1.2s linear infinite}
+@keyframes beamflow{from{background-position:0 0}to{background-position:-32px 0}}
+.iflow .beam::after{content:"";position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left-color:var(--green)}
+.iflow .verd{border:1.5px solid rgba(4,120,87,.45);background:rgba(4,120,87,.06);color:var(--green);
+  border-radius:14px;padding:14px 22px;font-size:13.5px;font-weight:800;animation:verdpulse 2.4s infinite}
+@keyframes verdpulse{0%,100%{box-shadow:0 0 0 0 rgba(4,120,87,.25)}50%{box-shadow:0 0 0 9px rgba(4,120,87,0)}}
+@media(prefers-reduced-motion:reduce){.iflow .beam,.iflow .verd,.navlive i{animation:none}}
+
+/* law band */
+.law{background:var(--ink);color:#faf8f4;padding:110px 0}
+.law .sk{color:var(--honey)}
+.law h2{color:#faf8f4}
+.law .lead{color:rgba(250,248,244,.8)}
+.law .lead b{color:#fff}
+.lawpts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.lawpts span{font-family:var(--mono);font-size:12.5px;color:#fcd9a4;border:1px solid rgba(245,158,11,.35);
+  border-radius:99px;padding:9px 18px;background:rgba(245,158,11,.07)}
+.ruo{margin-top:46px;border:1px solid rgba(250,248,244,.18);border-radius:18px;padding:36px 38px;
+  background:rgba(250,248,244,.045)}
+@media(max-width:700px){.ruo{padding:26px 22px}}
+.ruo .head{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:18px}
+.ruo .chip{background:#fff;border-radius:12px;padding:8px 16px;display:grid;place-items:center}
+.ruo .chip img{height:56px;width:auto;display:block}
+.ruo h3{font-size:19px;font-weight:650;letter-spacing:-.015em;color:#faf8f4;line-height:1.4}
+.ruo p{font-size:16px;color:rgba(250,248,244,.82);line-height:1.7;max-width:78ch;margin-bottom:20px}
+.ruo p b{color:#fff}
+.ruo blockquote{border-left:3px solid var(--honey);padding:6px 0 6px 22px;margin:0}
+.ruo blockquote p{font-size:18px;font-style:italic;color:#fcd9a4;margin-bottom:10px;max-width:60ch}
+.ruo cite{font-family:var(--mono);font-size:12.5px;font-style:normal;color:rgba(250,248,244,.6)}
+
+/* join */
+.paths{display:grid;gap:22px;margin:56px 0 48px}
+@media(min-width:880px){.paths{grid-template-columns:1fr 1fr 1fr}}
+.path{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 32px;
+  box-shadow:0 1px 2px rgba(28,25,23,.04)}
+.path .n{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--amber);margin-bottom:14px;display:block}
+.path h3{font-size:18.5px;font-weight:650;margin-bottom:10px;letter-spacing:-.015em}
+.path p{font-size:14.5px;color:var(--ink2);line-height:1.68}
+
+/* pull quote */
+.pull{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.25;
+  margin:34px 0 30px;max-width:24ch}
+.pull em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pull small{display:block;font-size:16px;font-weight:400;color:var(--ink2);letter-spacing:0;margin-top:10px;max-width:52ch;line-height:1.6}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:54px 0 50px;background:var(--bg2)}
+footer .cols{display:flex;gap:32px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;margin-bottom:26px}
+footer .cols a{color:var(--dim)}
+footer .cols a:hover{color:var(--amber2)}
+.legal{font-size:14px;color:var(--dim);line-height:1.75;max-width:92ch}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aat-standard.org/#website",
+      "url": "https://aat-standard.org/",
+      "name": "Agent Audit Trail (AAT) Standard",
+      "description": "The open standard for AI agent audit logs and evidence-grade records of AI agent actions."
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aat-standard.org/#org",
+      "name": "CyberSecAI Ltd",
+      "url": "https://cybersecai.co.uk",
+      "location": "London, United Kingdom",
+      "founder": { "@id": "https://aat-standard.org/#raza" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://aat-standard.org/#raza",
+      "name": "Raza Sharif",
+      "jobTitle": "Founder & CEO, CyberSecAI Ltd; Author, Agent Audit Trail standard",
+      "url": "https://razasharif.substack.com",
+      "sameAs": ["https://orcid.org/0009-0001-5126-4722", "https://datatracker.ietf.org/doc/draft-sharif-agent-audit-trail/"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://aat-standard.org/#mainenti",
+      "name": "Daniela Mainenti",
+      "honorificPrefix": "Prof.",
+      "jobTitle": "President & Scientific Director, RUO — Research Unit One; Professor of Comparative Criminal Procedure",
+      "url": "https://www.ruounit.it/"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://aat-standard.org/#standard",
+      "headline": "Agent Audit Trail (AAT): the evidence-grade record format for AI agent actions",
+      "author": { "@id": "https://aat-standard.org/#raza" },
+      "datePublished": "2026-03-29",
+      "dateModified": "2026-09-25",
+      "about": ["AI agent audit trail", "AI audit logs", "AI evidence", "tamper-evident logging", "EU AI Act record-keeping"],
+      "url": "https://aat-standard.org/",
+      "isBasedOn": "https://datatracker.ietf.org/doc/draft-sharif-agent-audit-trail/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aat-standard.org/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is an AI agent audit trail?",
+          "acceptedAnswer": { "@type": "Answer", "text": "An AI agent audit trail is a structured, tamper-evident record of every consequential action an autonomous AI agent takes — which agent acted, under whose authority, what it did, and with what outcome. The Agent Audit Trail (AAT) standard specifies that record: twelve mandatory fields, hash-chained and signed, written before the action executes." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is an audit trail different from ordinary AI logging?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ordinary logs can be edited by the operator that produced them, so they prove nothing to an outside party. An AAT trail is hash-chained (any later edit is detectable), signed (authorship cannot be denied), recorded before execution, and verifiable offline with public keys alone — the properties that turn a log into evidence." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the EU AI Act require AI audit logs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Article 12 of the EU AI Act requires automatic record-keeping for high-risk AI systems, with related obligations in Articles 15, 19, 21 and 26. The AAT standard includes a clause-level mapping to these obligations, together with SOC 2, ISO/IEC 42001, ISO/IEC 24970, prEN 18229-1 and PCI DSS v4." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI agent records be used as evidence in court?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only if they can survive challenge. Courts assess authenticity, integrity, reliability and chain of custody. AAT is designed for those tests — tamper-evident chaining, independent verifiability, and a legal-evidence methodology (LawTrace, by RUO — Research Unit One) developed with scholars of law and comparative justice." }
+        },
+        {
+          "@type": "Question",
+          "name": "Who maintains the Agent Audit Trail standard?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AAT is authored and maintained by Raza Sharif (CyberSecAI Ltd, London) as an IETF Internet-Draft series — draft-sharif-agent-audit-trail — public since 29 March 2026 and actively revised. A working group refines the requirement families; anyone can review, implement or join." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="markk" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" stroke="#1c1917" stroke-width="1.7"/>
+        <path d="M7.5 12.5l3 3 6-6.5" stroke="#d97706" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Agent<b>AuditTrail</b>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#standard">the standard</a>
+      <a href="#requirements">requirements</a>
+      <a href="#different">why AAT</a>
+      <a href="#research">research</a>
+      <a href="#implementations" class="navlive">implementations<i></i></a>
+      <a href="#adoption">adoption</a>
+      <a href="#law">law &amp; evidence</a>
+      <a href="#faq">FAQ</a>
+      <a href="#join">contribute</a>
+    </nav>
+    <a class="hcta" href="#join">Join the working group</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <p class="kicker"><i></i>The open standard for AI agent audit trails and evidence</p>
+      <h1>The evidence-grade record of what an AI agent <em>actually did</em>.</h1>
+      <p class="sub">The <b>Agent Audit Trail (AAT)</b> is an open, implementable standard for recording every
+        consequential action an autonomous agent takes &mdash; signed, hash-chained, recorded <b>before execution</b>,
+        and verifiable by parties who do not trust the operator.</p>
+      <p class="rev">Built on <span class="draftname">draft-sharif-agent-audit-trail</span> &mdash; currently at
+        <b>revision&nbsp;06</b> and <b>actively updated</b> in the open on the IETF Datatracker, with a public,
+        timestamped revision history dating from <b>29&nbsp;March&nbsp;2026</b>. Independently implemented and cited
+        across industry, standards and academic work.</p>
+      <div class="ctarow">
+        <a class="cta" href="https://datatracker.ietf.org/doc/draft-sharif-agent-audit-trail/" rel="noopener">Read the draft on IETF Datatracker</a>
+        <a class="cta cta--ghost" href="#requirements">See the requirements &darr;</a>
+      </div>
+      <div class="cred">
+        <div><b>Supported in law &amp; evidence</b>
+          <p>Developed with global leaders in law, evidence and comparative justice, so the record stands up where it matters &mdash; in front of auditors, regulators and courts.</p></div>
+        <div><b>Built by practitioners</b>
+          <p>Created by cybersecurity leaders with over three decades of hands-on experience implementing and securing enterprise and government systems.</p></div>
+        <div><b>Open &amp; revisable</b>
+          <p>Specified as an IETF Internet-Draft series &mdash; every revision public, dated and open for anyone to read, implement or challenge.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AGENTPASS EVIDENCE BANNER -->
+  <style>
+  .apev{background:
+      radial-gradient(900px 340px at 12% -40%, rgba(245,158,11,.18), transparent),
+      radial-gradient(700px 300px at 108% 140%, rgba(234,88,12,.16), transparent),
+      linear-gradient(155deg,#141b2a,#0e1420 55%,#0a0f18);
+    color:#eef2f8;border-top:1px solid #243149;border-bottom:1px solid #243149;overflow:hidden;position:relative}
+  .apev .wrap{padding:56px 0}
+  .apev .inner{opacity:0;transform:translateY(22px);animation:apUp .8s .05s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes apUp{to{opacity:1;transform:none}}
+  .apev-live{display:inline-flex;align-items:center;gap:9px;background:rgba(4,120,87,.14);border:1px solid rgba(16,185,129,.5);
+    color:#34d399;font-family:var(--mono);font-size:12.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;
+    padding:7px 14px;border-radius:30px}
+  .apev-live .dot{width:9px;height:9px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,.7);animation:apPulse 1.6s infinite}
+  @keyframes apPulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 12px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+  .apev h2{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-1.5px;font-weight:800;margin:18px 0 4px;color:#fff}
+  .apev h2 .g{background:linear-gradient(100deg,#f59e0b,#fb923c,#f59e0b);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:apShine 4.5s linear infinite}
+  @keyframes apShine{to{background-position:220% 0}}
+  .apev .tag{font-size:clamp(17px,2.2vw,21px);color:#aeb9cc;font-weight:600;margin-bottom:16px}
+  .apev .body{font-size:16.5px;line-height:1.65;color:#c7d0de;max-width:none}
+  .apev .body b{color:#fff}
+  .apev .chips{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 26px}
+  .apev .chip{font-family:var(--mono);font-size:12.5px;color:#f6c667;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.32);
+    padding:7px 13px;border-radius:9px;opacity:0;transform:translateY(8px);animation:apUp .5s forwards}
+  .apev .chip:nth-child(1){animation-delay:.5s}.apev .chip:nth-child(2){animation-delay:.6s}.apev .chip:nth-child(3){animation-delay:.7s}
+  .apev .chip:nth-child(4){animation-delay:.8s}.apev .chip:nth-child(5){animation-delay:.9s}.apev .chip:nth-child(6){animation-delay:1s}
+  .apev .ctarow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .apev .apcta{position:relative;overflow:hidden;background:linear-gradient(120deg,#f59e0b,#ea580c);color:#1a1205;font-weight:800;font-size:16px;
+    padding:15px 28px;border-radius:12px;text-decoration:none;box-shadow:0 12px 34px rgba(234,88,12,.35);transition:transform .15s}
+  .apev .apcta:hover{transform:translateY(-2px)}
+  .apev .apcta:after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:apSweep 3.2s 1.2s infinite}
+  @keyframes apSweep{0%{left:-120%}55%,100%{left:160%}}
+  .apev .note{color:#95a2b8;font-size:14.5px}
+  .apev .note b{color:#f6c667}
+  @media(max-width:640px){.apev .wrap{padding:40px 0}}
+  </style>
+  <section class="apev" id="agentpass-evidence">
+    <div class="wrap">
+      <div class="inner">
+        <span class="apev-live"><span class="dot"></span>AgentPass Evidence &middot; Live now</span>
+        <h2><span class="g">AgentPass Evidence</span></h2>
+        <p class="tag">The reference implementation of the Agent Audit Trail.</p>
+        <p class="body">Every AI agent decision <b>signed (ECDSA&nbsp;P-256)</b>, <b>hash-chained</b>, written to
+          <b>tamper-evident WORM storage</b>, and exportable straight into your <b>SIEM</b> (Splunk, QRadar, ArcSight).
+          Anyone can verify the chain <b>offline</b> with just the public key &mdash; no vendor lock, no token.
+          Built by <b>CyberSecAI</b> to the <span style="font-family:var(--mono);color:#f6c667;white-space:nowrap">draft-sharif-agent-audit-trail</span> specification.</p>
+        <div class="chips">
+          <span class="chip">ECDSA P-256 signed</span>
+          <span class="chip">Hash-chained</span>
+          <span class="chip">Tamper-evident WORM</span>
+          <span class="chip">SIEM export</span>
+          <span class="chip">Offline-verifiable</span>
+          <span class="chip">No vendor lock-in</span>
+        </div>
+        <div class="ctarow">
+          <a class="apcta" href="mailto:contact@agentsign.dev?subject=AgentPass%20Evidence%20%E2%80%94%20Enterprise%20licensing%20%26%20early%20access">Contact us today for pricing &rarr;</a>
+          <span class="note"><b>Enterprise licensing &amp; early access</b> &middot; built by CyberSecAI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <div class="leads" id="leadership">
+    <div class="wrap">
+      <p class="kick">( Leadership )</p>
+      <h2>Where security engineering meets the law of evidence.</h2>
+      <p class="intro">The AAT programme is led across <b>two disciplines by two leads</b> &mdash; the technical
+        evidence standard and the legal-procedural methodology that makes it count in front of regulators and
+        courts. No other agent-evidence effort is led from both sides of that line.</p>
+      <div class="leadgrid">
+        <div class="leadcard">
+          <span class="lane">Technical standard</span>
+          <div class="markrow">
+            <span class="apmark">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 1.8 3.2 5.6v6.1c0 5.3 3.7 9.4 8.8 10.5 5.1-1.1 8.8-5.2 8.8-10.5V5.6L12 1.8Z" stroke="#1c1917" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M8.4 11.9l2.5 2.5 4.7-4.9" stroke="#d97706" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span><span class="nm">Agent<b>Pass</b></span><span class="co"><a href="https://cybersecai.co.uk" rel="noopener" style="color:inherit">CyberSecAI Ltd &middot; London</a></span></span>
+            </span>
+          </div>
+          <p class="who">Raza Sharif</p>
+          <p class="role">Fellow of the British Computer Society (FBCS) &middot; CISSP &middot; CSSLP<br/>
+            Founder &amp; CEO, CyberSecAI Ltd, London &middot; Author of draft-sharif-agent-audit-trail</p>
+          <p class="award"><a href="https://c-suiteinsider.com/award-winner-2026/raza-al-rehman-sharif-cybersecai" rel="noopener">Named Cybersecurity &amp; AI Architecture Executive of the Year 2026, London &middot; C-Suite Insider</a></p>
+          <p>Author of the AAT technical standard and fourteen IETF Internet-Drafts on autonomous-AI security.
+            Two decades leading security architecture for UK Government and major financial institutions;
+            author of <i>Breach 20/20: Data Breach Prevention &mdash; AI Edition</i> and of
+            <i>The Reproducibility Criterion for Machine-Generated Evidence</i>.</p>
+        </div>
+        <div class="leadcard">
+          <span class="lane">Legal-evidence methodology</span>
+          <div class="markrow"><a href="https://www.ruounit.it/" rel="noopener"><img src="ruo-logo.png" alt="RUO - Research Unit One" /></a></div>
+          <p class="who">Prof. Daniela Mainenti</p>
+          <p class="role">President &amp; Scientific Director, RUO &mdash; Research Unit One<br/>
+            Professor of Comparative Criminal Procedure</p>
+          <p>Leads <b>LawTrace</b>, RUO's independent legal-procedural evidence methodology &mdash; defining the
+            requirements for reconstructability, contestability, human accountability and legal scrutiny of
+            AI-generated and AI-assisted decisions, so that technical traceability becomes legally intelligible
+            evidence.</p>
+        </div>
+      </div>
+      <p class="joint">Two sovereign layers, standing side by side: <b>LawTrace</b> defines what must be capable of
+        being reconstructed, verified and contested in law; <b>AAT</b> defines the technical requirements that make
+        the underlying records tamper-evident and independently verifiable.</p>
+      <blockquote class="leadquote">
+        <p>&ldquo;AI accountability begins where technical traceability becomes legally intelligible evidence.
+          LawTrace exists to build that bridge.&rdquo;</p>
+        <cite>&mdash; Prof. Daniela Mainenti, President &amp; Scientific Director, RUO</cite>
+      </blockquote>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>182</b><span>normative requirements<br/>103 MUST &middot; 49 SHOULD &middot; 30 MAY</span></div>
+      <div class="stat"><b>12</b><span>mandatory fields in<br/>every audit record</span></div>
+      <div class="stat"><b>7</b><span>registered action types<br/>tool call &rarr; lifecycle</span></div>
+      <div class="stat"><b>6</b><span>regulatory mappings<br/>EU AI Act &rarr; PCI DSS</span></div>
+      <div class="stat"><b>7</b><span>public revisions<br/>-00 &rarr; -06, in the open</span></div>
+    </div>
+  </div>
+
+  <!-- THE STANDARD -->
+  <section id="standard">
+    <div class="wrap">
+      <div class="shead">
+        <p class="sk">( The problem )</p>
+        <div>
+          <h2>A log the operator can edit is the operator's word &mdash; not evidence.</h2>
+          <p class="lead">Autonomous agents spend money, change records, control infrastructure and act on people's
+            lives. When one of those actions is disputed &mdash; by a customer, an auditor, a regulator or a court &mdash;
+            the question is never <i>&ldquo;do you have logs?&rdquo;</i> It is <b>&ldquo;why should anyone believe them?&rdquo;</b></p>
+          <p class="lead">AAT answers that question structurally. Records are written <b>before the action
+            executes</b>, so a crash or a cover-up cannot erase intent. Every record hashes the one before it, so
+            history cannot be rewritten without detection. Every record is signed, so authorship cannot be denied.
+            And the whole chain verifies <b>offline, with public keys alone</b> &mdash; no trust in the operator
+            required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUIREMENTS -->
+  <section id="requirements" class="alt">
+    <div class="wrap">
+      <div class="shead">
+        <p class="sk">( What the standard requires )</p>
+        <div>
+          <h2>Twelve requirement families. One verifiable chain.</h2>
+          <p class="lead">The full normative text lives in the draft &mdash; this is the shape of it: what a
+            conforming implementation must actually do.</p>
+        </div>
+      </div>
+
+      <div class="reqgrid">
+        <div class="reqcard"><span class="rid">AAT / R1</span><h3>Audit record format</h3>
+          <p>Twelve mandatory fields on every record &mdash; from <code>record_id</code> and <code>agent_id</code>
+          to <code>trust_level</code>, <code>prev_hash</code> and <code>record_phase</code> &mdash; with strict field
+          constraints, so records are machine-verifiable and portable across implementations.</p></div>
+
+        <div class="reqcard"><span class="rid">AAT / R2</span><h3>Pre-execution recording</h3>
+          <p>Intent is recorded <b>before</b> the action runs, with a completion record after. A crashed, killed or
+          rogue agent cannot un-happen its own intent. High-risk systems carry stricter requirements.</p></div>
+
+        <div class="reqcard"><span class="rid">AAT / R3</span><h3>Recording independence</h3>
+          <p>Self-recording and independent recording are distinguished, and the integrity of trust-level assignment
+          is protected &mdash; the recorder's honesty is a stated, graded property, never an assumption.</p></div>
+
+        <div class="reqcard"><span class="rid">AAT / R4</span><h3>Tamper-evident chaining</h3>
+          <p>SHA-256 hash chain over canonicalised records, a signature envelope on every record, a defined
+          chain-verification procedure, and optional Merkle batch anchoring for external notarisation.</p></div>
+
+        <div class="reqcard"><span class="rid">AAT / R5</span><h3>Action taxonomy</h3>
+          <p>Seven registered action types &mdash; <code>tool_call</code>, <code>tool_response</code>,
+          <code>decision</code>, <code>delegation</code>, <code>escalation</code>, <code>error</code> and
+          <code>lifecycle</code> &mdash; so delegation chains and escalations are first-class, auditable events.</p></div>
+
+        <div class="reqcard"><span class="rid">AAT / R6</span><h3>Session integrity</h3>
+          <p>A genesis record opens every session, records form one ordered chain, and sessions close explicitly
+          &mdash; no silent gaps, no orphaned actions.</p></div>
+
+        <div class="reqcard"><span class="rid">AAT / R7</span><h3>Retention &amp; erasure</h3>
+          <p>Retention obligations split by risk class, with <b>tombstone records</b> that honour the GDPR right to
+          erasure while keeping the chain cryptographically intact &mdash; privacy law and tamper-evidence, reconciled.</p></div>
+
+        <div class="reqcard"><span class="rid">AAT / R8</span><h3>Export &amp; interoperability</h3>
+          <p>JSONL as the primary interchange format, with RFC 5424 syslog and CSV export defined &mdash; evidence
+          that moves between tools, SIEMs and reviewers without translation loss.</p></div>
+
+        <div class="reqcard"><span class="rid">AAT / R9</span><h3>Regulatory mapping</h3>
+          <p>Clause-level mappings to the <b>EU AI Act</b> (with a compliance-checklist appendix), <b>SOC 2</b>,
+          <b>ISO/IEC 42001</b>, <b>ISO/IEC 24970</b>, <b>prEN 18229-1</b> and <b>PCI DSS v4</b> &mdash; the record
+          format that regulators' logging obligations can point at.</p></div>
+
+        <div class="reqcard"><span class="rid">AAT / R10</span><h3>Privacy by design</h3>
+          <p>Data-minimisation requirements govern what enters a record in the first place; sensitive payloads are
+          referenced by hash rather than re-exposed in the trail.</p></div>
+
+        <div class="reqcard"><span class="rid">AAT / R11</span><h3>Decision reproducibility</h3>
+          <p>A dedicated normative section distinguishing <i>record integrity</i> from <i>decision reproducibility</i>
+          &mdash; the conditions, record fields, verification procedure and decision-margin analysis under which an
+          AI decision can be independently re-derived, with honest scope limits where it cannot.</p></div>
+
+        <div class="reqcard"><span class="rid">AAT / R12</span><h3>Security &amp; registries</h3>
+          <p>A worked threat model &mdash; tampering, injection, timing attacks, chain breaks, replay &mdash; plus
+          IANA registries for action types, outcomes and signature algorithms, so the standard extends without
+          forking.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section id="different">
+    <div class="wrap">
+      <div class="shead">
+        <p class="sk">( Why AAT )</p>
+        <div>
+          <h2>Designed as evidence, not telemetry.</h2>
+          <p class="lead">Plenty of schemes can log what an agent did. AAT is built for the day the record is
+            <b>challenged</b>.</p>
+        </div>
+      </div>
+      <div class="diffs">
+        <div class="diffrow"><span class="n">/ 01</span><h3>Recorded before the act</h3>
+          <p>Most logging is post-hoc &mdash; the agent reports on itself after the fact. AAT records intent
+          <b>pre-execution</b>, so the trail survives crashes, kills and cover-ups.</p></div>
+        <div class="diffrow"><span class="n">/ 02</span><h3>Verifiable by outsiders</h3>
+          <p>The chain verifies offline against public keys alone. An auditor, counterparty or court re-checks every
+          record <b>without trusting the operator</b> &mdash; the property that separates evidence from assertion.</p></div>
+        <div class="diffrow"><span class="n">/ 03</span><h3>Built for admissibility</h3>
+          <p>Clause-level EU AI Act mapping, a compliance checklist, GDPR-reconciled erasure, and an evidential
+          presentation lane developed with global leaders in law and evidence.</p></div>
+        <div class="diffrow"><span class="n">/ 04</span><h3>Reproducibility, graded honestly</h3>
+          <p>AAT is the only agent-evidence standard with a normative <b>decision-reproducibility</b> section &mdash;
+          including where reproducibility is achievable, and where it honestly is not.</p></div>
+        <div class="diffrow"><span class="n">/ 05</span><h3>Open process, dated priority</h3>
+          <p>Developed as an IETF Internet-Draft series in public since <b>29 March 2026</b> &mdash; every revision
+          timestamped on the Datatracker, open for anyone to read, implement and challenge.</p></div>
+        <div class="diffrow"><span class="n">/ 06</span><h3>Extensible without forking</h3>
+          <p>IANA-style registries for action types, outcomes and algorithms mean new agent behaviours get
+          registered, not bolted on &mdash; implementations stay interoperable as the field moves.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="wrap">
+      <div class="shead">
+        <p class="sk">( The research )</p>
+        <div>
+          <h2>Grounded in open, checkable science.</h2>
+          <p class="lead">The reproducibility section of this standard is not an aspiration &mdash; it is the
+            productisation of an open-access research paper: <b><i>The Reproducibility Criterion for Machine-Generated
+            Evidence: Sufficient Conditions and Certification Limits for Independently Verifiable AI Decisions</i></b>
+            (Sharif, 2026).</p>
+          <p class="lead">The paper proves the <b>necessary and sufficient conditions</b> under which an AI decision
+            can be independently re-derived as evidence: deterministic decoding, attested model identity, sealed
+            inputs, and an attested execution environment &mdash; together, the <b>complete computational closure</b>
+            of the inference. It matters because it draws the honest line the industry avoids: it demonstrates
+            empirically that <b>partial attestation is forgeable by a single unrecorded parameter</b> &mdash; so a
+            record that seals less than the full closure can be quietly defeated &mdash; and it defines the
+            certification limits separating decisions that are genuinely <i>reproducible</i> from those that are
+            merely <i>recorded</i>. That distinction is exactly what a court applying reliability scrutiny, or a
+            regulator applying the EU AI Act's record-keeping obligations, will eventually ask about. AAT's
+            decision-reproducibility requirements (R11) implement the paper's criterion; the paper is open access,
+            so your experts can take the foundations apart before trusting the standard built on them.</p>
+          <p class="pull"><em>Trust the maths.</em>
+            <small>Reproducibility here is not a promise &mdash; it is a machine-checkable criterion. A certified
+            decision is one anyone can re-run and get the same answer, not one you are asked to believe.</small></p>
+          <div class="ctarow" style="margin:28px 0 0">
+            <a class="cta" href="https://doi.org/10.5281/zenodo.22746394" rel="noopener">Read the paper &mdash; DOI 10.5281/zenodo.22746394</a>
+            <a class="cta cta--ghost" href="https://agentpass.co.uk/ai-evidence.html" rel="noopener">The AI Evidence Stack, deployed &rarr;</a>
+          </div>
+          <p class="lead" style="margin-top:26px;font-size:15px;color:var(--dim)">The full deployment of this
+            standard &mdash; WORM evidence ledger, attested inference, reproducibility certificates and independent
+            timestamps, stood up inside your own AWS, GCP or Azure tenancy &mdash; is delivered as the
+            <a href="https://agentpass.co.uk/ai-evidence.html" rel="noopener">AgentPass AI Evidence Stack</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADOPTION -->
+  <section id="implementations">
+    <div class="wrap">
+      <div class="shead">
+        <p class="sk">( Implementations &amp; verifiers )</p>
+        <div>
+          <h2>Running code. Cross-verified.</h2>
+          <p class="lead">The Agent Audit Trail has multiple independent implementations and offline verifiers &mdash;
+          the mark of a real standard: <b>running code and cross-verified interoperability</b>, not endorsements.</p>
+        </div>
+      </div>
+
+      <div class="implgrid">
+        <div class="icard">
+          <div class="top"><span class="who">aat-mcp</span><span class="tag ref">reference &middot; draft-06</span></div>
+          <p class="meta">Python &middot; CyberSecAI Ltd</p>
+          <p>The reference implementation, conformant to <b>draft-sharif-agent-audit-trail-06</b>: a recorder and an
+          offline <b>verifier</b>, with middleware integrations for <b>MCP, LangChain and Pydantic&nbsp;AI</b> &mdash;
+          signed, hash-chained records from the frameworks agents are actually built with.</p>
+          <div class="links"><a href="https://pypi.org/project/aat-mcp/" target="_blank" rel="noopener">PyPI &rarr;</a></div>
+        </div>
+        <div class="icard">
+          <div class="top"><span class="who">omega-evidence</span><span class="tag impl">independent &middot; draft-04</span></div>
+          <p class="meta">Python &middot; Apache-2.0 &middot; third party</p>
+          <p>An independent compliance-evidence toolkit implementing <b>draft-04</b> with a fail-closed offline verifier
+          &mdash; including <b>ES256, ML-DSA-65 (post-quantum) and hybrid</b> signature verification, Merkle batch
+          anchoring and RFC&nbsp;3161 timestamps.</p>
+          <div class="links"><a href="https://github.com/robertolocatelli81-dev/omega-evidence" target="_blank" rel="noopener">GitHub &rarr;</a></div>
+        </div>
+        <div class="icard">
+          <div class="top"><span class="who">inspeximus</span><span class="tag impl">independent &middot; draft-04</span></div>
+          <p class="meta">Python &middot; MIT &middot; third party</p>
+          <p>An independent agent-memory system that <b>exports and verifies AAT trails</b> against draft-04 &mdash;
+          audit records verifiable offline, without trusting the producer.</p>
+          <div class="links"><a href="https://pypi.org/project/inspeximus/" target="_blank" rel="noopener">PyPI &rarr;</a>
+          <a href="https://github.com/DanceNitra/inspeximus" target="_blank" rel="noopener">GitHub &rarr;</a></div>
+        </div>
+      </div>
+
+      <div class="interop">
+        <p class="ik">Verification &mdash; built in, offline, yours</p>
+        <div class="iflow">
+          <span class="node">aat-mcp<small>records produced (reference)</small></span>
+          <span class="beam" aria-hidden="true"></span>
+          <span class="node">AgentPass Evidence verifier<small>recompute hash &middot; check signature &middot; walk the chain</small></span>
+          <span class="beam" aria-hidden="true"></span>
+          <span class="verd">&#10003; chain + every signature</span>
+        </div>
+        <p>Every record is verifiable <b>offline, by anyone, with just the public key</b> &mdash; recompute the hash,
+        check the ECDSA P-256 signature, and walk the prev-hash chain. No vendor, no token and no service call
+        required. That is what an open, implementable evidence format is for.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="adoption" class="alt">
+    <div class="wrap">
+      <div class="shead">
+        <p class="sk">( Adoption &amp; citation )</p>
+        <div>
+          <h2>Independently implemented. Independently cited.</h2>
+          <p class="lead">The strongest test of a standard is other people building on it without being asked.</p>
+        </div>
+      </div>
+
+      <div class="adopt">
+        <div class="acard">
+          <div class="top"><span class="who">Mindburn Labs</span><span class="tag impl">implemented</span></div>
+          <p>Independent implementation of the AAT record format &mdash; schema, JSON canonicalisation and
+          hash-chain &mdash; in their helm-ai-kernel, with tests.</p>
+        </div>
+        <div class="acard">
+          <div class="top"><span class="who">Agent Flight Recorder<span class="sub2">arXiv:2609.01931 &middot; IEEE BCCA 2026</span></span><span class="tag cite">cited</span></div>
+          <p>Academic work on AI agent forensics engaging directly with the draft &mdash; an independent citation and
+          critique in the research literature.</p>
+          <a href="https://arxiv.org/abs/2609.01931" target="_blank" rel="noopener">view the paper &rarr;</a>
+        </div>
+        <div class="acard">
+          <div class="top"><span class="who">Borda</span><span class="tag fmt">format-level</span></div>
+          <p>Format-level adoption of the AAT record structure in independent tooling.</p>
+        </div>
+        <div class="acard">
+          <div class="top"><span class="who">IETF community drafts</span><span class="tag cite">referenced</span></div>
+          <p>Independent Internet-Drafts and open-source projects referencing the AAT series in their own
+          specifications and implementations.</p>
+        </div>
+        <div class="acard">
+          <div class="top"><span class="who">Industry working groups</span><span class="tag cite">in discussion</span></div>
+          <p>The draft is under active discussion in industry alliance working groups on agent accountability and
+          audit standards.</p>
+        </div>
+      </div>
+
+      <p class="claimnote"><b>Claim discipline:</b> draft-sharif-agent-audit-trail is a series of individual IETF
+        Internet-Drafts &mdash; a public, dated, revisable specification. It is not an adopted IETF standard, and we
+        do not describe it as one. The implementations and citations above are independent third-party work, linked
+        so you can verify each claim yourself.</p>
+    </div>
+  </section>
+
+  <!-- LAW -->
+  <section id="law" class="law">
+    <div class="wrap">
+      <div class="shead">
+        <p class="sk">( Law &amp; evidence )</p>
+        <div>
+          <h2>Supported by global leaders in law and evidence.</h2>
+          <p class="lead">A record format is only half the problem; the other half is whether the record stands up
+            when lawyers argue about it. The AAT programme is developed with global leaders in law, evidence and
+            comparative justice &mdash; including the <b>RUO (Research Unit One)</b> legal-evidence collaboration
+            &mdash; mapping the technical guarantees onto what courts and regulators actually demand: authenticity,
+            integrity, reliability, chain of custody and contestability.</p>
+          <div class="lawpts">
+            <span>EU AI Act Art. 12 &middot; record-keeping</span>
+            <span>eIDAS qualified timestamps</span>
+            <span>US FRE 901 / 902 / 707 scrutiny</span>
+            <span>UK PACE &amp; procedure rules</span>
+            <span>chain of custody &middot; forensic process</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="shead">
+        <p class="sk">( Questions, answered )</p>
+        <div>
+          <h2>AI agent audit trails, plainly explained.</h2>
+
+          <h3 style="font-size:20px;font-weight:650;margin:34px 0 10px">What is an AI agent audit trail?</h3>
+          <p class="lead">A structured, tamper-evident record of every consequential action an autonomous AI agent
+            takes — which agent acted, under whose authority, what it did, and with what outcome. The AAT standard
+            specifies that record: twelve mandatory fields, hash-chained and signed, written before the action executes.</p>
+
+          <h3 style="font-size:20px;font-weight:650;margin:34px 0 10px">How is that different from ordinary AI logging?</h3>
+          <p class="lead">Ordinary logs can be edited by the operator that produced them, so they prove nothing to an
+            outside party. An AAT trail is hash-chained (any later edit is detectable), signed (authorship cannot be
+            denied), recorded before execution, and verifiable offline with public keys alone — the properties that
+            turn a log into evidence.</p>
+
+          <h3 style="font-size:20px;font-weight:650;margin:34px 0 10px">Does the EU AI Act require AI audit logs?</h3>
+          <p class="lead">Yes — Article 12 requires automatic record-keeping for high-risk AI, with related obligations
+            in Articles 15, 19, 21 and 26. AAT includes a clause-level mapping to these, alongside SOC 2, ISO/IEC 42001,
+            ISO/IEC 24970, prEN 18229-1 and PCI DSS v4.</p>
+
+          <h3 style="font-size:20px;font-weight:650;margin:34px 0 10px">Can AI agent records be used as evidence in court?</h3>
+          <p class="lead">Only if they survive challenge — authenticity, integrity, reliability, chain of custody.
+            AAT is built for those tests, together with the LawTrace legal-evidence methodology by RUO — Research Unit
+            One, developed with scholars of law and comparative justice.</p>
+
+          <h3 style="font-size:20px;font-weight:650;margin:34px 0 10px">Who maintains the standard?</h3>
+          <p class="lead">Raza Sharif (CyberSecAI Ltd, London), as the IETF Internet-Draft series
+            draft-sharif-agent-audit-trail — public since 29 March 2026, actively revised, open for anyone to review,
+            implement or join.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join">
+    <div class="wrap">
+      <div class="shead">
+        <p class="sk">( Contribute )</p>
+        <div>
+          <h2>Help sharpen the standard the field is already building on.</h2>
+          <p class="lead">AAT improves the way it started: in the open, revision by revision, tested by the people
+            who implement it. Three ways in:</p>
+        </div>
+      </div>
+      <div class="paths">
+        <div class="path"><span class="n">/ 01</span><h3>Review &amp; challenge</h3>
+          <p>Read the current draft and send technical comments &mdash; field semantics, threat model, verification
+          procedure. Adversarial reviews are the most valuable kind.</p></div>
+        <div class="path"><span class="n">/ 02</span><h3>Implement</h3>
+          <p>Build the record format into your agent stack, SIEM or gateway. Independent implementations drive the
+          revisions &mdash; tell us what broke and what was ambiguous.</p></div>
+        <div class="path"><span class="n">/ 03</span><h3>Join the working group</h3>
+          <p>Take part in the standing group refining the requirement families, the registries and the
+          legal-evidence mapping across jurisdictions.</p></div>
+      </div>
+      <div class="ctarow" style="margin-bottom:0">
+        <a class="cta" href="mailto:contact@agentsign.dev?subject=Agent%20Audit%20Trail%20%E2%80%94%20working%20group">Join the working group</a>
+        <a class="cta cta--ghost" href="https://datatracker.ietf.org/doc/draft-sharif-agent-audit-trail/" rel="noopener">Read the draft &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <a href="https://datatracker.ietf.org/doc/draft-sharif-agent-audit-trail/" rel="noopener">IETF Datatracker</a>
+      <a href="https://agentpass.co.uk" rel="noopener">AgentPass</a>
+      <a href="https://agentpass.co.uk/ai-evidence.html" rel="noopener">AI Evidence Stack</a>
+      <a href="mailto:contact@agentsign.dev">Contact</a>
+    </div>
+    <p class="legal">The Agent Audit Trail standard is authored and maintained by Raza Sharif, CyberSecAI Ltd
+      (London, United Kingdom), and developed in the open as an IETF Internet-Draft series &mdash; currently at
+      revision 06 and actively updated. CyberSecAI&trade; is a trade mark of CyberSecAI Ltd, a company registered in England and Wales. LawTrace&trade; is a trade mark of RUO &mdash; Research Unit One, used with permission. &copy; 2026 CyberSecAI Ltd.</p>
+  </div>
+</footer>
+
+</body>
+</html>
