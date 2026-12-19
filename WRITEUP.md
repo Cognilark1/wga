@@ -7,7 +7,7 @@ Consistent authenticated history does not itself establish that an action has su
 A consistency cosignature alone does not establish trusted wall-clock evidence. Signed checkpoint time, inclusion binding and the authority clock policy must be appraised separately.
 
 <!-- claim:C10 -->
-The registered tournament submitted 540 injections per contestant. Actual first-check attribution shows 360 reached semantic re-derivation, with zero false accepts for B0, OPA B1 and AAT-shaped B2. The other 180 were rejected earlier: 90 by shared binding and 90 by control-origin appraisal. Discrimination remains FAIL/TIE; the registered machine status remains DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS.
+The registered tournament submitted 540 injections per contestant: 360 reached semantic re-derivation, with zero false accepts for B0, OPA B1 and AAT-shaped B2; 180 were rejected earlier, 90 by shared binding and 90 by control-origin appraisal. Zero FA over 360 unique semantic vectors gives a conditional approximate 95% rule-of-three marginal upper bound of 3/360, about 0.83 percentage points. This assumes independent identically distributed Bernoulli trials; seeded templates may be correlated. It is not equivalence, a pairwise difference interval or a power calculation. Small differences remain unresolved. Discrimination stays FAIL/TIE; the machine status stays DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS.
 
 <!-- claim:C01 -->
 The local tournament compares B0 WGA, a real OPA bound-log adapter B1, and an AAT-shaped adapter B2 using the same signed snapshots, witness inputs and execution barrier. The anchor is a synthetic signed test authority; live SPIFFE, RFC3161, SCITT and Tessera integration are not measured.
@@ -57,3 +57,6 @@ X1 exercised 10,000 valid subset additions with zero demotions. X2 rejected the 
 
 <!-- claim:C07 -->
 Test levels label obligations being tested, not achieved certifications. The current artifact has no L3 result, no second-machine WGA replay and no measured production economics.
+
+<!-- claim:C17 -->
+Semantic appraisal is portable to OPA-bound logs and AAT-shaped records at measured false-accept parity: the OPA path pays observed latency cost, with no observed correctness cost on the tested synthetic endpoint. The five-repetition phase-C B1/B0 ratio crossed 2.0, so the latency limb is unstable. This result establishes transfer of the tested appraisal, not full feature equivalence or a WGA-exclusive advantage.
