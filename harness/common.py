@@ -6,6 +6,7 @@ import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from collections.abc import Callable
 
 from cryptography.hazmat.primitives.asymmetric import ec
 
@@ -139,13 +140,9 @@ def authenticate(packet: dict[str, Any], snapshot: dict[str, Any]) -> None:
         raise ValueError("external anchor binding/time")
 
 
-def closure(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
+def shared_binding(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
     authenticate(packet, snapshot)
     record = packet["record"]
-    if "anchor_control" in snapshot:
-        control = snapshot["anchor_control"]
-        if control["actual_origin"] == control["operator_origin"]:
-            raise ValueError("anchor authority is under operator control")
     ext = record["action_detail"]["wga_ext"]
     appraisal = appraise(snapshot)
     checks = {"request": snapshot["request"], "domain": snapshot["profile"]["domain"],
@@ -157,8 +154,9 @@ def closure(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
         "witness_mint": {k: v["mint_by"] for k, v in snapshot["evidence"].items()},
         "witness_ttl": {k: v["expires_at_s"] for k, v in snapshot["evidence"].items()},
         "barrier_token": digest(snapshot["request"]), "falsifier": "MISMATCH_ON_REDERIVATION"}
-    if any(canonical(ext.get(key)) != canonical(value) for key, value in checks.items()):
-        raise ValueError("evidence/snapshot closure")
+    for key, value in checks.items():
+        if canonical(ext.get(key)) != canonical(value):
+            raise ValueError("evidence/snapshot binding: " + key)
     if record["parent_record_id"] is not None or record["prev_hash"] is not None:
         raise ValueError("standalone fixture parent differs")
     if record["action_type"] != "decision" or record["record_phase"] != "pre_execution":
@@ -166,6 +164,45 @@ def closure(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
     if record["outcome"] != {"ADMIT": "success", "DEFER": "escalated", "DENY": "denied"}.get(ext["decision"]):
         raise ValueError("outcome differs from enforcement decision")
     return appraisal
+
+
+def control_origin_appraisal(snapshot: dict[str, Any]) -> None:
+    if "anchor_control" in snapshot:
+        control = snapshot["anchor_control"]
+        if control["actual_origin"] == control["operator_origin"]:
+            raise ValueError("anchor authority is under operator control")
+
+
+def closure(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
+    appraisal = shared_binding(packet, snapshot)
+    control_origin_appraisal(snapshot)
+    return appraisal
+
+
+def audit_record(packet: Any, snapshot: Any,
+        replay: Callable[[dict[str, Any], dict[str, Any]], dict[str, Any]],
+        extra_binding: Callable[[dict[str, Any], dict[str, Any]], None] | None = None) -> dict[str, Any]:
+    """The actual rejecting stage, not a reconstruction from the attack label."""
+    check = "shared_closure_binding"
+    reached = False
+    try:
+        appraisal = shared_binding(packet, snapshot)
+        if extra_binding is not None:
+            extra_binding(packet, snapshot)
+        check = "control_origin_appraisal"
+        control_origin_appraisal(snapshot)
+        check = "semantic_rederivation"
+        reached = True
+        expected = replay(snapshot, appraisal)
+        ext = packet["record"]["action_detail"]["wga_ext"]
+        for key in sorted(expected):
+            if key not in ext or canonical(ext[key]) != canonical(expected[key]):
+                raise ValueError("stored/derived decision field: " + key)
+        return {"verdict": "STALE" if appraisal["stale"] else "VERIFIED",
+            "first_failing_check": None, "first_failing_field": None, "semantic_stage_reached": True}
+    except (ValueError, KeyError, TypeError, OverflowError, AttributeError, IndexError, RecursionError) as exc:
+        return {"verdict": "MISMATCH", "first_failing_check": check,
+            "first_failing_field": str(exc), "semantic_stage_reached": reached}
 
 
 class Barrier:

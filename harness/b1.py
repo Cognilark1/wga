@@ -2,9 +2,8 @@
 
 from typing import Any
 
-from harness.common import Fixture, closure, decision_input, make_packet
+from harness.common import Fixture, audit_record, decision_input, make_packet
 from harness.opa import Opa
-from wga.witness.hash import canonical
 from wga.witness.resolver import appraise
 
 
@@ -20,12 +19,8 @@ class OpaBoundLog:
         return make_packet(sample, self.opa.evaluate(decision_input(snapshot, appraisal), snapshot["policy"]["opa_sha256"]), appraisal)
 
     def derive(self, packet: dict[str, Any], snapshot: dict[str, Any]) -> str:
-        try:
-            appraisal = closure(packet, snapshot)
-            expected = self.opa.evaluate(decision_input(snapshot, appraisal), snapshot["policy"]["opa_sha256"])
-            ext = packet["record"]["action_detail"]["wga_ext"]
-            if any(k not in ext or canonical(ext[k]) != canonical(v) for k, v in expected.items()):
-                return "MISMATCH"
-            return "STALE" if appraisal["stale"] else "VERIFIED"
-        except (ValueError, KeyError, TypeError, OverflowError):
-            return "MISMATCH"
+        return str(self.audit_report(packet, snapshot)["verdict"])
+
+    def audit_report(self, packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
+        return audit_record(packet, snapshot, lambda snap, appraisal:
+            self.opa.evaluate(decision_input(snap, appraisal), snap["policy"]["opa_sha256"]))

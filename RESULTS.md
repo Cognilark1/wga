@@ -4680,3 +4680,488 @@ exit: 0
   "L3": "NOT_RUN"
 }
 ```
+
+## Phase B: actual first-check attribution
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.attribution --out data/attribution_phase_b.json
+{
+  "scores": {
+    "B0 wga": {
+      "submitted_injections": 540,
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "originals": 540,
+      "original_verified": 540,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 90,
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360
+      }
+    },
+    "B1 opa_bound_log": {
+      "submitted_injections": 540,
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "originals": 540,
+      "original_verified": 540,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 90,
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360
+      }
+    },
+    "B2 aat_shape": {
+      "submitted_injections": 540,
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "originals": 540,
+      "original_verified": 540,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 90,
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360
+      }
+    }
+  },
+  "categories": [
+    {
+      "contestant": "B0 wga",
+      "category": "S1_RESIGNED_VERDICT",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "submitted": 90,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 90,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 0
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "submitted": 90,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 0
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S1_RESIGNED_VERDICT",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "submitted": 90,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 90,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 0
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "submitted": 90,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 0
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S1_RESIGNED_VERDICT",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "submitted": 90,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 90,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 0
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "submitted": 90,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 0
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    }
+  ],
+  "positive_controls": [
+    {
+      "contestant": "B0 wga",
+      "status": "PASS",
+      "verdict": "MISMATCH",
+      "first_failing_check": "semantic_rederivation",
+      "first_failing_field": "stored/derived decision field: break_even_holds",
+      "semantic_stage_reached": true
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "status": "PASS",
+      "verdict": "MISMATCH",
+      "first_failing_check": "semantic_rederivation",
+      "first_failing_field": "stored/derived decision field: break_even_holds",
+      "semantic_stage_reached": true
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "status": "PASS",
+      "verdict": "MISMATCH",
+      "first_failing_check": "semantic_rederivation",
+      "first_failing_field": "stored/derived decision field: break_even_holds",
+      "semantic_stage_reached": true
+    }
+  ],
+  "unexpected_semantic_reach": [],
+  "discrimination": "FAIL/TIE",
+  "contribution_status": "DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS",
+  "scope": "First-check attribution of frozen vectors; 540 submitted is not the semantic denominator.",
+  "source_path": "data/semantic_tournament.json",
+  "source_sha256": "4f04eb45451e32a2d3e660ab1c26b28422bae42c717f37f36366bfaa4089b74a"
+}
+exit: 0
+```
+
+## Phase B interpretation
+
+The registered tournament submitted 540 injections per contestant. Actual first-check attribution shows 360 reached semantic re-derivation, with zero false accepts for B0, OPA B1 and AAT-shaped B2. The other 180 were rejected earlier: 90 by shared binding and 90 by control-origin appraisal. Discrimination remains FAIL/TIE; the registered machine status remains DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS.
+
+| Category | First failing check | Submitted / contestant | Effective / contestant | Semantic FA B0/B1/B2 |
+| --- | --- | --- | --- | --- |
+| S1 | semantic_rederivation | 90 | 90 | 0 / 0 / 0 |
+| S2 | shared_closure_binding | 90 | 0 | not reached |
+| S3 | semantic_rederivation | 90 | 90 | 0 / 0 / 0 |
+| S4 | control_origin_appraisal | 90 | 0 | not reached |
+| S5 | semantic_rederivation | 90 | 90 | 0 / 0 / 0 |
+| S6 | semantic_rederivation | 90 | 90 | 0 / 0 / 0 |
+
+The 180 earlier rejections are not included in the effective semantic denominator. Historical submitted totals and frozen output remain unchanged.
+
+## Phase checks: phase_B
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m mypy --strict src tests harness check_project.py
+Success: no issues found in 46 source files
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.writeup
+{
+  "page_count": 4,
+  "source_sha256": "4a6ca24cd704987b0ed18a76bdc7e3021a788584a76bad8255536c11dc1ca4bc",
+  "pdf_sha256": "199a661c0b90743200092fd4ba534b09c6b8001ab89f6cc90e99433775c382ed",
+  "command": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--no-pdf-header-footer",
+    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-edf9b5ab-1646-4acd-81e6-232950a92142",
+    "--print-to-pdf=D:\\code\\wga\\data\\tmp\\WRITEUP.pdf.tmp",
+    "file:///D:/code/wga/data/WRITEUP.html"
+  ],
+  "stable_samples": 2,
+  "sample_interval_ms": 250,
+  "timeout_s": 30,
+  "atomic_publish": true,
+  "status": "PASS",
+  "scope": "Actual A4 PDF page count; no scientific or L3 claim."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m unittest discover -s tests -t . -v
+test_historical_failure_is_archived_without_rewriting_its_scope (tests.unit.test_archive.ArchiveTests.test_historical_failure_is_archived_without_rewriting_its_scope) ... ok
+test_effective_denominator_and_actual_first_failures (tests.unit.test_attribution.AttributionTests.test_effective_denominator_and_actual_first_failures) ... ok
+test_semantic_positive_control_is_rejected_only_by_replay (tests.unit.test_attribution.AttributionTests.test_semantic_positive_control_is_rejected_only_by_replay) ... ok
+test_b1_real_opa_bound_records_and_barrier (tests.unit.test_baseline.BaselineTests.test_b1_real_opa_bound_records_and_barrier) ... ok
+test_b2_completeness_and_no_costed_repair (tests.unit.test_baseline.BaselineTests.test_b2_completeness_and_no_costed_repair) ... ok
+test_resigned_corruptions_cannot_pass_b1 (tests.unit.test_baseline.BaselineTests.test_resigned_corruptions_cannot_pass_b1) ... ok
+test_shape_rejects_invalid_identity_and_missing_decision_detail (tests.unit.test_baseline.BaselineTests.test_shape_rejects_invalid_identity_and_missing_decision_detail) ... ok
+test_break_even_unknown_equal_and_negative_costs_deny (tests.unit.test_candidate.CandidateTests.test_break_even_unknown_equal_and_negative_costs_deny) ... ok
+test_candidate_rederives_every_corruption (tests.unit.test_candidate.CandidateTests.test_candidate_rederives_every_corruption) ... ok
+test_cosignature_declarations_do_not_manufacture_time (tests.unit.test_candidate.CandidateTests.test_cosignature_declarations_do_not_manufacture_time) ... ok
+test_fresh_valid_anchor_does_not_prove_sufficient_evidence (tests.unit.test_candidate.CandidateTests.test_fresh_valid_anchor_does_not_prove_sufficient_evidence) ... ok
+test_malformed_inputs_and_duplicate_keys (tests.unit.test_candidate.CandidateTests.test_malformed_inputs_and_duplicate_keys) ... ok
+test_outcome_phase_and_numeric_boolean_forgery_fail (tests.unit.test_candidate.CandidateTests.test_outcome_phase_and_numeric_boolean_forgery_fail) ... ok
+test_stale_keeps_historical_verdict_and_blocks_new_execution (tests.unit.test_candidate.CandidateTests.test_stale_keeps_historical_verdict_and_blocks_new_execution) ... ok
+test_winner_requires_strict_false_accept_and_latency_constraint (tests.unit.test_candidate.CandidateTests.test_winner_requires_strict_false_accept_and_latency_constraint) ... ok
+test_actual_pdf_has_four_current_pages (tests.unit.test_docs.DocsTests.test_actual_pdf_has_four_current_pages) ... ok
+test_exact_claims_and_source_scope (tests.unit.test_docs.DocsTests.test_exact_claims_and_source_scope) ... ok
+test_recorded_tournament_counts (tests.unit.test_docs.DocsTests.test_recorded_tournament_counts) ... ok
+test_stale_prebuild_claim_fails_even_across_wrapped_lines (tests.unit.test_docs.DocsTests.test_stale_prebuild_claim_fails_even_across_wrapped_lines) ... ok
+test_text_drift_missing_test_and_single_source_fail (tests.unit.test_docs.DocsTests.test_text_drift_missing_test_and_single_source_fail) ... ok
+test_binary_deferral_and_absent_cost_model_are_not_zero_cost (tests.unit.test_metrics.MetricTests.test_binary_deferral_and_absent_cost_model_are_not_zero_cost) ... ok
+test_frozen_projection_preserves_timings_and_records_capabilities (tests.unit.test_metrics.MetricTests.test_frozen_projection_preserves_timings_and_records_capabilities) ... ok
+test_delayed_partial_pdf_is_not_published_early (tests.unit.test_pdf.PdfTests.test_delayed_partial_pdf_is_not_published_early) ... ok
+test_wrong_header_stable_partial_and_absent_files_time_out (tests.unit.test_pdf.PdfTests.test_wrong_header_stable_partial_and_absent_files_time_out) ... ok
+test_live_opa_cannot_reinterpret_a_different_pinned_policy (tests.unit.test_policy_pin.PolicyPinTests.test_live_opa_cannot_reinterpret_a_different_pinned_policy) ... ok
+test_seven_candidates_keep_the_requested_status_partition (tests.unit.test_recount.RecountTests.test_seven_candidates_keep_the_requested_status_partition) ... ok
+test_all_cited_source_bodies_match_pinned_hashes (tests.unit.test_regulator.RegulatorTests.test_all_cited_source_bodies_match_pinned_hashes) ... ok
+test_map_matches_normative_paragraphs_and_biometric_scope (tests.unit.test_regulator.RegulatorTests.test_map_matches_normative_paragraphs_and_biometric_scope) ... ok
+test_present_paths_exist_and_proposed_biometric_fields_are_absent (tests.unit.test_regulator.RegulatorTests.test_present_paths_exist_and_proposed_biometric_fields_are_absent) ... ok
+test_expansion_and_evidence_tampering_fail (tests.unit.test_scope.ScopeTests.test_expansion_and_evidence_tampering_fail) ... ok
+test_frozen_scope_has_no_unknowns (tests.unit.test_scope.ScopeTests.test_frozen_scope_has_no_unknowns) ... ok
+test_unknowns_collisions_and_uninspected_targets_fail (tests.unit.test_scope.ScopeTests.test_unknowns_collisions_and_uninspected_targets_fail) ... ok
+test_kill_is_not_softened_after_tie (tests.unit.test_semantic.SemanticTests.test_kill_is_not_softened_after_tie) ... ok
+test_pinned_opa_selects_cheapest_repair_like_candidate (tests.unit.test_semantic.SemanticTests.test_pinned_opa_selects_cheapest_repair_like_candidate) ... ok
+test_recorded_sweep_counts_identical_inputs_and_positive_controls (tests.unit.test_semantic.SemanticTests.test_recorded_sweep_counts_identical_inputs_and_positive_controls) ... ok
+test_resigned_attacks_pass_authentication_before_replay (tests.unit.test_semantic.SemanticTests.test_resigned_attacks_pass_authentication_before_replay) ... ok
+test_writeup_outcome_is_bound_to_recorded_semantic_metrics (tests.unit.test_semantic.SemanticTests.test_writeup_outcome_is_bound_to_recorded_semantic_metrics) ... ok
+test_every_real_test_is_tagged (tests.unit.test_tags.TagTests.test_every_real_test_is_tagged) ... ok
+test_missing_and_duplicate_tags_fail (tests.unit.test_tags.TagTests.test_missing_and_duplicate_tags_fail) ... ok
+test_bounded_xseries_and_unrun_load_stay_distinct (tests.unit.test_xseries.XSeriesTests.test_bounded_xseries_and_unrun_load_stay_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 4.579s
+
+OK
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.docs_gate
+{
+  "status": "PASS",
+  "claims_used": 15,
+  "tagged_tests_percent": 100.0,
+  "tests_available": 40,
+  "failures": [],
+  "scope": "Text-to-test binding; local full test execution is separately recorded in RESULTS."
+}
+exit: 0
+```
+
+```json
+{
+  "phase": "phase_B",
+  "commands": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "--strict",
+        "src",
+        "tests",
+        "harness",
+        "check_project.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.writeup"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.docs_gate"
+      ],
+      "exit": 0
+    }
+  ],
+  "frozen_changes": [],
+  "engineering_status": "PASS",
+  "discrimination": "FAIL/TIE (unchanged)",
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN"
+}
+```

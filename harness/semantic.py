@@ -132,7 +132,8 @@ def run(contestants: list[Any], compare: Any) -> dict[str, Any]:
                         audit_packet = json.loads(canonical(packet))
                         audit_snapshot = json.loads(canonical(snapshot))
                         start = time.perf_counter_ns()
-                        verdict = contender.derive(audit_packet, audit_snapshot)
+                        audit = contender.audit_report(audit_packet, audit_snapshot)
+                        verdict = audit["verdict"]
                         elapsed = (time.perf_counter_ns() - start) / 1e6
                         try:
                             executed = barriers[contender.name].execute(packet, snapshot, verdict == "VERIFIED")
@@ -141,7 +142,10 @@ def run(contestants: list[Any], compare: Any) -> dict[str, Any]:
                         raw.append({"seed": seed, "category": category, "index": index, "kind": kind,
                             "contestant": contender.name, "verdict": verdict, "ms": elapsed,
                             "executed": executed, "packet_digest": digest(packet), "snapshot_digest": digest(snapshot),
-                            "shape_errors": shape_errors(packet["record"]), "stages": checks})
+                            "shape_errors": shape_errors(packet["record"]), "stages": checks,
+                            "first_failing_check": audit["first_failing_check"],
+                            "first_failing_field": audit["first_failing_field"],
+                            "semantic_stage_reached": audit["semantic_stage_reached"]})
     scores = {}
     cells = []
     for contender in contestants:
@@ -150,7 +154,9 @@ def run(contestants: list[Any], compare: Any) -> dict[str, Any]:
         injections = [r for r in rows if r["kind"] == "injection"]
         scores[contender.name] = {"scored": not any(r["shape_errors"] for r in rows),
             "false_accept": sum(r["verdict"] == "VERIFIED" for r in injections),
-            "originals": len(originals), "corrupted_records": len(injections),
+            "originals": len(originals), "submitted_injections": len(injections),
+            "effective_n_semantic": sum(r["semantic_stage_reached"] for r in injections),
+            "false_accept_semantic": sum(r["semantic_stage_reached"] and r["verdict"] == "VERIFIED" for r in injections),
             "positive_admits": sum(r["executed"] for r in originals),
             "original_verified": sum(r["verdict"] == "VERIFIED" for r in originals),
             "median_ms": statistics.median(r["ms"] for r in rows),
@@ -167,6 +173,9 @@ def run(contestants: list[Any], compare: Any) -> dict[str, Any]:
                     "authenticated_injections": sum(r["stages"]["signature_and_anchor_bytes"] for r in selected),
                     "renewed_completeness": sum(r["stages"]["completeness_statement"] for r in selected),
                     "shared_closure_pass": sum(r["stages"]["shared_closure"] for r in selected),
+                    "effective_n_semantic": sum(r["semantic_stage_reached"] for r in selected),
+                    "first_failing_check_counts": {check: sum(r["first_failing_check"] == check for r in selected)
+                        for check in ("shared_closure_binding", "control_origin_appraisal", "semantic_rederivation")},
                     "median_ms": statistics.median(r["ms"] for r in controls + selected)})
     comparisons = {name: compare(scores["B0 wga"], score) for name, score in scores.items() if name != "B0 wga"}
     result = {"scores": scores, "cells": cells, "comparisons": comparisons,

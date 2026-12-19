@@ -3,8 +3,7 @@
 from typing import Any
 
 from harness.aat import attach_completeness, verify_completeness
-from harness.common import Fixture, closure, make_packet
-from wga.witness.hash import canonical
+from harness.common import Fixture, audit_record, make_packet
 from wga.witness.resolver import appraise
 
 
@@ -22,12 +21,7 @@ class AatShape:
         return attach_completeness(make_packet(sample, decision(appraisal), appraisal), sample)
 
     def derive(self, packet: dict[str, Any], snapshot: dict[str, Any]) -> str:
-        try:
-            appraisal = closure(packet, snapshot)
-            verify_completeness(packet, snapshot)
-            ext = packet["record"]["action_detail"]["wga_ext"]
-            if any(k not in ext or canonical(ext[k]) != canonical(v) for k, v in decision(appraisal).items()):
-                return "MISMATCH"
-            return "STALE" if appraisal["stale"] else "VERIFIED"
-        except (ValueError, KeyError, TypeError, OverflowError):
-            return "MISMATCH"
+        return str(self.audit_report(packet, snapshot)["verdict"])
+
+    def audit_report(self, packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
+        return audit_record(packet, snapshot, lambda snap, appraisal: decision(appraisal), verify_completeness)

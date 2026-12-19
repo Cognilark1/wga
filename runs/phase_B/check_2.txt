@@ -1,0 +1,22 @@
+{
+  "page_count": 4,
+  "source_sha256": "4a6ca24cd704987b0ed18a76bdc7e3021a788584a76bad8255536c11dc1ca4bc",
+  "pdf_sha256": "199a661c0b90743200092fd4ba534b09c6b8001ab89f6cc90e99433775c382ed",
+  "command": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--no-pdf-header-footer",
+    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-edf9b5ab-1646-4acd-81e6-232950a92142",
+    "--print-to-pdf=D:\\code\\wga\\data\\tmp\\WRITEUP.pdf.tmp",
+    "file:///D:/code/wga/data/WRITEUP.html"
+  ],
+  "stable_samples": 2,
+  "sample_interval_ms": 250,
+  "timeout_s": 30,
+  "atomic_publish": true,
+  "status": "PASS",
+  "scope": "Actual A4 PDF page count; no scientific or L3 claim."
+}

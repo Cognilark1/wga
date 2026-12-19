@@ -7,7 +7,7 @@ Consistent authenticated history does not itself establish that an action has su
 A consistency cosignature alone does not establish trusted wall-clock evidence. Signed checkpoint time, inclusion binding and the authority clock policy must be appraised separately.
 
 <!-- claim:C10 -->
-The pre-registered semantic tournament ended in TIE: B0, real OPA B1 and AAT-shaped B2 each verified and admitted 540 original controls and rejected all 540 operator-re-signed injections. The contribution therefore becomes documented extension to OPA-bound logs. No exclusive semantic re-derivation advantage was measured.
+The registered tournament submitted 540 injections per contestant. Actual first-check attribution shows 360 reached semantic re-derivation, with zero false accepts for B0, OPA B1 and AAT-shaped B2. The other 180 were rejected earlier: 90 by shared binding and 90 by control-origin appraisal. Discrimination remains FAIL/TIE; the registered machine status remains DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS.
 
 <!-- claim:C01 -->
 The local tournament compares B0 WGA, a real OPA bound-log adapter B1, and an AAT-shaped adapter B2 using the same signed snapshots, witness inputs and execution barrier. The anchor is a synthetic signed test authority; live SPIFFE, RFC3161, SCITT and Tessera integration are not measured.
@@ -37,17 +37,17 @@ The source probe reviews nineteen pinned document targets, with explicit expande
 # 4. Bounded results and falsifiers
 
 <!-- claim:C11 -->
-| Semantic category | B0 FA | B1 FA | B2 FA | Originals per seed | Injections per seed |
-| --- | --- | --- | --- | --- | --- |
-| S1 resigned verdict | 0 | 0 | 0 | 30 | 30 |
-| S2 truncated set | 0 | 0 | 0 | 30 | 30 |
-| S3 collapsed independence | 0 | 0 | 0 | 30 | 30 |
-| S4 declared-only anchor | 0 | 0 | 0 | 30 | 30 |
-| S5 forged break-even | 0 | 0 | 0 | 30 | 30 |
-| S6 more expensive repair | 0 | 0 | 0 | 30 | 30 |
+| Category | First failing check | Submitted / contestant | Effective / contestant | Semantic FA B0/B1/B2 |
+| --- | --- | --- | --- | --- |
+| S1 | semantic_rederivation | 90 | 90 | 0 / 0 / 0 |
+| S2 | shared_closure_binding | 90 | 0 | not reached |
+| S3 | semantic_rederivation | 90 | 90 | 0 / 0 / 0 |
+| S4 | control_origin_appraisal | 90 | 0 | not reached |
+| S5 | semantic_rederivation | 90 | 90 | 0 / 0 / 0 |
+| S6 | semantic_rederivation | 90 | 90 | 0 / 0 / 0 |
 
 <!-- claim:C12 -->
-Seeds were 20261219, 20261220 and 20261221. All injection signatures and renewed completeness statements passed; 360 injections per contestant also passed shared closure before decision replay rejected them. S2 and S4 failed shared binding or control-origin appraisal. The W8 audit medians were 2.06195 ms for B0, 13.5471 ms for B1 and 2.6494 ms for B2; equal false accepts remain ties.
+The first rejecting check is recorded by the auditor itself. S1/S3/S5/S6 reached semantic re-derivation; S2 failed shared binding and S4 failed control-origin appraisal. Each contestant therefore has 360 effective semantic injections and 180 earlier rejections among 540 submitted. A signed positive control passed the earlier checks and was rejected only by semantic replay in all three contestants.
 
 <!-- claim:C09 -->
 X1 exercised 10,000 valid subset additions with zero demotions. X2 rejected the junk-budget fixture; X3 tested unfavorable, equal and favorable repair comparisons; X4 distinguished one control origin from four. X5-X7 checked resolver, mint and age faults; X8 used six named fixtures with one numeric Cedar predicate. X9 remains NOT_RUN. These bounded checks are not domain calibration.
