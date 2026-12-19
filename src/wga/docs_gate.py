@@ -142,6 +142,8 @@ def page_claim_reports(root: Path) -> list[str]:
             if value.get("state") == "CURRENT" and value["content_sha256"] != content_fingerprint(root / "data/WRITEUP.pdf"):
                 failures.append(path.name + ": current report content differs from latest render")
             if value.get("state") == "CURRENT":
+                if hashlib.sha256((root / "WRITEUP.md").read_bytes()).hexdigest() != value["writeup_source_sha256"]:
+                    failures.append(path.name + ": root WRITEUP differs from archived source")
                 from harness.page_reports import density_flags
                 if value.get("density_threshold_source_words") != 350 or value.get("density_flags") != density_flags(value["per_page"]):
                     failures.append(path.name + ": density threshold or flags drift")
@@ -167,6 +169,9 @@ def editorial_budget(root: Path) -> list[str]:
         from harness.page_budget import report
         if report(root)["unauthorized_or_lost_claims"]:
             return ["editorial claim or limitation lost"]
+        closure = json.loads((root / "data/closure_revision_manifest.json").read_bytes())
+        if closure["maximum_page4_words"] != 350 or fourth > 350:
+            return ["closure page-4 density budget exceeded"]
     except (OSError, KeyError, ValueError, TypeError, StopIteration):
         return ["editorial budget or revision chain invalid"]
     return []

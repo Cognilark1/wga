@@ -1,0 +1,162 @@
+{
+  "actual_page_count": 4,
+  "page_budget": {
+    "limit": 4,
+    "external": true,
+    "authority": "User acceptance requirement: WRITEUP <= four pages; retained in the M3 revision"
+  },
+  "writeup_source_sha256": "a6d131e86e3e25f321c565ed16693b24f55620ef25babafb19311e0ea970300f",
+  "pdf_sha256": "b80a8a65823d310d37add269dd538cf1f0b2692645f15ea43c01cbd5138bd0a3",
+  "content_sha256": "33449a0688535a2616c78c3887311fa043f5c3261183ec43aaf1ad550a5dd0da",
+  "per_page": [
+    {
+      "page": 1,
+      "title": "1. The acceptance inversion",
+      "claim_ids": [
+        "F01",
+        "F03",
+        "C10",
+        "C01"
+      ],
+      "claim_count": 4,
+      "table_only_claims": [],
+      "source_word_count": 193
+    },
+    {
+      "page": 2,
+      "title": "2. Records and appraisal",
+      "claim_ids": [
+        "C03",
+        "C04",
+        "C19",
+        "C22"
+      ],
+      "claim_count": 4,
+      "table_only_claims": [],
+      "source_word_count": 190
+    },
+    {
+      "page": 3,
+      "title": "3. Repair and comparison",
+      "claim_ids": [
+        "C20",
+        "C21",
+        "C14",
+        "C02",
+        "C05",
+        "C06"
+      ],
+      "claim_count": 6,
+      "table_only_claims": [
+        "C21"
+      ],
+      "source_word_count": 315
+    },
+    {
+      "page": 4,
+      "title": "4. Bounded results and falsifiers",
+      "claim_ids": [
+        "C11",
+        "C12",
+        "C09",
+        "C07",
+        "C17"
+      ],
+      "claim_count": 5,
+      "table_only_claims": [
+        "C11"
+      ],
+      "source_word_count": 350
+    }
+  ],
+  "writeup_claims": 19,
+  "table_only_claims": {
+    "C11": [
+      "C10",
+      "C12"
+    ],
+    "C21": [
+      "C20"
+    ]
+  },
+  "claim_bodies_preserved": 14,
+  "claim_bodies_exactly_preserved": 13,
+  "presentation_only_revisions": [
+    "C21"
+  ],
+  "preservation_scope": "Preserved means exact bodies plus proven presentation-only rounding; exact-body count is separate.",
+  "claims_changed_or_lost": [
+    {
+      "claim_id": "C03",
+      "status": "AUTHORIZED_REVISION",
+      "reason": "Move the single-control/schema scope sentence to record-level explanation on page 2."
+    },
+    {
+      "claim_id": "C04",
+      "status": "AUTHORIZED_REVISION",
+      "reason": "Move record-level attribution explanation beside freshness on page 2."
+    },
+    {
+      "claim_id": "C21",
+      "status": "AUTHORIZED_PRESENTATION_REVISION",
+      "reason": "Presentation-only three-decimal formatting; exact medians and ratios remain in pinned F JSON."
+    },
+    {
+      "claim_id": "C12",
+      "status": "AUTHORIZED_REVISION",
+      "reason": "Align unrecorded runtime vocabulary and merge bounded ordering invariance; retain both epochs, controls, expected FAIL and unchanged N."
+    },
+    {
+      "claim_id": "C09",
+      "status": "AUTHORIZED_REVISION",
+      "reason": "Compress all X1-X8 results while retaining X9 NOT_RUN and no domain-calibration caveat."
+    },
+    {
+      "claim_id": "C17",
+      "status": "AUTHORIZED_REVISION",
+      "reason": "Round displayed intervals to three decimals and remove redundant bound value; raw C/F values and non-equivalence scope remain."
+    }
+  ],
+  "unauthorized_or_lost_claims": [],
+  "authorized_revisions": [
+    "C03",
+    "C04",
+    "C09",
+    "C12",
+    "C17",
+    "C21"
+  ],
+  "claim_bodies_accounted_for": 19,
+  "claims_sacrificed_in_phase_m": [],
+  "secondary_claims_already_in_readme": [
+    "C15",
+    "C18"
+  ],
+  "scope": "Source-assigned claims per forced section page; actual four-page PDF checked by renderer. All pre-M claim bodies are accounted for through unchanged bodies or explicit reasoned authorized revisions. Original provenance limitation remains in INSTRUMENTATION_LINK.md; table limitations remain in contextual prose claims.",
+  "state": "CURRENT",
+  "pdf_path": "data/page_claim_closure/WRITEUP.pdf",
+  "source_path": "data/page_claim_closure/WRITEUP.md",
+  "density_threshold_source_words": 350,
+  "density_flags": [],
+  "historical_density_notes": [
+    {
+      "epoch": "M",
+      "page": 4,
+      "source_word_count": 392,
+      "risk": "readability density exceeds 350 source words; table markup is included"
+    },
+    {
+      "epoch": "O",
+      "page": 4,
+      "source_word_count": 406,
+      "risk": "readability density exceeds 350 source words; table markup is included"
+    },
+    {
+      "epoch": "editorial",
+      "page": 4,
+      "source_word_count": 368,
+      "risk": "readability density exceeds 350 source words; table markup is included"
+    }
+  ],
+  "supersedes": "data/page_claim_report_editorial.json"
+}

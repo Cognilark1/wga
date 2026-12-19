@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "D:\code\wga\scratch\closure_sources.py", line 3, in <module>
+    from harness.epoch_context import evidence_sources, repetition_pins, save
+ModuleNotFoundError: No module named 'harness'

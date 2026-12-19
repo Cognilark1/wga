@@ -1,0 +1,278 @@
+{
+  "frozen_files_checked": 86,
+  "frozen_changes": [],
+  "git_diff_stat_frozen_files": "",
+  "frozen_manifest_sha256": "56079d95bd724c0f18a7bff5b330efc4c59fc24dc5b8be8a43182a30259c58ca",
+  "scores": {
+    "B0 wga": {
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360,
+        "shared_closure_binding": 90
+      },
+      "original_verified": 540,
+      "originals": 540,
+      "submitted_injections": 540
+    },
+    "B1 opa_bound_log": {
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360,
+        "shared_closure_binding": 90
+      },
+      "original_verified": 540,
+      "originals": 540,
+      "submitted_injections": 540
+    },
+    "B2 aat_shape": {
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360,
+        "shared_closure_binding": 90
+      },
+      "original_verified": 540,
+      "originals": 540,
+      "submitted_injections": 540
+    }
+  },
+  "effective_n_semantic": 360,
+  "earlier_rejections": 180,
+  "discrimination": "FAIL/TIE",
+  "recorded_tournament_exit": 1,
+  "tournament_rerun": false,
+  "latency_verdict": "latency limb unstable",
+  "research_gate": "FAIL",
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN",
+  "comparison_logic_unchanged": false,
+  "validation": "post-hoc",
+  "page_count": 4,
+  "scope": "Closure verification: frozen and epoch-O raw files unchanged; no tournament rerun. Four-page render, source-copy equality and density resolved. Raw numbers remain pinned; display-only rounding is separate from content revisions.",
+  "sources": {
+    "frozen_vector_source": {
+      "path": "data/semantic_tournament.json",
+      "sha256": "4f04eb45451e32a2d3e660ab1c26b28422bae42c717f37f36366bfaa4089b74a"
+    },
+    "attribution_source": {
+      "path": "data/attribution_epoch_o.json",
+      "sha256": "a4ebcb81b02e5da7f938471fc07a525cc417fa9544842629f93090fc9dcf50e9"
+    },
+    "frozen_manifest": {
+      "path": "data/frozen_evidence_phase_a.json",
+      "sha256": "56079d95bd724c0f18a7bff5b330efc4c59fc24dc5b8be8a43182a30259c58ca"
+    }
+  },
+  "preserved_metric_hashes": {
+    "data/semantic_metrics_phase_f.json": "8180271e0db76d04670667c8d1b15191e340315fbe77c2d178d06f94d5d085b0",
+    "data/semantic_metrics_v2.json": "16932a2d7e6d27dd707c5053ede913082535db1f6df0e1101a654cfc38f28657"
+  },
+  "git_diff_stat_recorded_o_and_metrics": "",
+  "comparison_source_diff": "",
+  "current_report_path": "data/page_claim_report_closure.json",
+  "root_and_copy_sha256": {
+    "root": "a6d131e86e3e25f321c565ed16693b24f55620ef25babafb19311e0ea970300f",
+    "copy": "a6d131e86e3e25f321c565ed16693b24f55620ef25babafb19311e0ea970300f"
+  },
+  "per_page": [
+    {
+      "page": 1,
+      "title": "1. The acceptance inversion",
+      "claim_ids": [
+        "F01",
+        "F03",
+        "C10",
+        "C01"
+      ],
+      "claim_count": 4,
+      "table_only_claims": [],
+      "source_word_count": 193
+    },
+    {
+      "page": 2,
+      "title": "2. Records and appraisal",
+      "claim_ids": [
+        "C03",
+        "C04",
+        "C19",
+        "C22"
+      ],
+      "claim_count": 4,
+      "table_only_claims": [],
+      "source_word_count": 190
+    },
+    {
+      "page": 3,
+      "title": "3. Repair and comparison",
+      "claim_ids": [
+        "C20",
+        "C21",
+        "C14",
+        "C02",
+        "C05",
+        "C06"
+      ],
+      "claim_count": 6,
+      "table_only_claims": [
+        "C21"
+      ],
+      "source_word_count": 315
+    },
+    {
+      "page": 4,
+      "title": "4. Bounded results and falsifiers",
+      "claim_ids": [
+        "C11",
+        "C12",
+        "C09",
+        "C07",
+        "C17"
+      ],
+      "claim_count": 5,
+      "table_only_claims": [
+        "C11"
+      ],
+      "source_word_count": 350
+    }
+  ],
+  "current_density_flags": [],
+  "historical_density_notes": [
+    {
+      "epoch": "M",
+      "page": 4,
+      "source_word_count": 392,
+      "risk": "readability density exceeds 350 source words; table markup is included"
+    },
+    {
+      "epoch": "O",
+      "page": 4,
+      "source_word_count": 406,
+      "risk": "readability density exceeds 350 source words; table markup is included"
+    },
+    {
+      "epoch": "editorial",
+      "page": 4,
+      "source_word_count": 368,
+      "risk": "readability density exceeds 350 source words; table markup is included"
+    }
+  ],
+  "claim_accounting": {
+    "claim_bodies_preserved": 14,
+    "claim_bodies_exactly_preserved": 13,
+    "presentation_only_revisions": [
+      "C21"
+    ],
+    "claims_changed_or_lost": [
+      {
+        "claim_id": "C03",
+        "status": "AUTHORIZED_REVISION",
+        "reason": "Move the single-control/schema scope sentence to record-level explanation on page 2."
+      },
+      {
+        "claim_id": "C04",
+        "status": "AUTHORIZED_REVISION",
+        "reason": "Move record-level attribution explanation beside freshness on page 2."
+      },
+      {
+        "claim_id": "C21",
+        "status": "AUTHORIZED_PRESENTATION_REVISION",
+        "reason": "Presentation-only three-decimal formatting; exact medians and ratios remain in pinned F JSON."
+      },
+      {
+        "claim_id": "C12",
+        "status": "AUTHORIZED_REVISION",
+        "reason": "Align unrecorded runtime vocabulary and merge bounded ordering invariance; retain both epochs, controls, expected FAIL and unchanged N."
+      },
+      {
+        "claim_id": "C09",
+        "status": "AUTHORIZED_REVISION",
+        "reason": "Compress all X1-X8 results while retaining X9 NOT_RUN and no domain-calibration caveat."
+      },
+      {
+        "claim_id": "C17",
+        "status": "AUTHORIZED_REVISION",
+        "reason": "Round displayed intervals to three decimals and remove redundant bound value; raw C/F values and non-equivalence scope remain."
+      }
+    ],
+    "claim_bodies_accounted_for": 19,
+    "unauthorized_or_lost_claims": []
+  },
+  "metric_states": {
+    "data/semantic_metrics_epoch_o.json": "CURRENT",
+    "data/semantic_metrics_phase_f.json": "ORIGIN",
+    "data/semantic_metrics_v2.json": "SUPERSEDED"
+  },
+  "command_exit": 1,
+  "exit_expected": 1,
+  "checks": {
+    "phase": "closure_checks_corrected",
+    "commands": [
+      {
+        "command": [
+          "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+          "-m",
+          "ruff",
+          "check",
+          "."
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+          "-m",
+          "mypy",
+          "--strict",
+          "src",
+          "tests",
+          "harness",
+          "check_project.py"
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+          "-m",
+          "wga.writeup"
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-t",
+          ".",
+          "-v"
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+          "-m",
+          "wga.docs_gate"
+        ],
+        "exit": 0
+      }
+    ],
+    "frozen_changes": [],
+    "engineering_status": "PASS",
+    "discrimination": "FAIL/TIE (unchanged)",
+    "X9": "NOT_RUN",
+    "L3": "NOT_RUN"
+  }
+}

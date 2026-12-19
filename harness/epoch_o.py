@@ -120,14 +120,16 @@ def validate_provenance(root: Path) -> list[str]:
             return ["epoch-O runtime sources were not clean and stable"]
         if provenance["runtime_commit"] != repeated["runtime_commit"] or link["epoch_o_runtime_commit"] != provenance["runtime_commit"]:
             return ["epoch-O runtime commit linkage drift"]
-        if sha(root, REPEATED) != provenance["repeated_sha256"] or sha(root, ATTRIBUTION) != provenance.get("attribution_source_sha256", provenance.get("attribution_sha256")):
+        if sha(root, REPEATED) != provenance["repeated_sha256"] or sha(root, ATTRIBUTION) != provenance["attribution_source"]["sha256"] or provenance["attribution_source"]["path"] != ATTRIBUTION:
             return ["epoch-O measurement source hash drift"]
         for name in ("harness/common.py", "harness/aat.py", "harness/tournament.py", "harness/repeated.py", "src/wga/machine/decide.py"):
             if hashlib.sha256(git(root, "show", provenance["runtime_commit"] + ":" + name)).hexdigest() != provenance["runtime_source_hashes"][name]:
                 return ["epoch-O runtime source differs from recorded commit: " + name]
         if frozen_changes(root) or any(sha(root, name) != digest for name, digest in provenance["preserved_metrics"].items()):
             return ["epoch-O preserved evidence changed"]
-        vector_sha = provenance.get("frozen_vector_source_sha256", provenance.get("source_sha256"))
+        vector_sha = provenance["frozen_vector_source"]["sha256"]
+        if provenance["frozen_vector_source"]["path"] != repeated["source_path"]:
+            return ["epoch-O frozen input path drift"]
         if repeated["source_sha256"] != vector_sha or sha(root, "data/semantic_tournament.json") != vector_sha:
             return ["epoch-O frozen input hash drift"]
     except (OSError, ValueError, KeyError, TypeError):

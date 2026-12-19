@@ -116,7 +116,7 @@
     "C18"
   ],
   "scope": "Source-assigned claims per forced section page; actual four-page PDF checked by renderer. All pre-M claim bodies are accounted for through unchanged bodies or explicit reasoned authorized revisions. Original provenance limitation remains in INSTRUMENTATION_LINK.md; table limitations remain in contextual prose claims.",
-  "state": "CURRENT",
+  "state": "HISTORICAL",
   "pdf_path": "data/page_claim_editorial/WRITEUP.pdf",
   "source_path": "data/page_claim_editorial/WRITEUP.md",
   "density_flags": [
@@ -141,5 +141,6 @@
       "risk": "readability density exceeds 350 source words; table markup is included"
     }
   ],
-  "supersedes": "data/page_claim_report_epoch_o.json"
+  "supersedes": "data/page_claim_report_epoch_o.json",
+  "superseded_by": "data/page_claim_report_closure.json"
 }

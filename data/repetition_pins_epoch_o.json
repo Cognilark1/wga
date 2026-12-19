@@ -45,5 +45,6 @@
   "terminal_matches_frozen_and_f": true,
   "independent_trials": false,
   "effective_n_semantic": 360,
+  "record_count_explanation": "3240 rows per repetition = 540 paired vectors x 3 contestants x 2 kinds (original and injection); these rows do not increase the 360 unique semantic-injection denominator.",
   "normalization": "Sorted unique contestant/category/seed/index/kind identities. Full hashes include timing/PID/order; outcome hashes exclude those volatile fields. Semantic hashes also pin stage, field, packet, snapshot and shape results."
 }

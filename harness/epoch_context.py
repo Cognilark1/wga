@@ -8,7 +8,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from harness.epoch_o import PROVENANCE, REPEATED
+from harness.epoch_o import ATTRIBUTION, PROVENANCE, REPEATED
+from harness.phase_check import FROZEN_MANIFEST, frozen_changes
 
 IDS = {"B0 wga": "B0", "B1 opa_bound_log": "B1", "B2 aat_shape": "B2"}
 
@@ -55,6 +56,7 @@ def repetition_pins(root: Path) -> dict[str, Any]:
         "frozen_terminal_outcome_sha256": frozen_sha, "origin_f_terminal_outcome_sha256": origin_sha,
         "terminal_matches_frozen_and_f": all(r["terminal_outcome_sha256"] == frozen_sha == origin_sha for r in rows),
         "independent_trials": False, "effective_n_semantic": 360,
+        "record_count_explanation": "3240 rows per repetition = 540 paired vectors x 3 contestants x 2 kinds (original and injection); these rows do not increase the 360 unique semantic-injection denominator.",
         "normalization": "Sorted unique contestant/category/seed/index/kind identities. Full hashes include timing/PID/order; outcome hashes exclude those volatile fields. Semantic hashes also pin stage, field, packet, snapshot and shape results."}
 
 
@@ -62,11 +64,24 @@ def save(root: Path, name: str, value: Any) -> None:
     (root / name).write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
+def evidence_sources(root: Path) -> dict[str, Any]:
+    repeated = json.loads((root / REPEATED).read_bytes())
+    paths = {"frozen_vector_source": repeated["source_path"],
+        "attribution_source": ATTRIBUTION, "frozen_manifest": FROZEN_MANIFEST}
+    return {key: {"path": name, "sha256": hashlib.sha256((root / name).read_bytes()).hexdigest()}
+        for key, name in paths.items()}
+
+
 def validate_context(root: Path) -> list[str]:
     try:
         provenance = json.loads((root / PROVENANCE).read_bytes())
         recorded = json.loads((root / "data/repetition_pins_epoch_o.json").read_bytes())
         measured = repetition_pins(root)
+        for key, expected in evidence_sources(root).items():
+            if provenance[key] != expected:
+                return ["epoch-O evidence path/hash drift: " + key]
+        if provenance["frozen_files_untouched"] != (not frozen_changes(root)):
+            return ["epoch-O frozen-manifest check drift"]
         if recorded != measured or not all(measured[k] for k in
                 ("terminal_outcomes_agree", "semantic_attribution_outcomes_agree", "terminal_matches_frozen_and_f")):
             return ["epoch-O per-repetition outcome pin drift"]
@@ -95,8 +110,9 @@ def publish(root: Path) -> dict[str, Any]:
     archive.mkdir(exist_ok=False)
     for name in (PROVENANCE, "data/semantic_metrics_epoch_o.json"):
         (archive / Path(name).name).write_bytes((root / name).read_bytes())
-    provenance["frozen_vector_source_sha256"] = provenance.pop("source_sha256")
-    provenance["attribution_source_sha256"] = provenance.pop("attribution_sha256")
+    provenance.pop("source_sha256")
+    provenance.pop("attribution_sha256")
+    provenance.update(evidence_sources(root))
     provenance.update(exit_expected=1,
         exit_reason="Pre-registered --require-discrimination fails on all-TIE. Exit 1 preserves the research FAIL; engineering checks are separately recorded.",
         result_relation="re-derived under a revised instrument", rederived_0_of_360=provenance["reproduced_0_of_360"],

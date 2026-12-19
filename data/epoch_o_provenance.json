@@ -86,8 +86,6 @@
   "runtime_sources_unchanged_through_completion": true,
   "status": "COMPLETED",
   "validated_site_logic_pins_sha256": "b6157d6ca4a7df9eace15aea1f61293dab4cef0624378ccb6e7e3036bd154743",
-  "frozen_vector_source_sha256": "4f04eb45451e32a2d3e660ab1c26b28422bae42c717f37f36366bfaa4089b74a",
-  "attribution_source_sha256": "a4ebcb81b02e5da7f938471fc07a525cc417fa9544842629f93090fc9dcf50e9",
   "exit_expected": 1,
   "exit_reason": "Pre-registered --require-discrimination fails on all-TIE. Exit 1 preserves the research FAIL; engineering checks are separately recorded.",
   "result_relation": "re-derived under a revised instrument",
@@ -134,5 +132,17 @@
     "inventory_scope": "POST_RUN_ONLY; not a retrospective runtime attestation"
   },
   "repetition_pins_path": "data/repetition_pins_epoch_o.json",
-  "repetition_pins_sha256": "b71d6f6befb7ccbfdd6b8471407873b4b3ddf2afbfe9208191b1090c7a9fefbd"
+  "repetition_pins_sha256": "e3c42a1285b8f91a6943f12713f2919f9c5afb9a31eb9323ebbf0205a49eed17",
+  "frozen_vector_source": {
+    "path": "data/semantic_tournament.json",
+    "sha256": "4f04eb45451e32a2d3e660ab1c26b28422bae42c717f37f36366bfaa4089b74a"
+  },
+  "attribution_source": {
+    "path": "data/attribution_epoch_o.json",
+    "sha256": "a4ebcb81b02e5da7f938471fc07a525cc417fa9544842629f93090fc9dcf50e9"
+  },
+  "frozen_manifest": {
+    "path": "data/frozen_evidence_phase_a.json",
+    "sha256": "56079d95bd724c0f18a7bff5b330efc4c59fc24dc5b8be8a43182a30259c58ca"
+  }
 }

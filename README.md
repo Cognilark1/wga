@@ -22,7 +22,7 @@ Test levels label obligations being tested, not achieved certifications. The cur
 PDF publication promises stable content, unstable bytes, source hash pinned. Two real renders of one frozen source have identical normalized extracted-text and page-geometry fingerprints; byte hashes are recorded separately and need not match. This is not a pixel-equality claim.
 
 <!-- claim:C17 -->
-The measured false-accept parity indicates portable semantic appraisal on OPA-bound logs and AAT-shaped records. B1/B0 spans 1.9034933567643846–2.0419906900328586 (C) and 1.466811773145866–2.0839975641112387 (F); both cross 2.0. The synthetic endpoint shows observed latency cost on OPA with no observed correctness cost. The conditional marginal bound of about 0.83 percentage points does not establish pairwise equivalence or WGA-exclusive advantage.
+Measured false-accept parity indicates portable semantic appraisal on OPA-bound logs and AAT-shaped records. B1/B0 spans 1.903–2.042 (C) and 1.467–2.084 (F); both cross 2.0. The synthetic endpoint shows observed latency cost on OPA with no observed correctness cost. The marginal bound does not establish equivalence or WGA-exclusive advantage.
 
 # Secondary timing summary: C15
 

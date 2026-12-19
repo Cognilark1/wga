@@ -147,7 +147,7 @@ def validate(root: Path) -> list[str]:
                 return ["revised-instrument outcome or per-repetition pins drift"]
         elif link["comparison_logic_unchanged"] is False and ("post-hoc" not in text or "not reproduced with validated logic" not in text):
             return ["coverage claim omits post-hoc instrumentation limitation"]
-        if link["runtime_commit"] is None and "unknown runtime" not in text:
+        if link["runtime_commit"] is None and "unrecorded runtime" not in text:
             return ["coverage claim omits runtime provenance gap"]
     except (OSError, KeyError, ValueError, StopIteration):
         return ["coverage claim requires complete instrumentation_link.json and function pins"]

@@ -21,9 +21,11 @@ class PageReportTests(unittest.TestCase):
         self.assertEqual(historical["density_flags"][0]["page"], 4)
         self.assertEqual(density_flags([{"page": 1, "source_word_count": 350}]), [])
         self.assertEqual(len(density_flags([{"page": 1, "source_word_count": 351}])), 1)
-        current = json.loads(Path("data/page_claim_report_editorial.json").read_bytes())
+        current = json.loads(Path("data/page_claim_report_closure.json").read_bytes())
         self.assertEqual(current["content_sha256"], content_fingerprint(Path("data/WRITEUP.pdf")))
-        self.assertEqual(current["authorized_revisions"], ["C03", "C04", "C12", "C17"])
+        self.assertEqual(current["authorized_revisions"], ["C03", "C04", "C09", "C12", "C17", "C21"])
+        self.assertEqual(current["density_flags"], [])
+        self.assertEqual([r["source_word_count"] for r in current["historical_density_notes"]], [392, 406, 368])
 
     @level("L0")
     def test_missing_or_corrupted_content_pin_fails_the_gate(self) -> None:

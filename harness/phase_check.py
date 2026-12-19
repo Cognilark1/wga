@@ -8,9 +8,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+FROZEN_MANIFEST = "data/frozen_evidence_phase_a.json"
+
 
 def frozen_changes(root: Path) -> list[str]:
-    manifest = json.loads((root / "data/frozen_evidence_phase_a.json").read_text(encoding="utf-8"))
+    manifest = json.loads((root / FROZEN_MANIFEST).read_text(encoding="utf-8"))
     return [name for name, expected in manifest.items()
         if not (root / name).is_file() or hashlib.sha256((root / name).read_bytes()).hexdigest() != expected]
 

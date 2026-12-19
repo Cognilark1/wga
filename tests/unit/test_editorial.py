@@ -52,9 +52,9 @@ class EditorialTests(unittest.TestCase):
         self.assertIsNone(p["ended_at"])
         self.assertIsNone(p["python_engine"]["runtime_version"])
         self.assertEqual(p["opa_engine"]["runtime_version_status"], "INFERRED_FROM_HASH_ENFORCED_BINARY")
-        for key, name in (("frozen_vector_source_sha256", "data/semantic_tournament.json"),
-                ("attribution_source_sha256", "data/attribution_epoch_o.json")):
-            self.assertEqual(p[key], hashlib.sha256(Path(name).read_bytes()).hexdigest())
+        for key, name in (("frozen_vector_source", "data/semantic_tournament.json"),
+                ("attribution_source", "data/attribution_epoch_o.json"), ("frozen_manifest", "data/frozen_evidence_phase_a.json")):
+            self.assertEqual(p[key], {"path": name, "sha256": hashlib.sha256(Path(name).read_bytes()).hexdigest()})
         self.assertNotIn("source_sha256", p)
         self.assertTrue(p["runtime_ancestry"]["frozen_publication_is_ancestor"])
         self.assertEqual(p["runtime_ancestry"]["commits_since_frozen_publication"], 22)
@@ -109,4 +109,4 @@ class EditorialTests(unittest.TestCase):
             self.assertIn(category, fourth)
         third = " ".join((pages[2].extract_text() or "").split())
         self.assertIn("Repetition", third)
-        self.assertIn("1.466811773145866", third)
+        self.assertIn("1.467", third)

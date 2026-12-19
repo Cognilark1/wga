@@ -8,37 +8,44 @@ from typing import Any
 from wga.writeup import pagination
 
 
+def rounded_latencies(text: str) -> str:
+    return re.sub(r"\d+\.\d+", lambda match: f"{float(match[0]):.3f}", text)
+
+
 def report(root: Path) -> dict[str, Any]:
     pages = pagination(root)
     prior = json.loads((root / "data/page_claims_before_m.json").read_bytes())["claims"]
     text = (root / "WRITEUP.md").read_text(encoding="utf-8")
     current = dict(re.findall(r"<!-- claim:([A-Z0-9]+) -->\n(.*?)(?=\n\n|\Z)", text, re.S))
     changed = [key for key, body in prior.items() if body.split() != current.get(key, "").split()]
-    revisions = root / "data/page_claim_revision_epoch_o.json"
     authorized: list[str] = []
     reasons: dict[str, str] = {}
-    revision: dict[str, Any] = {}
-    if revisions.exists():
-        revision = json.loads(revisions.read_bytes())
-        if revision["claim_id"] == "C12" and revision["authorization"] == "Phase O.6" and revision["before_text"].split() == prior["C12"].split() and revision["after_text"].split() == current.get("C12", "").split():
-            authorized = ["C12"]
-            reasons["C12"] = "Phase O.6: recorded provenance outcome replaces the pre-O limitation; original retained in INSTRUMENTATION_LINK.md."
-    editorial_path = root / "data/editorial_revision_manifest.json"
-    if editorial_path.exists():
-        editorial = json.loads(editorial_path.read_bytes())
-        if revision.get("before_text", "").split() != prior["C12"].split() or revision.get("authorization") != "Phase O.6":
-            raise ValueError("invalid original C12 revision chain")
-        for item in editorial["revisions"]:
+    revision = json.loads((root / "data/page_claim_revision_epoch_o.json").read_bytes())
+    expected = dict(prior)
+    if revision["before_text"].split() != prior["C12"].split() or revision["authorization"] != "Phase O.6":
+        raise ValueError("invalid original C12 revision chain")
+    expected["C12"] = revision["after_text"]
+    authorized.append("C12")
+    reasons["C12"] = "Phase O.6: recorded provenance outcome; original limitation retained in INSTRUMENTATION_LINK.md."
+    presentation = []
+    for name, authorization in (("editorial_revision_manifest.json", "Current two-epoch editorial request"),
+            ("closure_revision_manifest.json", "Current hash-path and density closure request")):
+        manifest_path = root / "data" / name
+        if not manifest_path.exists():
+            continue
+        manifest = json.loads(manifest_path.read_bytes())
+        for item in manifest["revisions"]:
             key = item["claim_id"]
-            base = revision.get("after_text", "") if key == "C12" else prior.get(key, "")
-            if (item["authorization"] != "Current two-epoch editorial request"
-                    or item["before_text"].split() != base.split()
-                    or item["after_text"].split() != current.get(key, "").split()
-                    or not item["reason"]):
+            if item["authorization"] != authorization or item["before_text"].split() != expected.get(key, "").split() or not item["reason"]:
                 raise ValueError("unauthorized editorial claim revision: " + key)
+            if item.get("presentation_only"):
+                if key != "C21" or item["after_text"] != rounded_latencies(item["before_text"]):
+                    raise ValueError("presentation revision changed raw meaning: " + key)
+                presentation.append(key)
+            expected[key] = item["after_text"]
             authorized.append(key)
             reasons[key] = item["reason"]
-    lost = [key for key in changed if key not in authorized]
+    lost = [key for key in prior if expected[key].split() != current.get(key, "").split()]
     if lost:
         raise ValueError("budget edit lost or changed claim/limitation text: " + str(changed))
     support = {"C11": ["C10", "C12"], "C21": ["C20"]}
@@ -48,8 +55,10 @@ def report(root: Path) -> dict[str, Any]:
     return {"actual_page_count": pages["page_count"], "page_budget": pages["page_budget"],
         "writeup_source_sha256": pages["writeup_source_sha256"], "pdf_sha256": pages["pdf_sha256"], "content_sha256": pages["content_sha256"],
         "per_page": pages["page_claim_density"], "writeup_claims": len(current),
-        "table_only_claims": support, "claim_bodies_preserved": len(prior) - len(changed),
-        "claims_changed_or_lost": [{"claim_id": key, "status": "AUTHORIZED_REVISION", "reason": reasons[key]} for key in changed],
+        "table_only_claims": support, "claim_bodies_preserved": len(prior) - len(changed) + len(presentation),
+        "claim_bodies_exactly_preserved": len(prior) - len(changed), "presentation_only_revisions": presentation,
+        "preservation_scope": "Preserved means exact bodies plus proven presentation-only rounding; exact-body count is separate.",
+        "claims_changed_or_lost": [{"claim_id": key, "status": "AUTHORIZED_PRESENTATION_REVISION" if key in presentation else "AUTHORIZED_REVISION", "reason": reasons[key]} for key in changed],
         "unauthorized_or_lost_claims": lost,
         "authorized_revisions": sorted(set(authorized)), "claim_bodies_accounted_for": len(prior),
         "claims_sacrificed_in_phase_m": [], "secondary_claims_already_in_readme": ["C15", "C18"],

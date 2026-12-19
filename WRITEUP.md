@@ -42,11 +42,11 @@ F-epoch repetition medians show a simultaneous step at 3 to 4 under the strict a
 <!-- claim:C21 -->
 | Repetition | State | B0 median ms | B1 median ms | B2 median ms | B1/B0 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | fast | 3.64375 | 7.274900000000001 | 4.6158 | 1.9965420240137224 |
-| 2 | fast | 3.689 | 7.3109 | 4.74475 | 1.9818107888316616 |
-| 3 | fast | 3.69475 | 7.69985 | 4.6951 | 2.0839975641112387 |
-| 4 | slow | 10.4489 | 15.6848 | 13.7149 | 1.5010958091282336 |
-| 5 | slow | 10.24535 | 15.027999999999999 | 13.167300000000001 | 1.466811773145866 |
+| 1 | fast | 3.644 | 7.275 | 4.616 | 1.997 |
+| 2 | fast | 3.689 | 7.311 | 4.745 | 1.982 |
+| 3 | fast | 3.695 | 7.700 | 4.695 | 2.084 |
+| 4 | slow | 10.449 | 15.685 | 13.715 | 1.501 |
+| 5 | slow | 10.245 | 15.028 | 13.167 | 1.467 |
 
 <!-- claim:C14 -->
 Admission, denial and deferral rates have an explicit record denominator and contestant capabilities. Binary B2 has no comparable deferral rate and no cost model: both its median USD and known-subset USD median are null with reason no_cost_model. Native fixture rates and the all-ADMIT semantic controls are reported separately.
@@ -73,13 +73,13 @@ The source probe reviews nineteen pinned document targets, with explicit expande
 | S6 | semantic_rederivation | 90 | 90 | 0 / 0 / 0 |
 
 <!-- claim:C12 -->
-The control catalog covers binding B0 23/23, B1 23/23, B2 27/27 and decision replay B0 6/6, B1 6/6, B2 4/4: 34 sites, 92 site-contestant applications, all killed. Both epochs are recorded. The frozen tournament was published at 209d537 with unknown runtime and post_hoc_original: true. Epoch O re-derived the endpoint under a revised instrument at b4c1164 on a clean tree, pinning 43 source hashes and preserving both metric hashes: 0/360 for all three at expected discrimination exit 1. Two behavior changes separate the instruments. The terminal matches across this revision; ordering-only tests support that bounded observation. Five repetitions demonstrate observed determinism, not sampling: the same frozen vectors keep independent_trials false and N at 360; 3/360 remains about 0.83 pp.
+The control catalog covers binding B0 23/23, B1 23/23, B2 27/27 and decision replay B0 6/6, B1 6/6, B2 4/4: 34 sites, 92 site-contestant applications, all killed. Both epochs are recorded. The frozen tournament was published at 209d537 with unrecorded runtime and post_hoc_original: true. Epoch O re-derived the endpoint under a revised instrument at b4c1164 on a clean tree, pinning 43 source hashes and preserving both metric hashes: 0/360 for all three at expected discrimination exit 1. Two behavior changes separate the instruments; ordering-only tests hold the terminal invariant under both. Five repetitions demonstrate determinism, not sampling: the same frozen vectors keep independent_trials false and N at 360; 3/360 remains about 0.83 pp.
 
 <!-- claim:C09 -->
-X1 exercised 10,000 valid subset additions with zero demotions. X2 rejected the junk-budget fixture; X3 tested unfavorable, equal and favorable repair comparisons; X4 distinguished one control origin from four. X5-X7 checked resolver, mint and age faults; X8 used six named fixtures with one numeric Cedar predicate. X9 remains NOT_RUN. These bounded checks are not domain calibration.
+X1 ran 10,000 valid subset additions without demotions; X2 rejected junk budgets; X3 tested unfavorable, equal and favorable repairs; X4 distinguished one control origin from four; X5–X7 checked resolver, mint and age faults; X8 used six fixtures with one numeric Cedar predicate. X9 remains NOT_RUN. These checks are not domain calibration.
 
 <!-- claim:C07 -->
 Test levels label obligations being tested, not achieved certifications. The current artifact has no L3 result, no second-machine WGA replay and no measured production economics.
 
 <!-- claim:C17 -->
-The measured false-accept parity indicates portable semantic appraisal on OPA-bound logs and AAT-shaped records. B1/B0 spans 1.9034933567643846–2.0419906900328586 (C) and 1.466811773145866–2.0839975641112387 (F); both cross 2.0. The synthetic endpoint shows observed latency cost on OPA with no observed correctness cost. The conditional marginal bound of about 0.83 percentage points does not establish pairwise equivalence or WGA-exclusive advantage.
+Measured false-accept parity indicates portable semantic appraisal on OPA-bound logs and AAT-shaped records. B1/B0 spans 1.903–2.042 (C) and 1.467–2.084 (F); both cross 2.0. The synthetic endpoint shows observed latency cost on OPA with no observed correctness cost. The marginal bound does not establish equivalence or WGA-exclusive advantage.

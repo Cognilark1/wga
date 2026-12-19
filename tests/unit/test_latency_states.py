@@ -26,4 +26,4 @@ class LatencyStateTests(unittest.TestCase):
         claims = yaml.safe_load(Path("claims/claims.yaml").read_text(encoding="utf-8"))
         self.assertIn("not an estimator of a stable quantity", claims["C20"]["text"])
         for row in report["per_repetition"]:
-            self.assertIn(str(row["B1/B0"]), claims["C21"]["text"])
+            self.assertIn(f"{row['B1/B0']:.3f}", claims["C21"]["text"])

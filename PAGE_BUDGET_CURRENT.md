@@ -1,14 +1,16 @@
 # Current WRITEUP content and density
 
-The external four-page budget is retained. Source and normalized extracted-content hashes are pinned; PDF byte hashes identify archived copies and need not reproduce across renders.
+The external four-page limit and 350-source-word readability threshold remain. Source and normalized PDF content hashes are pinned; PDF bytes identify the archive.
 
 | Page | Claims | Source words | Density flag |
 | --- | --- | --- | --- |
 | 1 | 4 | 193 | none |
 | 2 | 4 | 190 | none |
 | 3 | 6 | 315 | none |
-| 4 | 5 | 368 | over 350 |
+| 4 | 5 | 350 | none |
 
-Historical page-4 density: M 392 source words; O 406. Current editorial page 4 has 368 source words, including table markup. All exceed the unchanged 350-word readability threshold; this risk remains flagged.
+Page-4 trajectory: M 392, O 406, editorial 368, closure 350 source words. Historical flags remain; current density_flags is empty.
 
-The current report accounts for 15 unchanged pre-M claim bodies and four reasoned authorized revisions: C03/C04/C12/C17. No unauthorized change or lost claim is reported. C12 retains a prose fallback; original provenance scope remains in INSTRUMENTATION_LINK.md. Total source words fell from 1076 to 1066; page 2 rose from 162 to 190. Four actual pages and all 19 claims remain, with no font change.
+All 19 claims are accounted for: 13 literal bodies are unchanged, one C21 presentation-only rounding preserves its raw meaning, and five content revisions are authorized (C03/C04/C09/C12/C17). The report names the exact count separately from the 14 preserved meanings. C12 retains prose coverage and both epochs; C09 retains every experiment and its caveat. C21/C17 display three decimals; raw pinned measurements and numerical thresholds are unchanged.
+
+The current archived WRITEUP source must hash-identically match root WRITEUP.md; docs-gate rejects drift even if the archived PDF still matches its report.

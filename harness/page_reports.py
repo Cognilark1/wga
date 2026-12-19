@@ -58,5 +58,38 @@ def publish(root: Path) -> dict[str, Any]:
         "actual_page_count": current["actual_page_count"], "content_re_cut": True}
 
 
+def publish_closure(root: Path) -> dict[str, Any]:
+    previous_path = root / "data/page_claim_report_editorial.json"
+    previous = json.loads(previous_path.read_bytes())
+    for name, key in ((previous["source_path"], "writeup_source_sha256"), (previous["pdf_path"], "pdf_sha256")):
+        if hashlib.sha256((root / name).read_bytes()).hexdigest() != previous[key]:
+            raise ValueError("previous editorial archive drift: " + name)
+    current = report(root)
+    snapshot = root / "data/page_claim_closure"
+    snapshot.mkdir(exist_ok=False)
+    shutil.copyfile(root / "data/WRITEUP.pdf", snapshot / "WRITEUP.pdf")
+    shutil.copyfile(root / "WRITEUP.md", snapshot / "WRITEUP.md")
+    history = previous["historical_density_notes"] + [{"epoch": "editorial", **row} for row in previous["density_flags"]]
+    current.update(state="CURRENT", pdf_path="data/page_claim_closure/WRITEUP.pdf", source_path="data/page_claim_closure/WRITEUP.md",
+        density_threshold_source_words=350, density_flags=density_flags(current["per_page"]),
+        historical_density_notes=history, supersedes="data/page_claim_report_editorial.json")
+    if current["density_flags"]:
+        raise ValueError("closure did not resolve page density")
+    previous.update(state="HISTORICAL", superseded_by="data/page_claim_report_closure.json")
+    for path, value in ((previous_path, previous), (root / "data/page_claim_report_closure.json", current)):
+        path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8", newline="\n")
+    lines = ["# Current WRITEUP content and density", "",
+        "The external four-page limit and 350-source-word readability threshold remain. Source and normalized PDF content hashes are pinned; PDF bytes identify the archive.", "",
+        "| Page | Claims | Source words | Density flag |", "| --- | --- | --- | --- |"]
+    for row in current["per_page"]:
+        lines.append(f"| {row['page']} | {row['claim_count']} | {row['source_word_count']} | none |")
+    lines.extend(["", "Page-4 trajectory: M 392, O 406, editorial 368, closure 350 source words. Historical flags remain; current density_flags is empty.", "",
+        "All 19 claims are accounted for: 13 literal bodies are unchanged, one C21 presentation-only rounding preserves its raw meaning, and five content revisions are authorized (C03/C04/C09/C12/C17). The report names the exact count separately from the 14 preserved meanings. C12 retains prose coverage and both epochs; C09 retains every experiment and its caveat. C21/C17 display three decimals; raw pinned measurements and numerical thresholds are unchanged.", "",
+        "The current archived WRITEUP source must hash-identically match root WRITEUP.md; docs-gate rejects drift even if the archived PDF still matches its report."])
+    (root / "PAGE_BUDGET_CURRENT.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return current
+
+
 if __name__ == "__main__":
-    print(json.dumps(publish(Path.cwd()), indent=2))
+    root = Path.cwd()
+    print(json.dumps(publish_closure(root) if (root / "data/closure_revision_manifest.json").exists() else publish(root), indent=2))
