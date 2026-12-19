@@ -88,11 +88,11 @@ def build(root: Path) -> dict[str, Any]:
         diff = git(root, "diff", "--unified=3", commit, "--", file).decode()
         (diffs / (Path(file).stem + ".diff.txt")).write_text(diff, encoding="utf-8", newline="\n")
         hunks.extend(classify_hunks(file, diff))
-    link = {"tournament_commit": commit, "tournament_commit_role": "first publication commit inferred from Git, not recorded runtime commit",
+    link: dict[str, Any] = {"tournament_commit": commit, "tournament_commit_role": "first publication commit inferred from Git, not recorded runtime commit",
         "tournament_source_sha256": sha(source), "runtime_commit": None, "runtime_provenance": "unrecorded",
         "validation_base_commit": epoch, "comparison_logic_unchanged": False,
-        "changed_comparison_sites": [s["site"] for s in pins if not s["enclosing_source_unchanged"]],
-        "demonstrated_behavior_changes": [
+        "sites_in_changed_functions": [s["site"] for s in pins if not s["enclosing_source_unchanged"]],
+        "demonstrated_behavior_change_details": [
             {"sites": ["origin.actual_origin", "binding.*"], "effect": "Origin versus binding first-rejection ordering for multi-fault packets changed."},
             {"sites": ["binding.completeness.*", "origin.actual_origin"], "contestants": ["B2 aat_shape"], "effect": "Completeness binding now precedes origin; originally closure checked origin first."}],
         "presence_guard_unchanged": "B0, B1 and B2 already rejected absent decision fields at the publication epoch, including expected None.",
@@ -100,6 +100,10 @@ def build(root: Path) -> dict[str, Any]:
         "frozen_result_reproduced_with_validated_logic": False, "tournament_rerun": False,
         "limitation": "Validation is post-hoc; frozen results were not reproduced with validated logic. Function pins are source evidence, not runtime attestation or a transitive dependency proof.",
         "catalog_sha256": sha(catalog_path.read_bytes()), "hunks": len(hunks)}
+    link["demonstrated_behavior_changes"] = len(link["demonstrated_behavior_change_details"])
+    link["hunks_logic"] = sum(h["classification"] == "comparison-logic change" for h in hunks)
+    link["hunks_additive"] = sum(h["classification"] == "additive control code" for h in hunks)
+    link["site_list_granularity"] = "enclosing-function source changes, not field-level behavioral changes"
     for name, value in (("site_logic_pins.json", {"catalog_sha256": link["catalog_sha256"], "sites": pins, "helper_functions": helpers}),
             ("instrumentation_hunks.json", {"tournament_commit": commit, "hunks": hunks}), ("instrumentation_link.json", link)):
         (root / "data" / name).write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -116,6 +120,11 @@ def validate(root: Path) -> list[str]:
             return ["coverage instrumentation catalog hash drift"]
         if {s["site"] for s in pins["sites"]} != {s["site"] for s in catalog["sites"]}:
             return ["coverage instrumentation pin denominator drift"]
+        if "changed_comparison_sites" in link or set(link["sites_in_changed_functions"]) != {s["site"] for s in pins["sites"] if not s["enclosing_source_unchanged"]}:
+            return ["instrumentation function-granular site list drift"]
+        hunks = json.loads((root / "data/instrumentation_hunks.json").read_bytes())["hunks"]
+        if link["demonstrated_behavior_changes"] != len(link["demonstrated_behavior_change_details"]) or link["hunks_logic"] != sum(h["classification"] == "comparison-logic change" for h in hunks) or link["hunks_additive"] != sum(h["classification"] == "additive control code" for h in hunks):
+            return ["instrumentation behavioral-change or hunk count drift"]
         for pin in [s["current"] for s in pins["sites"]] + pins["helper_functions"]:
             snippet, _, _ = enclosing((root / pin["file"]).read_text(encoding="utf-8"), pin["function"])
             if sha(snippet.encode()) != pin["function_sha256"] or sha((root / pin["snippet"]).read_bytes()) != pin["function_sha256"]:

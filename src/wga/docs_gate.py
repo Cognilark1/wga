@@ -111,6 +111,11 @@ def mutation_count_claims(text: str, name: str) -> list[str]:
         and not re.search(r"\bapplications\b", block)]
 
 
+def function_granularity_claims(text: str, name: str) -> list[str]:
+    prose = re.sub(r"(?ms)^(`{3,}|~{3,})[^\n]*\n.*?^\1[ \t]*$", "", text)
+    return [name + ": function-granular sites cannot be stated as changed comparisons"] if re.search(r"\b34\s+changed\s+comparison\s+sites\b", prose, re.I) else []
+
+
 def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]:
     if ledger is None:
         ledger = yaml.safe_load((root / "claims/claims.yaml").read_text(encoding="utf-8"))
@@ -123,6 +128,7 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
     failures.extend(metric_lineage(root))
     for markdown_path in [*root.glob("*.md"), *(root / "AUDIT_PACK").rglob("*.md")]:
         failures.extend(mutation_count_claims(markdown_path.read_text(encoding="utf-8"), markdown_path.name))
+        failures.extend(function_granularity_claims(markdown_path.read_text(encoding="utf-8"), markdown_path.name))
     used = set()
     if "<!-- claim:C12 -->" in (root / "WRITEUP.md").read_text(encoding="utf-8"):
         from harness.instrumentation_link import validate

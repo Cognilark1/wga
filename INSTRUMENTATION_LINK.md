@@ -21,3 +21,7 @@ Raw diff hunks: `data/instrumentation_diffs/`; exact snippets: `data/site_logic_
 ## Epoch O: recorded-provenance rerun
 
 The original limitation above is retained. A new run at runtime commit `b4c1164369074f2a4984a687fa94e938c63cb444 reproduced zero false accepts over 360 unique semantic injections for all three contestants, in five repetitions. Runtime sources were clean before launch and unchanged through completion. The original run remains post-hoc; the new result is separately linked in data/epoch_o_provenance.json. The same frozen vectors are reused, so the epochs do not create independent statistical trials. Discrimination remains FAIL/TIE with exit 1; latency limb unstable remains the timing verdict.
+
+## Function-granular site list
+
+The 34 entries in sites_in_changed_functions identify comparisons inside changed enclosing functions. They are not a field-level behavioral diff. There are 2 demonstrated ordering changes, 3 comparison-code hunks and 2 additive import hunks. The detailed behavior list is separate from its count. Epoch O metadata and the original post-hoc status are preserved.
