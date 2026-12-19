@@ -17,7 +17,7 @@ class SiteControlTests(unittest.TestCase):
             for stage in ("shared_closure_binding", "semantic_rederivation"):
                 value = stages[stage]
                 self.assertIn(f"{name.split()[0]} {value['covered']}/{value['total']}", claims["C12"]["text"])
-        self.assertIn("historical", claims["C12"]["text"])
+        self.assertIn("historical", claims["C03"]["text"])
 
     @level("L0")
     def test_each_real_site_has_a_control_and_mutation_sensitivity(self) -> None:

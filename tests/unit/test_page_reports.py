@@ -21,9 +21,9 @@ class PageReportTests(unittest.TestCase):
         self.assertEqual(historical["density_flags"][0]["page"], 4)
         self.assertEqual(density_flags([{"page": 1, "source_word_count": 350}]), [])
         self.assertEqual(len(density_flags([{"page": 1, "source_word_count": 351}])), 1)
-        current = json.loads(Path("data/page_claim_report_epoch_o.json").read_bytes())
+        current = json.loads(Path("data/page_claim_report_editorial.json").read_bytes())
         self.assertEqual(current["content_sha256"], content_fingerprint(Path("data/WRITEUP.pdf")))
-        self.assertEqual(current["authorized_revisions"], ["C12"])
+        self.assertEqual(current["authorized_revisions"], ["C03", "C04", "C12", "C17"])
 
     @level("L0")
     def test_missing_or_corrupted_content_pin_fails_the_gate(self) -> None:
@@ -36,7 +36,7 @@ class PageReportTests(unittest.TestCase):
             writer.write(pdf)
             source.write_text("source", encoding="utf-8")
             report = {"state": "HISTORICAL", "pdf_path": "data/copy.pdf", "source_path": "WRITEUP.md",
-                "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(), "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+                "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(), "writeup_source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
                 "content_sha256": content_fingerprint(pdf)}
             path = root / "data/page_claim_report_test.json"
             path.write_text(json.dumps(report), encoding="utf-8")

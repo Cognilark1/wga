@@ -1,12 +1,12 @@
 # Semantic metrics lineage
 
-| Artifact | Epoch | Effective state | Supersedes |
+| Artifact | Epoch | Effective state | Supersedes / origin |
 | --- | --- | --- | --- |
 | data/semantic_metrics_rules21.json | Rules 21 | Frozen historical projection; no site-attribution denominator | none |
 | data/semantic_metrics_v2.json | C | SUPERSEDED | none |
-| data/semantic_metrics_phase_f.json | F | SUPERSEDED via lineage overlay | data/semantic_metrics_v2.json |
-| data/semantic_metrics_epoch_o.json | O | CURRENT | data/semantic_metrics_phase_f.json |
+| data/semantic_metrics_phase_f.json | F | ORIGIN, retained | supersedes C; compared by O |
+| data/semantic_metrics_epoch_o.json | O | CURRENT, revised instrument | origin F; supersedes none |
 
-The authoritative reciprocal C/F/O edges are in data/metric_lineage_epoch_o.json, with whole-file hash pins. F and C bytes remain unchanged; F's embedded CURRENT state is historical and overridden only in the lineage manifest. Epoch O is projected from its own recorded raw outputs, not historical attribution. It records runtime commit b4c1164369074f2a4984a687fa94e938c63cb444. Reusing frozen vectors does not add independent trials or increase the effective denominator. Prior F state-conditioned timings remain in data/latency_states_phase_h.json.
+The authoritative overlay `data/metric_lineage_epoch_o.json` pins whole files and reciprocal origin/comparison edges. O does not erase F: it re-derives the endpoint under revised logic at runtime commit b4c1164369074f2a4984a687fa94e938c63cb444. F/C bytes are unchanged; the overlay scopes their historical embedded states. Portable O summaries use B0/B1/B2; raw records keep their original labels. Pre-editorial O summaries remain in data/editorial_before. Five repeated evaluations share the same frozen vectors: independent_trials is false and the effective denominator remains 360. Per-repetition outcome pins are in data/repetition_pins_epoch_o.json; F state-conditioned timings remain in data/latency_states_phase_h.json.
 
-Page/claim report lineage: data/page_claim_report_phase_m.json is HISTORICAL and superseded by data/page_claim_report_epoch_o.json (CURRENT). Each pins source, normalized extracted content and its own archived PDF bytes.
+Page/claim reports: M and O are historical, linked to their archived source/PDFs; data/page_claim_report_editorial.json is CURRENT. Each uses writeup_source_sha256, content_sha256 and a byte hash identifying its archived PDF. Historical density notes retain M 392 and O 406 source words; current page 4 has 368, still flagged above the unchanged 350-word readability threshold.

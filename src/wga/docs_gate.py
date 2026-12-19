@@ -75,7 +75,7 @@ def metric_lineage(root: Path) -> list[str]:
                 if name not in artifacts or hashlib.sha256((root / name).read_bytes()).hexdigest() != node["sha256"]:
                     failures.append("metric lineage overlay source hash drift: " + name)
                     continue
-                artifacts[name] = {**artifacts[name], **{key: node[key] for key in ("epoch", "state", "supersedes", "superseded_by")}}
+                artifacts[name] = {**artifacts[name], **node}
         except (OSError, KeyError, ValueError, TypeError):
             failures.append("invalid metric lineage overlay")
     live = [name for name, value in artifacts.items() if value.get("state", "CURRENT") == "CURRENT"]
@@ -86,7 +86,7 @@ def metric_lineage(root: Path) -> list[str]:
     if artifacts and len(live) != 1:
         failures.append("metric lineage requires exactly one current artifact")
     for name, value in artifacts.items():
-        if value.get("state") not in ("CURRENT", "SUPERSEDED") or not value.get("epoch"):
+        if value.get("state") not in ("CURRENT", "SUPERSEDED", "ORIGIN") or not value.get("epoch"):
             failures.append("metric lineage metadata missing: " + name)
         for key, inverse in (("supersedes", "superseded_by"), ("superseded_by", "supersedes")):
             pointer = value.get(key)
@@ -94,6 +94,15 @@ def metric_lineage(root: Path) -> list[str]:
                 failures.append("metric lineage edge is not reciprocal: " + name)
         if value.get("state") == "SUPERSEDED" and not value.get("superseded_by"):
             failures.append("superseded metric has no successor: " + name)
+        origin = value.get("origin_epoch")
+        if origin is not None and (origin not in artifacts or artifacts[origin].get("state") != "ORIGIN"
+                or name not in artifacts[origin].get("compared_by", [])):
+            failures.append("metric origin edge is not reciprocal: " + name)
+        for compared in value.get("compared_by", []):
+            if compared not in artifacts or artifacts[compared].get("origin_epoch") != name:
+                failures.append("metric comparison edge is not reciprocal: " + name)
+        if value.get("state") == "ORIGIN" and not value.get("compared_by"):
+            failures.append("origin metric has no comparison epoch: " + name)
         visited = {name}
         pointer = value.get("supersedes")
         while pointer in artifacts:
@@ -126,15 +135,41 @@ def page_claim_reports(root: Path) -> list[str]:
                 failures.append(path.name + ": content_sha256 required")
                 continue
             pdf, source = root / value["pdf_path"], root / value["source_path"]
-            if hashlib.sha256(pdf.read_bytes()).hexdigest() != value["pdf_sha256"] or hashlib.sha256(source.read_bytes()).hexdigest() != value["source_sha256"]:
+            if hashlib.sha256(pdf.read_bytes()).hexdigest() != value["pdf_sha256"] or hashlib.sha256(source.read_bytes()).hexdigest() != value["writeup_source_sha256"]:
                 failures.append(path.name + ": page-report source/PDF hash drift")
             if content_fingerprint(pdf) != value["content_sha256"]:
                 failures.append(path.name + ": page-report content hash drift")
             if value.get("state") == "CURRENT" and value["content_sha256"] != content_fingerprint(root / "data/WRITEUP.pdf"):
                 failures.append(path.name + ": current report content differs from latest render")
+            if value.get("state") == "CURRENT":
+                from harness.page_reports import density_flags
+                if value.get("density_threshold_source_words") != 350 or value.get("density_flags") != density_flags(value["per_page"]):
+                    failures.append(path.name + ": density threshold or flags drift")
         except (OSError, ValueError, KeyError, TypeError, PdfReadError):
             failures.append(path.name + ": incomplete or invalid page/claim report")
     return failures
+
+
+def editorial_budget(root: Path) -> list[str]:
+    from wga.writeup import claim_density
+    try:
+        manifest = json.loads((root / "data/editorial_revision_manifest.json").read_bytes())
+        text = (root / "WRITEUP.md").read_text(encoding="utf-8")
+        rows = claim_density(text)
+        c12 = re.search(r"<!-- claim:C12 -->\n(.*?)(?=\n\n|\Z)", text, re.S)
+        if c12 is None:
+            return ["editorial C12 prose fallback missing"]
+        total = sum(row["source_word_count"] for row in rows)
+        fourth = next(row["source_word_count"] for row in rows if row["page"] == 4)
+        if (manifest["maximum_total_words"] != 1076 or manifest["maximum_page4_words"] != 391
+                or manifest["maximum_c12_words"] != 120 or total > 1076 or fourth > 391 or len(c12[1].split()) > 120):
+            return ["editorial word-neutrality or page-4/C12 budget exceeded"]
+        from harness.page_budget import report
+        if report(root)["unauthorized_or_lost_claims"]:
+            return ["editorial claim or limitation lost"]
+    except (OSError, KeyError, ValueError, TypeError, StopIteration):
+        return ["editorial budget or revision chain invalid"]
+    return []
 
 
 def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -148,6 +183,9 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
     failures.extend(results_digit_adjacency((root / "RESULTS.md").read_text(encoding="utf-8")))
     failures.extend(metric_lineage(root))
     failures.extend(page_claim_reports(root))
+    failures.extend(editorial_budget(root))
+    from harness.epoch_context import validate_context
+    failures.extend(validate_context(root))
     for markdown_path in [*root.glob("*.md"), *(root / "AUDIT_PACK").rglob("*.md")]:
         failures.extend(mutation_count_claims(markdown_path.read_text(encoding="utf-8"), markdown_path.name))
         failures.extend(function_granularity_claims(markdown_path.read_text(encoding="utf-8"), markdown_path.name))

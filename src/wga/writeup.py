@@ -136,7 +136,7 @@ def stop_owned_browser(process: subprocess.Popen[bytes], profile: Path) -> None:
 
 def pagination(root: Path) -> dict[str, Any]:
     report = json.loads((root / "data/writeup_pages.json").read_text(encoding="utf-8"))
-    for name, key in (("WRITEUP.md", "source_sha256"), ("data/WRITEUP.pdf", "pdf_sha256")):
+    for name, key in (("WRITEUP.md", "writeup_source_sha256"), ("data/WRITEUP.pdf", "pdf_sha256")):
         if hashlib.sha256((root / name).read_bytes()).hexdigest() != report[key]:
             raise ValueError("stale pagination evidence: " + name)
     pages = PdfReader(root / "data/WRITEUP.pdf").pages
@@ -221,7 +221,7 @@ tr { break-inside: avoid; }
         title = sections[index].splitlines()[0].removeprefix("# ")
         if title not in (page.extract_text() or ""):
             raise ValueError("WRITEUP section overflow or missing page heading")
-    report = {"page_count": len(pages), "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+    report = {"page_count": len(pages), "writeup_source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "page_budget": metadata["page_budget"], "page_claim_density": claim_density(text),
         "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(), "command": command,
         "content_sha256": content_fingerprint(pdf), "byte_determinism": False,

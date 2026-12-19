@@ -18,9 +18,13 @@ Function pins cover all 34 comparison sites plus the shared comparison helper. S
 
 Raw diff hunks: `data/instrumentation_diffs/`; exact snippets: `data/site_logic_sources/`; per-site pins: `data/site_logic_pins.json`. No tournament was run.
 
-## Epoch O: recorded-provenance rerun
+## Epoch O: re-derived under a revised instrument
 
-The original limitation above is retained. A new run at runtime commit `b4c1164369074f2a4984a687fa94e938c63cb444 reproduced zero false accepts over 360 unique semantic injections for all three contestants, in five repetitions. Runtime sources were clean before launch and unchanged through completion. The original run remains post-hoc; the new result is separately linked in data/epoch_o_provenance.json. The same frozen vectors are reused, so the epochs do not create independent statistical trials. Discrimination remains FAIL/TIE with exit 1; latency limb unstable remains the timing verdict.
+The original limitation above is retained. Epoch O re-derived the endpoint at runtime commit `b4c1164369074f2a4984a687fa94e938c63cb444` on a clean tree with 43 source hashes: all three contestants again have 0/360 unique semantic false accepts. Comparison logic changed between epochs; this is revised-instrument re-derivation, not same-instrument reproduction. The original published runtime remains unknown and post-hoc. Two demonstrated ordering changes separate the instruments.
+
+Each repetition now has a full canonical hash and separate normalized terminal/attribution hashes in `data/repetition_pins_epoch_o.json`. All five terminal hashes agree with each other, the frozen published outcomes and F; all five attribution hashes also agree. Full hashes retain volatile timing/PID/order and differ. This is observed outcome determinism on the same vectors, not independent sampling; N stays 360 and 3/360 stays approximately 0.83 percentage points. Discrimination remains FAIL/TIE at expected exit 1; latency limb unstable remains the timing verdict.
+
+The runtime commit descends from frozen publication `209d537` by 22 Git commits. Exact execution timestamps and Python runtime version were not recorded and remain null. Filesystem logger times are explicitly scoped proxies. Current Python inventory and the OPA version command are post-run observations. The runtime OPA launcher checked the pinned executable hash before each launch; its engine version is inferred from that enforced binary, not retroactively claimed as a recorded version command. Metadata is in `data/epoch_o_provenance.json`.
 
 ## Function-granular site list
 

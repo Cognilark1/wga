@@ -1,6 +1,6 @@
 {
   "page_count": 4,
-  "source_sha256": "a81768f32444f6e7a040f0e58b739793d72452324d9fbe9d794edad7714ead79",
+  "writeup_source_sha256": "46df5bbcbf41cdf1b0ab27dd1c554ede11937ce4ae8ee44c068fad4c48f37346",
   "page_budget": {
     "limit": 4,
     "external": true,
@@ -31,7 +31,7 @@
       ],
       "claim_count": 4,
       "table_only_claims": [],
-      "source_word_count": 162
+      "source_word_count": 190
     },
     {
       "page": 3,
@@ -64,10 +64,10 @@
       "table_only_claims": [
         "C11"
       ],
-      "source_word_count": 406
+      "source_word_count": 368
     }
   ],
-  "pdf_sha256": "c04abb93cac1299e8408f8c3fae59f96ed8e68b20a073452056148d901122e8b",
+  "pdf_sha256": "174f0c407c6ce6d0c1ee93239aee79485c96e766c88ad4b849e3d28fa1827cf9",
   "command": [
     "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "--headless=new",
@@ -75,11 +75,11 @@
     "--no-first-run",
     "--no-default-browser-check",
     "--no-pdf-header-footer",
-    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-ea42db12-a1ee-4414-a77f-10bf8dea6a55",
+    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-cc6195e2-bb9e-4595-b4a5-038a28cbb67e",
     "--print-to-pdf=D:\\code\\wga\\data\\tmp\\WRITEUP.pdf.tmp",
     "file:///D:/code/wga/data/WRITEUP.html"
   ],
-  "content_sha256": "fa98f7f0def9dad155330ec69daa3d44dd15949fb4b3b0439230193c02ee14cd",
+  "content_sha256": "63473fd8d61f8ee7274feb5f272eb3ccb1262a3a4038ada1b88c3ed7320e2d58",
   "byte_determinism": false,
   "content_contract": "stable content, unstable bytes, source hash pinned",
   "stable_samples": 2,

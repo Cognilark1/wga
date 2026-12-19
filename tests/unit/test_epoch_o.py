@@ -6,6 +6,7 @@ from pathlib import Path
 import yaml
 
 from harness.bounded import project
+from harness.epoch_context import short_ids
 from harness.epoch_o import ATTRIBUTION, METRICS, PROVENANCE, REPEATED, attribution, validate_provenance
 from tests.tag import level
 from wga.docs_gate import metric_lineage
@@ -31,8 +32,8 @@ class EpochOTests(unittest.TestCase):
                 self.assertEqual(score["original_verified"], 540)
         text = yaml.safe_load(Path("claims/claims.yaml").read_text(encoding="utf-8"))["C12"]["text"]
         self.assertIn("Epoch O", text)
-        self.assertIn(provenance["runtime_commit"], text)
-        self.assertIn("reproduced 0/360", text)
+        self.assertIn(provenance["runtime_commit"][:7], text)
+        self.assertIn("re-derived the endpoint under a revised instrument", text)
 
     @level("L0")
     def test_metrics_are_projected_from_new_raw_outputs(self) -> None:
@@ -41,8 +42,8 @@ class EpochOTests(unittest.TestCase):
         self.assertEqual(attribution(repeated), derived)
         self.assertEqual(derived["repetition_disagreements"], [])
         metrics = json.loads(Path(METRICS).read_bytes())
-        metadata = {"sources", "epoch", "state", "supersedes", "superseded_by", "runtime_commit"}
-        self.assertEqual(project(derived, repeated), {k: v for k, v in metrics.items() if k not in metadata})
+        metadata = {"sources", "epoch", "state", "supersedes", "superseded_by", "runtime_commit", "origin_epoch", "result_relation"}
+        self.assertEqual(project(derived, repeated), short_ids({k: v for k, v in metrics.items() if k not in metadata}, reverse=True))
         for score in metrics["scores"].values():
             self.assertEqual((score["effective_n_semantic"], score["earlier_rejections"]), (360, 180))
 

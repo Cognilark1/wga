@@ -136,14 +136,18 @@ def validate(root: Path) -> list[str]:
             if errors:
                 return errors
             archive = (root / "INSTRUMENTATION_LINK.md").read_text(encoding="utf-8")
-            if "post-hoc" not in text or "do not reproduce the frozen tournament with validated logic" not in archive:
+            if "post_hoc_original: true" not in text or "do not reproduce the frozen tournament with validated logic" not in archive:
                 return ["coverage claim loses the original post-hoc limitation"]
-            outcome = "reproduced 0/360" if link["epoch_o_reproduced_0_of_360"] else "did not reproduce 0/360"
-            if "Epoch O" not in text or outcome not in text:
+            if "Epoch O re-derived the endpoint under a revised instrument" not in text or "0/360" not in text:
                 return ["coverage claim omits recorded epoch-O outcome"]
+            from harness.epoch_context import repetition_pins
+            measured = repetition_pins(root)
+            recorded = json.loads((root / "data/repetition_pins_epoch_o.json").read_bytes())
+            if measured != recorded or not measured["terminal_matches_frozen_and_f"] or not measured["semantic_attribution_outcomes_agree"]:
+                return ["revised-instrument outcome or per-repetition pins drift"]
         elif link["comparison_logic_unchanged"] is False and ("post-hoc" not in text or "not reproduced with validated logic" not in text):
             return ["coverage claim omits post-hoc instrumentation limitation"]
-        if link["runtime_commit"] is None and "not recorded" not in text:
+        if link["runtime_commit"] is None and "unknown runtime" not in text:
             return ["coverage claim omits runtime provenance gap"]
     except (OSError, KeyError, ValueError, StopIteration):
         return ["coverage claim requires complete instrumentation_link.json and function pins"]

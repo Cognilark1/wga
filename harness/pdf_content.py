@@ -29,7 +29,7 @@ def run(root: Path) -> dict[str, Any]:
         "byte_determinism": False, "status": "PASS" if same else "FAIL",
         "scope": "Normalized extracted page text and geometry only; no pixel or byte determinism claim."}
     (root / "data/pdf_content_phase_d.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    if not same or any(row["source_sha256"] != pinned for row in rows):
+    if not same or any(row["writeup_source_sha256"] != pinned for row in rows):
         raise ValueError("two-render pinned-source content check failed")
     return result
 
