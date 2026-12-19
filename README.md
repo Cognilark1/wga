@@ -17,3 +17,6 @@ The source probe reviews nineteen pinned document targets, with explicit expande
 
 <!-- claim:C07 -->
 Test levels label obligations being tested, not achieved certifications. The current artifact has no L3 result, no second-machine WGA replay and no measured production economics.
+
+<!-- claim:C16 -->
+PDF publication promises stable content, unstable bytes, source hash pinned. Two real renders of one frozen source have identical normalized extracted-text and page-geometry fingerprints; byte hashes are recorded separately and need not match. This is not a pixel-equality claim.

@@ -17,6 +17,17 @@ from pypdf.errors import PdfReadError
 
 TIMEOUT_S = 30
 SAMPLE_S = 0.25
+CONTENT_CONTRACT = "stable content, unstable bytes, source hash pinned"
+
+
+def content_fingerprint(path: Path) -> str:
+    """Fingerprint normalized extracted text and geometry, not pixels or bytes."""
+    pages = [{"text": " ".join((page.extract_text() or "").split()),
+        "media_box": [float(value) for value in page.mediabox],
+        "crop_box": [float(value) for value in page.cropbox], "rotation": page.rotation}
+        for page in PdfReader(path, strict=True).pages]
+    return hashlib.sha256(json.dumps(pages, ensure_ascii=False,
+        sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
 def browsers() -> list[Path]:
@@ -83,6 +94,8 @@ def pagination(root: Path) -> dict[str, Any]:
         if hashlib.sha256((root / name).read_bytes()).hexdigest() != report[key]:
             raise ValueError("stale pagination evidence: " + name)
     pages = PdfReader(root / "data/WRITEUP.pdf").pages
+    if content_fingerprint(root / "data/WRITEUP.pdf") != report["content_sha256"]:
+        raise ValueError("PDF extracted content or geometry drifted")
     if len(pages) != report["page_count"] or not 1 <= len(pages) <= 4:
         raise ValueError("WRITEUP exceeds the four-page bound or page count drifted")
     return dict(report)
@@ -162,6 +175,8 @@ tr { break-inside: avoid; }
             raise ValueError("WRITEUP section overflow or missing page heading")
     report = {"page_count": len(pages), "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(), "command": command,
+        "content_sha256": content_fingerprint(pdf), "byte_determinism": False,
+        "content_contract": CONTENT_CONTRACT,
         "stable_samples": 2, "sample_interval_ms": 250, "timeout_s": TIMEOUT_S,
         "atomic_publish": True, "status": "PASS", "scope": "Actual A4 PDF page count; no scientific or L3 claim."}
     (root / "data/writeup_pages.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

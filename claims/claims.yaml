@@ -150,3 +150,11 @@ C15:
   test_id: tests.unit.test_latency.LatencyTests.test_five_fresh_processes_do_not_inflate_effective_n
   level: L1
   source_status: LOCAL_TESTED
+C16:
+  text: PDF publication promises stable content, unstable bytes, source hash pinned.
+    Two real renders of one frozen source have identical normalized extracted-text
+    and page-geometry fingerprints; byte hashes are recorded separately and need not
+    match. This is not a pixel-equality claim.
+  test_id: tests.unit.test_pdf.PdfTests.test_two_real_renders_pin_source_and_extracted_content_not_bytes
+  level: L0
+  source_status: LOCAL_TESTED
