@@ -216,3 +216,12 @@ C21:
   test_id: tests.unit.test_latency_states.LatencyStateTests.test_step_requires_strict_simultaneous_change_and_reports_each_state
   level: L0
   source_status: LOCAL_TESTED
+C22:
+  text: 'B2 matches the frozen false-accept result with four semantic obligations, while B0/B1
+    have six: repair_choice and repair_total_micro_usd are NOT_APPLICABLE because B2 has no
+    cost model. B2 adds four completeness binding obligations. Including the shared origin check,
+    totals are 32 versus 30; excluding it, 31 versus 29. Counts are comparable, obligation types
+    are not; post-hoc controls do not make the frozen endpoint a fairness or equivalence proof.'
+  test_id: tests.unit.test_control_summary.ControlSummaryTests.test_b2_obligation_types_and_totals_are_explicit_without_score_changes
+  level: L0
+  source_status: LOCAL_TESTED

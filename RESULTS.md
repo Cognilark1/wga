@@ -13129,3 +13129,313 @@ exit: 0
   "L3": "NOT_RUN"
 }
 ```
+
+## Phase L: obligation types
+
+B2 matches the frozen false-accept result with four semantic obligations, while B0/B1 have six: repair_choice and repair_total_micro_usd are NOT_APPLICABLE because B2 has no cost model. B2 adds four completeness binding obligations. Including the shared origin check, totals are 32 versus 30; excluding it, 31 versus 29. Counts are comparable, obligation types are not; post-hoc controls do not make the frozen endpoint a fairness or equivalence proof. No score was adjusted. The earlier proposed 31 versus 30 mixes an origin-excluding count with an origin-including count.
+
+## Recorded command: phase_L_mix / summary
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.control_summary
+{
+  "source": "data/site_controls_phase_g2.json",
+  "source_sha256": "843f548e79d26a881742cf76f51a12c9f3ebe53dcfc874ee8ecf706af09ebfe9",
+  "catalog_sha256": "1339531944d4ed5355c2eadcf0f85b0245b1e886ea3e17b00e95a539cf7eb242",
+  "distinct_sites": 34,
+  "applications": 92,
+  "applications_killed": 92,
+  "all_applications_killed": true,
+  "coverage": {
+    "B0 wga": {
+      "shared_closure_binding": {
+        "covered": 23,
+        "total": 23,
+        "mutants_killed": 23
+      },
+      "control_origin_appraisal": {
+        "covered": 1,
+        "total": 1,
+        "mutants_killed": 1
+      },
+      "semantic_rederivation": {
+        "covered": 6,
+        "total": 6,
+        "mutants_killed": 6
+      }
+    },
+    "B1 opa_bound_log": {
+      "shared_closure_binding": {
+        "covered": 23,
+        "total": 23,
+        "mutants_killed": 23
+      },
+      "control_origin_appraisal": {
+        "covered": 1,
+        "total": 1,
+        "mutants_killed": 1
+      },
+      "semantic_rederivation": {
+        "covered": 6,
+        "total": 6,
+        "mutants_killed": 6
+      }
+    },
+    "B2 aat_shape": {
+      "shared_closure_binding": {
+        "covered": 27,
+        "total": 27,
+        "mutants_killed": 27
+      },
+      "control_origin_appraisal": {
+        "covered": 1,
+        "total": 1,
+        "mutants_killed": 1
+      },
+      "semantic_rederivation": {
+        "covered": 4,
+        "total": 4,
+        "mutants_killed": 4
+      }
+    }
+  },
+  "obligation_mix": {
+    "B0 wga": {
+      "binding_obligations": 23,
+      "semantic_obligations": 6,
+      "origin_obligations": 1,
+      "total_including_origin": 30,
+      "total_excluding_origin": 29,
+      "extra_completeness_obligations": 0,
+      "not_applicable_semantic": [],
+      "not_applicable_reason": null
+    },
+    "B1 opa_bound_log": {
+      "binding_obligations": 23,
+      "semantic_obligations": 6,
+      "origin_obligations": 1,
+      "total_including_origin": 30,
+      "total_excluding_origin": 29,
+      "extra_completeness_obligations": 0,
+      "not_applicable_semantic": [],
+      "not_applicable_reason": null
+    },
+    "B2 aat_shape": {
+      "binding_obligations": 27,
+      "semantic_obligations": 4,
+      "origin_obligations": 1,
+      "total_including_origin": 32,
+      "total_excluding_origin": 31,
+      "extra_completeness_obligations": 4,
+      "not_applicable_semantic": [
+        "repair_choice",
+        "repair_total_micro_usd"
+      ],
+      "not_applicable_reason": "no_cost_model"
+    }
+  },
+  "score_adjustment": false,
+  "count_unit": "site-contestant application, not independent comparison-site mutation",
+  "validation": "post-hoc; instrumentation_link.json records the provenance gap",
+  "tournament_rerun": false,
+  "discrimination": "FAIL/TIE"
+}
+exit: 0
+```
+
+## Phase checks: phase_L_mix_checks
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m mypy --strict src tests harness check_project.py
+Success: no issues found in 67 source files
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.writeup
+{
+  "page_count": 4,
+  "source_sha256": "764e3e229b06f39e859f71061329a89c9605ba9bf8461f9534062cfda2fbd751",
+  "pdf_sha256": "859f72dce302e7bab47c9f009bfeb9f10b49dd92f620c9ec7c812df0d7a25c79",
+  "command": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--no-pdf-header-footer",
+    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-7d9b5b65-3d54-4d40-a44c-348c3a797504",
+    "--print-to-pdf=D:\\code\\wga\\data\\tmp\\WRITEUP.pdf.tmp",
+    "file:///D:/code/wga/data/WRITEUP.html"
+  ],
+  "content_sha256": "45814babcd162e542200c18c087958d8a5fd7a41bb9c97d31a546a92e1448fa1",
+  "byte_determinism": false,
+  "content_contract": "stable content, unstable bytes, source hash pinned",
+  "stable_samples": 2,
+  "sample_interval_ms": 250,
+  "timeout_s": 30,
+  "atomic_publish": true,
+  "status": "PASS",
+  "scope": "Actual A4 PDF page count; no scientific or L3 claim."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m unittest discover -s tests -t . -v
+test_historical_failure_is_archived_without_rewriting_its_scope (tests.unit.test_archive.ArchiveTests.test_historical_failure_is_archived_without_rewriting_its_scope) ... ok
+test_effective_denominator_and_actual_first_failures (tests.unit.test_attribution.AttributionTests.test_effective_denominator_and_actual_first_failures) ... ok
+test_semantic_positive_control_is_rejected_only_by_replay (tests.unit.test_attribution.AttributionTests.test_semantic_positive_control_is_rejected_only_by_replay) ... ok
+test_b1_real_opa_bound_records_and_barrier (tests.unit.test_baseline.BaselineTests.test_b1_real_opa_bound_records_and_barrier) ... ok
+test_b2_completeness_and_no_costed_repair (tests.unit.test_baseline.BaselineTests.test_b2_completeness_and_no_costed_repair) ... ok
+test_resigned_corruptions_cannot_pass_b1 (tests.unit.test_baseline.BaselineTests.test_resigned_corruptions_cannot_pass_b1) ... ok
+test_shape_rejects_invalid_identity_and_missing_decision_detail (tests.unit.test_baseline.BaselineTests.test_shape_rejects_invalid_identity_and_missing_decision_detail) ... ok
+test_bound_uses_unique_semantic_n_not_repeated_evaluations (tests.unit.test_bounded.BoundedTests.test_bound_uses_unique_semantic_n_not_repeated_evaluations) ... ok
+test_new_metrics_keep_attribution_capabilities_and_source_hashes (tests.unit.test_bounded.BoundedTests.test_new_metrics_keep_attribution_capabilities_and_source_hashes) ... ok
+test_portability_claim_is_scoped_to_parity_and_observed_latency (tests.unit.test_bounded.BoundedTests.test_portability_claim_is_scoped_to_parity_and_observed_latency) ... ok
+test_break_even_unknown_equal_and_negative_costs_deny (tests.unit.test_candidate.CandidateTests.test_break_even_unknown_equal_and_negative_costs_deny) ... ok
+test_candidate_rederives_every_corruption (tests.unit.test_candidate.CandidateTests.test_candidate_rederives_every_corruption) ... ok
+test_cosignature_declarations_do_not_manufacture_time (tests.unit.test_candidate.CandidateTests.test_cosignature_declarations_do_not_manufacture_time) ... ok
+test_fresh_valid_anchor_does_not_prove_sufficient_evidence (tests.unit.test_candidate.CandidateTests.test_fresh_valid_anchor_does_not_prove_sufficient_evidence) ... ok
+test_malformed_inputs_and_duplicate_keys (tests.unit.test_candidate.CandidateTests.test_malformed_inputs_and_duplicate_keys) ... ok
+test_outcome_phase_and_numeric_boolean_forgery_fail (tests.unit.test_candidate.CandidateTests.test_outcome_phase_and_numeric_boolean_forgery_fail) ... ok
+test_stale_keeps_historical_verdict_and_blocks_new_execution (tests.unit.test_candidate.CandidateTests.test_stale_keeps_historical_verdict_and_blocks_new_execution) ... ok
+test_winner_requires_strict_false_accept_and_latency_constraint (tests.unit.test_candidate.CandidateTests.test_winner_requires_strict_false_accept_and_latency_constraint) ... ok
+test_denominators_come_from_pinned_code_and_preserve_granularity (tests.unit.test_control_sites.ControlSiteTests.test_denominators_come_from_pinned_code_and_preserve_granularity) ... ok
+test_b2_obligation_types_and_totals_are_explicit_without_score_changes (tests.unit.test_control_summary.ControlSummaryTests.test_b2_obligation_types_and_totals_are_explicit_without_score_changes) ... ok
+test_bare_mutation_counts_fail_but_frozen_raw_output_is_preserved (tests.unit.test_control_summary.ControlSummaryTests.test_bare_mutation_counts_fail_but_frozen_raw_output_is_preserved) ... ok
+test_distinct_sites_and_applications_have_separate_denominators (tests.unit.test_control_summary.ControlSummaryTests.test_distinct_sites_and_applications_have_separate_denominators) ... ok
+test_actual_pdf_has_four_current_pages (tests.unit.test_docs.DocsTests.test_actual_pdf_has_four_current_pages) ... ok
+test_exact_claims_and_source_scope (tests.unit.test_docs.DocsTests.test_exact_claims_and_source_scope) ... ok
+test_recorded_tournament_counts (tests.unit.test_docs.DocsTests.test_recorded_tournament_counts) ... ok
+test_stale_prebuild_claim_fails_even_across_wrapped_lines (tests.unit.test_docs.DocsTests.test_stale_prebuild_claim_fails_even_across_wrapped_lines) ... ok
+test_text_drift_missing_test_and_single_source_fail (tests.unit.test_docs.DocsTests.test_text_drift_missing_test_and_single_source_fail) ... ok
+test_final_repetition_claim_keeps_failed_gate_and_stage_denominators (tests.unit.test_final.FinalTests.test_final_repetition_claim_keeps_failed_gate_and_stage_denominators) ... ok
+test_every_diff_hunk_is_classified_and_unknown_hunks_fail_closed (tests.unit.test_instrumentation_link.InstrumentationLinkTests.test_every_diff_hunk_is_classified_and_unknown_hunks_fail_closed) ... ok
+test_pins_cover_real_sites_and_frozen_run_is_not_runtime_attested (tests.unit.test_instrumentation_link.InstrumentationLinkTests.test_pins_cover_real_sites_and_frozen_run_is_not_runtime_attested) ... ok
+test_source_extraction_preserves_decorators_and_function_boundary (tests.unit.test_instrumentation_link.InstrumentationLinkTests.test_source_extraction_preserves_decorators_and_function_boundary) ... ok
+test_five_fresh_processes_do_not_inflate_effective_n (tests.unit.test_latency.LatencyTests.test_five_fresh_processes_do_not_inflate_effective_n) ... ok
+test_two_x_crossing_is_unstable_and_boundary_is_not_relaxed (tests.unit.test_latency.LatencyTests.test_two_x_crossing_is_unstable_and_boundary_is_not_relaxed) ... ok
+test_step_requires_strict_simultaneous_change_and_reports_each_state (tests.unit.test_latency_states.LatencyStateTests.test_step_requires_strict_simultaneous_change_and_reports_each_state) ... ok
+test_competing_missing_edges_and_cycles_fail (tests.unit.test_lineage.LineageTests.test_competing_missing_edges_and_cycles_fail) ... ok
+test_one_current_artifact_has_reciprocal_edges_and_unchanged_payloads (tests.unit.test_lineage.LineageTests.test_one_current_artifact_has_reciprocal_edges_and_unchanged_payloads) ... ok
+test_binary_deferral_and_absent_cost_model_are_not_zero_cost (tests.unit.test_metrics.MetricTests.test_binary_deferral_and_absent_cost_model_are_not_zero_cost) ... ok
+test_frozen_projection_preserves_timings_and_records_capabilities (tests.unit.test_metrics.MetricTests.test_frozen_projection_preserves_timings_and_records_capabilities) ... ok
+test_delayed_partial_pdf_is_not_published_early (tests.unit.test_pdf.PdfTests.test_delayed_partial_pdf_is_not_published_early) ... ok
+test_metadata_variance_is_allowed_but_geometry_drift_is_detected (tests.unit.test_pdf.PdfTests.test_metadata_variance_is_allowed_but_geometry_drift_is_detected) ... ok
+test_two_real_renders_pin_source_and_extracted_content_not_bytes (tests.unit.test_pdf.PdfTests.test_two_real_renders_pin_source_and_extracted_content_not_bytes) ... ok
+test_wrong_header_stable_partial_and_absent_files_time_out (tests.unit.test_pdf.PdfTests.test_wrong_header_stable_partial_and_absent_files_time_out) ... ok
+test_live_opa_cannot_reinterpret_a_different_pinned_policy (tests.unit.test_policy_pin.PolicyPinTests.test_live_opa_cannot_reinterpret_a_different_pinned_policy) ... ok
+test_digit_letter_errors_fail_prose_but_raw_outputs_remain_evidence (tests.unit.test_prose.ProseTests.test_digit_letter_errors_fail_prose_but_raw_outputs_remain_evidence) ... ok
+test_seven_candidates_keep_the_requested_status_partition (tests.unit.test_recount.RecountTests.test_seven_candidates_keep_the_requested_status_partition) ... ok
+test_all_cited_source_bodies_match_pinned_hashes (tests.unit.test_regulator.RegulatorTests.test_all_cited_source_bodies_match_pinned_hashes) ... ok
+test_map_matches_normative_paragraphs_and_biometric_scope (tests.unit.test_regulator.RegulatorTests.test_map_matches_normative_paragraphs_and_biometric_scope) ... ok
+test_present_paths_exist_and_proposed_biometric_fields_are_absent (tests.unit.test_regulator.RegulatorTests.test_present_paths_exist_and_proposed_biometric_fields_are_absent) ... ok
+test_expansion_and_evidence_tampering_fail (tests.unit.test_scope.ScopeTests.test_expansion_and_evidence_tampering_fail) ... ok
+test_frozen_scope_has_no_unknowns (tests.unit.test_scope.ScopeTests.test_frozen_scope_has_no_unknowns) ... ok
+test_unknowns_collisions_and_uninspected_targets_fail (tests.unit.test_scope.ScopeTests.test_unknowns_collisions_and_uninspected_targets_fail) ... ok
+test_kill_is_not_softened_after_tie (tests.unit.test_semantic.SemanticTests.test_kill_is_not_softened_after_tie) ... ok
+test_pinned_opa_selects_cheapest_repair_like_candidate (tests.unit.test_semantic.SemanticTests.test_pinned_opa_selects_cheapest_repair_like_candidate) ... ok
+test_recorded_sweep_counts_identical_inputs_and_positive_controls (tests.unit.test_semantic.SemanticTests.test_recorded_sweep_counts_identical_inputs_and_positive_controls) ... ok
+test_resigned_attacks_pass_authentication_before_replay (tests.unit.test_semantic.SemanticTests.test_resigned_attacks_pass_authentication_before_replay) ... ok
+test_writeup_outcome_is_bound_to_recorded_semantic_metrics (tests.unit.test_semantic.SemanticTests.test_writeup_outcome_is_bound_to_recorded_semantic_metrics) ... ok
+test_claim_coverage_fractions_are_derived_from_real_sites (tests.unit.test_site_controls.SiteControlTests.test_claim_coverage_fractions_are_derived_from_real_sites) ... ok
+test_each_real_site_has_a_control_and_mutation_sensitivity (tests.unit.test_site_controls.SiteControlTests.test_each_real_site_has_a_control_and_mutation_sensitivity) ... ok
+test_instrumentation_covers_pinned_denominator_without_moving_stages (tests.unit.test_site_controls.SiteControlTests.test_instrumentation_covers_pinned_denominator_without_moving_stages) ... ok
+test_mismatch_uses_real_denominators_and_preserves_frozen_attribution (tests.unit.test_spec_mismatch.SpecMismatchTests.test_mismatch_uses_real_denominators_and_preserves_frozen_attribution) ... ok
+test_every_real_test_is_tagged (tests.unit.test_tags.TagTests.test_every_real_test_is_tagged) ... ok
+test_missing_and_duplicate_tags_fail (tests.unit.test_tags.TagTests.test_missing_and_duplicate_tags_fail) ... ok
+test_bounded_xseries_and_unrun_load_stay_distinct (tests.unit.test_xseries.XSeriesTests.test_bounded_xseries_and_unrun_load_stay_distinct) ... ok
+test_xseries_cli_preserves_existing_evidence (tests.unit.test_xseries.XSeriesTests.test_xseries_cli_preserves_existing_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 64 tests in 26.687s
+
+OK
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.docs_gate
+{
+  "status": "PASS",
+  "claims_used": 23,
+  "tagged_tests_percent": 100.0,
+  "tests_available": 64,
+  "failures": [],
+  "scope": "Text-to-test binding; local full test execution is separately recorded in RESULTS."
+}
+exit: 0
+```
+
+```json
+{
+  "phase": "phase_L_mix_checks",
+  "commands": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "--strict",
+        "src",
+        "tests",
+        "harness",
+        "check_project.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.writeup"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.docs_gate"
+      ],
+      "exit": 0
+    }
+  ],
+  "frozen_changes": [],
+  "engineering_status": "PASS",
+  "discrimination": "FAIL/TIE (unchanged)",
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN"
+}
+```

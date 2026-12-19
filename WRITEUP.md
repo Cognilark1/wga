@@ -23,6 +23,9 @@ Historical decision validity and current freshness are distinct. Later evidence 
 <!-- claim:C19 -->
 Stage assignment follows the implementation. The phase-G prompt's six-semantic-field premise was wrong and is recorded as G_spec_mismatch, with the denominator enumerated from pinned code. Binding identifies the pinned context; re-derivation checks the stored decision. The architecture and frozen tournament attribution remain intact.
 
+<!-- claim:C22 -->
+B2 matches the frozen false-accept result with four semantic obligations, while B0/B1 have six: repair_choice and repair_total_micro_usd are NOT_APPLICABLE because B2 has no cost model. B2 adds four completeness binding obligations. Including the shared origin check, totals are 32 versus 30; excluding it, 31 versus 29. Counts are comparable, obligation types are not; post-hoc controls do not make the frozen endpoint a fairness or equivalence proof.
+
 # 3. Repair and comparison
 
 <!-- claim:C20 -->

@@ -41,3 +41,7 @@ The original single break-even control remains in data/attribution_phase_b.json 
 | semantic.repair_total_micro_usd | semantic_rederivation | PASS / FAIL (caught=true) | PASS / FAIL (caught=true) | NOT_APPLICABLE |
 
 34 comparison sites, 92 site-contestant applications, all killed. The 92 applications are repeated uses of 34 sites across applicable contestants, not 92 independent sites. The controls validate current logic post-hoc; instrumentation_link.json records changed comparison ordering and unrecorded runtime provenance.
+
+## Phase L: obligation types
+
+B2 matches the frozen false-accept result with four semantic obligations, while B0/B1 have six: repair_choice and repair_total_micro_usd are NOT_APPLICABLE because B2 has no cost model. B2 adds four completeness binding obligations. Including the shared origin check, totals are 32 versus 30; excluding it, 31 versus 29. Counts are comparable, obligation types are not; post-hoc controls do not make the frozen endpoint a fairness or equivalence proof. No score was adjusted. The earlier proposed 31 versus 30 mixes an origin-excluding count with an origin-including count.

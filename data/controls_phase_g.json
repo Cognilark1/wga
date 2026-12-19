@@ -59,6 +59,42 @@
       }
     }
   },
+  "obligation_mix": {
+    "B0 wga": {
+      "binding_obligations": 23,
+      "semantic_obligations": 6,
+      "origin_obligations": 1,
+      "total_including_origin": 30,
+      "total_excluding_origin": 29,
+      "extra_completeness_obligations": 0,
+      "not_applicable_semantic": [],
+      "not_applicable_reason": null
+    },
+    "B1 opa_bound_log": {
+      "binding_obligations": 23,
+      "semantic_obligations": 6,
+      "origin_obligations": 1,
+      "total_including_origin": 30,
+      "total_excluding_origin": 29,
+      "extra_completeness_obligations": 0,
+      "not_applicable_semantic": [],
+      "not_applicable_reason": null
+    },
+    "B2 aat_shape": {
+      "binding_obligations": 27,
+      "semantic_obligations": 4,
+      "origin_obligations": 1,
+      "total_including_origin": 32,
+      "total_excluding_origin": 31,
+      "extra_completeness_obligations": 4,
+      "not_applicable_semantic": [
+        "repair_choice",
+        "repair_total_micro_usd"
+      ],
+      "not_applicable_reason": "no_cost_model"
+    }
+  },
+  "score_adjustment": false,
   "count_unit": "site-contestant application, not independent comparison-site mutation",
   "validation": "post-hoc; instrumentation_link.json records the provenance gap",
   "tournament_rerun": false,
