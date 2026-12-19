@@ -7111,3 +7111,1960 @@ exit: 0
   "L3": "NOT_RUN"
 }
 ```
+
+## Phase F: full verification chain (raw output)
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m mypy --strict src tests harness check_project.py
+Success: no issues found in 52 source files
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m unittest discover -s tests -t . -v
+test_historical_failure_is_archived_without_rewriting_its_scope (tests.unit.test_archive.ArchiveTests.test_historical_failure_is_archived_without_rewriting_its_scope) ... ok
+test_effective_denominator_and_actual_first_failures (tests.unit.test_attribution.AttributionTests.test_effective_denominator_and_actual_first_failures) ... ok
+test_semantic_positive_control_is_rejected_only_by_replay (tests.unit.test_attribution.AttributionTests.test_semantic_positive_control_is_rejected_only_by_replay) ... ok
+test_b1_real_opa_bound_records_and_barrier (tests.unit.test_baseline.BaselineTests.test_b1_real_opa_bound_records_and_barrier) ... ok
+test_b2_completeness_and_no_costed_repair (tests.unit.test_baseline.BaselineTests.test_b2_completeness_and_no_costed_repair) ... ok
+test_resigned_corruptions_cannot_pass_b1 (tests.unit.test_baseline.BaselineTests.test_resigned_corruptions_cannot_pass_b1) ... ok
+test_shape_rejects_invalid_identity_and_missing_decision_detail (tests.unit.test_baseline.BaselineTests.test_shape_rejects_invalid_identity_and_missing_decision_detail) ... ok
+test_bound_uses_unique_semantic_n_not_repeated_evaluations (tests.unit.test_bounded.BoundedTests.test_bound_uses_unique_semantic_n_not_repeated_evaluations) ... ok
+test_new_metrics_keep_attribution_capabilities_and_source_hashes (tests.unit.test_bounded.BoundedTests.test_new_metrics_keep_attribution_capabilities_and_source_hashes) ... ok
+test_portability_claim_is_scoped_to_parity_and_observed_latency (tests.unit.test_bounded.BoundedTests.test_portability_claim_is_scoped_to_parity_and_observed_latency) ... ok
+test_break_even_unknown_equal_and_negative_costs_deny (tests.unit.test_candidate.CandidateTests.test_break_even_unknown_equal_and_negative_costs_deny) ... ok
+test_candidate_rederives_every_corruption (tests.unit.test_candidate.CandidateTests.test_candidate_rederives_every_corruption) ... ok
+test_cosignature_declarations_do_not_manufacture_time (tests.unit.test_candidate.CandidateTests.test_cosignature_declarations_do_not_manufacture_time) ... ok
+test_fresh_valid_anchor_does_not_prove_sufficient_evidence (tests.unit.test_candidate.CandidateTests.test_fresh_valid_anchor_does_not_prove_sufficient_evidence) ... ok
+test_malformed_inputs_and_duplicate_keys (tests.unit.test_candidate.CandidateTests.test_malformed_inputs_and_duplicate_keys) ... ok
+test_outcome_phase_and_numeric_boolean_forgery_fail (tests.unit.test_candidate.CandidateTests.test_outcome_phase_and_numeric_boolean_forgery_fail) ... ok
+test_stale_keeps_historical_verdict_and_blocks_new_execution (tests.unit.test_candidate.CandidateTests.test_stale_keeps_historical_verdict_and_blocks_new_execution) ... ok
+test_winner_requires_strict_false_accept_and_latency_constraint (tests.unit.test_candidate.CandidateTests.test_winner_requires_strict_false_accept_and_latency_constraint) ... ok
+test_actual_pdf_has_four_current_pages (tests.unit.test_docs.DocsTests.test_actual_pdf_has_four_current_pages) ... ok
+test_exact_claims_and_source_scope (tests.unit.test_docs.DocsTests.test_exact_claims_and_source_scope) ... ok
+test_recorded_tournament_counts (tests.unit.test_docs.DocsTests.test_recorded_tournament_counts) ... ok
+test_stale_prebuild_claim_fails_even_across_wrapped_lines (tests.unit.test_docs.DocsTests.test_stale_prebuild_claim_fails_even_across_wrapped_lines) ... ok
+test_text_drift_missing_test_and_single_source_fail (tests.unit.test_docs.DocsTests.test_text_drift_missing_test_and_single_source_fail) ... ok
+test_five_fresh_processes_do_not_inflate_effective_n (tests.unit.test_latency.LatencyTests.test_five_fresh_processes_do_not_inflate_effective_n) ... ok
+test_two_x_crossing_is_unstable_and_boundary_is_not_relaxed (tests.unit.test_latency.LatencyTests.test_two_x_crossing_is_unstable_and_boundary_is_not_relaxed) ... ok
+test_binary_deferral_and_absent_cost_model_are_not_zero_cost (tests.unit.test_metrics.MetricTests.test_binary_deferral_and_absent_cost_model_are_not_zero_cost) ... ok
+test_frozen_projection_preserves_timings_and_records_capabilities (tests.unit.test_metrics.MetricTests.test_frozen_projection_preserves_timings_and_records_capabilities) ... ok
+test_delayed_partial_pdf_is_not_published_early (tests.unit.test_pdf.PdfTests.test_delayed_partial_pdf_is_not_published_early) ... ok
+test_metadata_variance_is_allowed_but_geometry_drift_is_detected (tests.unit.test_pdf.PdfTests.test_metadata_variance_is_allowed_but_geometry_drift_is_detected) ... ok
+test_two_real_renders_pin_source_and_extracted_content_not_bytes (tests.unit.test_pdf.PdfTests.test_two_real_renders_pin_source_and_extracted_content_not_bytes) ... ok
+test_wrong_header_stable_partial_and_absent_files_time_out (tests.unit.test_pdf.PdfTests.test_wrong_header_stable_partial_and_absent_files_time_out) ... ok
+test_live_opa_cannot_reinterpret_a_different_pinned_policy (tests.unit.test_policy_pin.PolicyPinTests.test_live_opa_cannot_reinterpret_a_different_pinned_policy) ... ok
+test_seven_candidates_keep_the_requested_status_partition (tests.unit.test_recount.RecountTests.test_seven_candidates_keep_the_requested_status_partition) ... ok
+test_all_cited_source_bodies_match_pinned_hashes (tests.unit.test_regulator.RegulatorTests.test_all_cited_source_bodies_match_pinned_hashes) ... ok
+test_map_matches_normative_paragraphs_and_biometric_scope (tests.unit.test_regulator.RegulatorTests.test_map_matches_normative_paragraphs_and_biometric_scope) ... ok
+test_present_paths_exist_and_proposed_biometric_fields_are_absent (tests.unit.test_regulator.RegulatorTests.test_present_paths_exist_and_proposed_biometric_fields_are_absent) ... ok
+test_expansion_and_evidence_tampering_fail (tests.unit.test_scope.ScopeTests.test_expansion_and_evidence_tampering_fail) ... ok
+test_frozen_scope_has_no_unknowns (tests.unit.test_scope.ScopeTests.test_frozen_scope_has_no_unknowns) ... ok
+test_unknowns_collisions_and_uninspected_targets_fail (tests.unit.test_scope.ScopeTests.test_unknowns_collisions_and_uninspected_targets_fail) ... ok
+test_kill_is_not_softened_after_tie (tests.unit.test_semantic.SemanticTests.test_kill_is_not_softened_after_tie) ... ok
+test_pinned_opa_selects_cheapest_repair_like_candidate (tests.unit.test_semantic.SemanticTests.test_pinned_opa_selects_cheapest_repair_like_candidate) ... ok
+test_recorded_sweep_counts_identical_inputs_and_positive_controls (tests.unit.test_semantic.SemanticTests.test_recorded_sweep_counts_identical_inputs_and_positive_controls) ... ok
+test_resigned_attacks_pass_authentication_before_replay (tests.unit.test_semantic.SemanticTests.test_resigned_attacks_pass_authentication_before_replay) ... ok
+test_writeup_outcome_is_bound_to_recorded_semantic_metrics (tests.unit.test_semantic.SemanticTests.test_writeup_outcome_is_bound_to_recorded_semantic_metrics) ... ok
+test_every_real_test_is_tagged (tests.unit.test_tags.TagTests.test_every_real_test_is_tagged) ... ok
+test_missing_and_duplicate_tags_fail (tests.unit.test_tags.TagTests.test_missing_and_duplicate_tags_fail) ... ok
+test_bounded_xseries_and_unrun_load_stay_distinct (tests.unit.test_xseries.XSeriesTests.test_bounded_xseries_and_unrun_load_stay_distinct) ... ok
+test_xseries_cli_preserves_existing_evidence (tests.unit.test_xseries.XSeriesTests.test_xseries_cli_preserves_existing_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 7.365s
+
+OK
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.writeup
+{
+  "page_count": 4,
+  "source_sha256": "7cdd4f2fda04b609ef5707441272c25d1c42dbdcb3397bb0f25013dd0d1f5b79",
+  "pdf_sha256": "cee096c2dd7fe7a0fed53576f09fd9df251dcab55ba799e756ec1f79da25caa9",
+  "command": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--no-pdf-header-footer",
+    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-54341088-91d2-450a-b35e-60d79bc40d5a",
+    "--print-to-pdf=D:\\code\\wga\\data\\tmp\\WRITEUP.pdf.tmp",
+    "file:///D:/code/wga/data/WRITEUP.html"
+  ],
+  "content_sha256": "689d17fd7fa631673e991f50001afadcc5e5fd2a598dd22a0094ce0ce0e25c91",
+  "byte_determinism": false,
+  "content_contract": "stable content, unstable bytes, source hash pinned",
+  "stable_samples": 2,
+  "sample_interval_ms": 250,
+  "timeout_s": 30,
+  "atomic_publish": true,
+  "status": "PASS",
+  "scope": "Actual A4 PDF page count; no scientific or L3 claim."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.probe.novelty --out data/novelty_phase_f.json
+{
+  "status": "PASS",
+  "targets": 19,
+  "member_inspections": 21,
+  "unknown_bits": 0,
+  "collisions": [],
+  "group_rows": 67,
+  "expanded_summary": {
+    "member_occurrences": 126,
+    "ADOPT": 31,
+    "BEAT": 26,
+    "INHERIT": 42,
+    "ORTHO": 27
+  },
+  "distances": {
+    "rfc9943:RFC9943": [
+      3,
+      3
+    ],
+    "rfc9942:RFC9942": [
+      3,
+      3
+    ],
+    "c2sp_cosign:C2SP": [
+      3,
+      3
+    ],
+    "rfc3161:RFC3161": [
+      2,
+      2
+    ],
+    "aat11:AAT-11": [
+      3,
+      3
+    ],
+    "aat_standard:AAT website": [
+      3,
+      3
+    ],
+    "hooks_verdict:Agent Hooks": [
+      3,
+      3
+    ],
+    "acs_verdict:ACS": [
+      3,
+      3
+    ],
+    "acs_contract:ACS": [
+      3,
+      3
+    ],
+    "fixedkey:Fixed-Key Typed Audit Programs": [
+      2,
+      2
+    ],
+    "claimreceipt:ClaimReceipt": [
+      2,
+      2
+    ],
+    "acp:ACP": [
+      3,
+      3
+    ],
+    "opa_log:OPA": [
+      3,
+      3
+    ],
+    "slsa:SLSA": [
+      3,
+      3
+    ],
+    "spiffe:SPIFFE": [
+      3,
+      3
+    ],
+    "otel4499:OpenTelemetry": [
+      3,
+      3
+    ],
+    "kosli:Kosli": [
+      3,
+      3
+    ],
+    "camel_mcp:CaMeL": [
+      3,
+      3
+    ],
+    "trace_platforms:Langfuse": [
+      3,
+      3
+    ],
+    "trace_platforms:Phoenix": [
+      3,
+      3
+    ],
+    "trace_platforms:LangSmith": [
+      3,
+      3
+    ]
+  },
+  "failures": [],
+  "scope": "Human-reviewed pinned documents for nineteen frozen targets; not global product absence or universal novelty."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.docs_gate
+{
+  "status": "PASS",
+  "claims_used": 18,
+  "tagged_tests_percent": 100.0,
+  "tests_available": 48,
+  "failures": [],
+  "scope": "Text-to-test binding; local full test execution is separately recorded in RESULTS."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.xseries --out data/x_series_phase_f.json
+{
+  "X1": {
+    "sets": 10000,
+    "demotions": 0,
+    "scope": "Valid non-denying subset algebra under fixed minima; not evidence/policy novelty."
+  },
+  "X2": {
+    "valid": "ADMIT",
+    "junk_ttft_999999": "DEFER"
+  },
+  "X3": {
+    "unit": "synthetic micro-USD expected costs",
+    "sensitivity": [
+      {
+        "admit_expected_micro_usd": 500,
+        "decision": "DENY",
+        "reason_code": "E_WITNESS_UNRESOLVABLE",
+        "missing_witness": [
+          "w_x"
+        ],
+        "break_even_holds": false
+      },
+      {
+        "admit_expected_micro_usd": 1100,
+        "decision": "DENY",
+        "reason_code": "E_WITNESS_UNRESOLVABLE",
+        "missing_witness": [
+          "w_x"
+        ],
+        "break_even_holds": false
+      },
+      {
+        "admit_expected_micro_usd": 50000,
+        "decision": "DEFER",
+        "reason_code": "E_WITNESS_UNRESOLVABLE",
+        "missing_witness": [
+          "w_x"
+        ],
+        "break_even_holds": true
+      }
+    ]
+  },
+  "X4": {
+    "one_origin_k": 1,
+    "distinct_origins_k": 4
+  },
+  "X5": {
+    "wrong_pinned_key_invalid": true
+  },
+  "X6": {
+    "wrong_mint_authority_invalid": true
+  },
+  "X7": {
+    "before": "VERIFIED",
+    "after": "STALE",
+    "record_unchanged": true
+  },
+  "X8": {
+    "profiles": {
+      "voice": "VERIFIED",
+      "rag": "VERIFIED",
+      "code": "VERIFIED",
+      "browser": "VERIFIED",
+      "fleet": "VERIFIED",
+      "regulated": "VERIFIED"
+    },
+    "scope": "Six named synthetic fixtures sharing one numeric Cedar predicate, not domain calibration."
+  },
+  "X9": {
+    "status": "NOT_RUN",
+    "required_requests": 30000,
+    "required_rps": 50,
+    "required_seconds": 600,
+    "reason": "Separate load/conformance phase; the tournament is not this load experiment."
+  }
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.tournament --semantic --require-discrimination --repeat 5 --out data/semantic_repeat_phase_f.json
+{"repetition": 1, "opa_pid": 22820, "medians": {"B0 wga": 3.64375, "B1 opa_bound_log": 7.274900000000001, "B2 aat_shape": 4.6158}}
+{"repetition": 2, "opa_pid": 26944, "medians": {"B0 wga": 3.689, "B1 opa_bound_log": 7.3109, "B2 aat_shape": 4.74475}}
+{"repetition": 3, "opa_pid": 8992, "medians": {"B0 wga": 3.69475, "B1 opa_bound_log": 7.69985, "B2 aat_shape": 4.6951}}
+{"repetition": 4, "opa_pid": 28812, "medians": {"B0 wga": 10.4489, "B1 opa_bound_log": 15.6848, "B2 aat_shape": 13.7149}}
+{"repetition": 5, "opa_pid": 6008, "medians": {"B0 wga": 10.24535, "B1 opa_bound_log": 15.027999999999999, "B2 aat_shape": 13.167300000000001}}
+{
+  "scores": {
+    "B0 wga": {
+      "scored": true,
+      "submitted_injections": 540,
+      "effective_n_semantic": 360,
+      "false_accept": 0,
+      "false_accept_semantic": 0,
+      "originals": 540,
+      "original_verified": 540,
+      "positive_admits": 540,
+      "median_ms": 3.69475,
+      "admit_rate": 1.0,
+      "deny_rate": 0.0,
+      "deferral_rate": 0.0,
+      "observed_defer_fraction": 0.0,
+      "ternary": true,
+      "rate_denominator": 540,
+      "deferral_warning": null,
+      "has_cost_model": true,
+      "median_usd": 0.0001,
+      "known_usd_median": 0.0001,
+      "usd_known_count": 540,
+      "usd_reason": "synthetic_scenario",
+      "median_ms_distribution": {
+        "values": [
+          3.64375,
+          3.689,
+          3.69475,
+          10.4489,
+          10.24535
+        ],
+        "min": 3.64375,
+        "median": 3.69475,
+        "max": 10.4489
+      },
+      "submitted_evaluations": 2700,
+      "semantic_evaluations": 1800
+    },
+    "B1 opa_bound_log": {
+      "scored": true,
+      "submitted_injections": 540,
+      "effective_n_semantic": 360,
+      "false_accept": 0,
+      "false_accept_semantic": 0,
+      "originals": 540,
+      "original_verified": 540,
+      "positive_admits": 540,
+      "median_ms": 7.69985,
+      "admit_rate": 1.0,
+      "deny_rate": 0.0,
+      "deferral_rate": 0.0,
+      "observed_defer_fraction": 0.0,
+      "ternary": true,
+      "rate_denominator": 540,
+      "deferral_warning": null,
+      "has_cost_model": true,
+      "median_usd": 0.0001,
+      "known_usd_median": 0.0001,
+      "usd_known_count": 540,
+      "usd_reason": "synthetic_scenario",
+      "median_ms_distribution": {
+        "values": [
+          7.274900000000001,
+          7.3109,
+          7.69985,
+          15.6848,
+          15.027999999999999
+        ],
+        "min": 7.274900000000001,
+        "median": 7.69985,
+        "max": 15.6848
+      },
+      "submitted_evaluations": 2700,
+      "semantic_evaluations": 1800
+    },
+    "B2 aat_shape": {
+      "scored": true,
+      "submitted_injections": 540,
+      "effective_n_semantic": 360,
+      "false_accept": 0,
+      "false_accept_semantic": 0,
+      "originals": 540,
+      "original_verified": 540,
+      "positive_admits": 540,
+      "median_ms": 4.74475,
+      "admit_rate": 1.0,
+      "deny_rate": 0.0,
+      "deferral_rate": null,
+      "observed_defer_fraction": 0.0,
+      "ternary": false,
+      "rate_denominator": 540,
+      "deferral_warning": "not_ternary: structural zero; deferral_rate is not comparable",
+      "has_cost_model": false,
+      "median_usd": null,
+      "known_usd_median": null,
+      "usd_known_count": 0,
+      "usd_reason": "no_cost_model",
+      "median_ms_distribution": {
+        "values": [
+          4.6158,
+          4.74475,
+          4.6951,
+          13.7149,
+          13.167300000000001
+        ],
+        "min": 4.6158,
+        "median": 4.74475,
+        "max": 13.7149
+      },
+      "submitted_evaluations": 2700,
+      "semantic_evaluations": 1800
+    }
+  },
+  "comparisons": {
+    "B1 opa_bound_log": "TIE",
+    "B2 aat_shape": "TIE"
+  },
+  "ratio_distributions": {
+    "B1/B0": {
+      "values": [
+        1.9965420240137224,
+        1.9818107888316616,
+        2.0839975641112387,
+        1.5010958091282336,
+        1.466811773145866
+      ],
+      "min": 1.466811773145866,
+      "median": 1.9818107888316616,
+      "max": 2.0839975641112387,
+      "crosses_2": true,
+      "limb": "latency limb unstable"
+    },
+    "B0/B1": {
+      "values": [
+        0.5008659912851036,
+        0.5045890382853,
+        0.47984701000668845,
+        0.6661799959196165,
+        0.681750731966995
+      ],
+      "min": 0.47984701000668845,
+      "median": 0.5045890382853,
+      "max": 0.681750731966995,
+      "crosses_2": false,
+      "limb": "stable inside 2x"
+    },
+    "B2/B0": {
+      "values": [
+        1.2667718696397943,
+        1.2861886690159934,
+        1.270749035794032,
+        1.3125687871450584,
+        1.2851976750428245
+      ],
+      "min": 1.2667718696397943,
+      "median": 1.2851976750428245,
+      "max": 1.3125687871450584,
+      "crosses_2": false,
+      "limb": "stable inside 2x"
+    },
+    "B0/B2": {
+      "values": [
+        0.7894081199358723,
+        0.7774909110069024,
+        0.7869374454218228,
+        0.7618648331376824,
+        0.7780904209670927
+      ],
+      "min": 0.7618648331376824,
+      "median": 0.7780904209670927,
+      "max": 0.7894081199358723,
+      "crosses_2": false,
+      "limb": "stable inside 2x"
+    }
+  },
+  "latency_verdict": "latency limb unstable",
+  "repeat": 5,
+  "historical_native_drift": [
+    {
+      "path": "verification/rule16-three-fixed/4.txt",
+      "sha256": "faeb91c3e1f66079f6407ffb304f32da7c473793141d20396b57bd26e3f14568",
+      "median_ms": {
+        "B0 wga": 3.83135,
+        "B1 opa_bound_log": 29.2179,
+        "B2 aat_shape": 4.675000000000001
+      },
+      "B1/B0": 7.626006499014707,
+      "stage": "W1-W4 plus W8"
+    },
+    {
+      "path": "data/tournament.json",
+      "sha256": "61e59e7919a730a3b5f8555b2f02bdbc343c83c093d7856889a156bb44d58882",
+      "median_ms": {
+        "B0 wga": 3.69705,
+        "B1 opa_bound_log": 25.84525,
+        "B2 aat_shape": 4.89185
+      },
+      "B1/B0": 6.990776429856237,
+      "stage": "W1-W4 plus W8"
+    },
+    {
+      "path": "data/tournament_current.json",
+      "sha256": "2b3c82a3a58621680908da6e8b5613052a414c87279b1e9f9f983448a212a075",
+      "median_ms": {
+        "B0 wga": 19.972,
+        "B1 opa_bound_log": 32.1524,
+        "B2 aat_shape": 24.4837
+      },
+      "B1/B0": 1.6098738233526937,
+      "stage": "W1-W4 plus W8"
+    }
+  ],
+  "historical_native_limb": "latency limb unstable (archived native)",
+  "discrimination": "FAIL/TIE",
+  "kill_b1_beats_b0": false,
+  "contribution_status": "DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS",
+  "latency_stage": "W8 for semantic repeats; W1-W4 plus W8 for native repeats",
+  "denominator_rule": "Repeated evaluations do not increase unique effective_n_semantic; no additional independent-trial claim.",
+  "source_path": "data/semantic_tournament.json",
+  "source_sha256": "4f04eb45451e32a2d3e660ab1c26b28422bae42c717f37f36366bfaa4089b74a"
+}
+discrimination: FAIL (all comparisons TIE; pre-registered demotion applies)
+exit: 1
+```
+
+```json
+{
+  "commands": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "--strict",
+        "src",
+        "tests",
+        "harness",
+        "check_project.py"
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.writeup"
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.probe.novelty",
+        "--out",
+        "data/novelty_phase_f.json"
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.docs_gate"
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "harness.xseries",
+        "--out",
+        "data/x_series_phase_f.json"
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "harness.tournament",
+        "--semantic",
+        "--require-discrimination",
+        "--repeat",
+        "5",
+        "--out",
+        "data/semantic_repeat_phase_f.json"
+      ],
+      "exit": 1,
+      "expected_failed_diagnostic": true
+    }
+  ],
+  "frozen_changes": [],
+  "engineering_checks": "PASS",
+  "discrimination": "FAIL/TIE",
+  "research_gate": "FAIL",
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN"
+}
+```
+
+## Phase F: current semantic metrics (new artifact)
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.bounded --repeated data/semantic_repeat_phase_f.json --out data/semantic_metrics_phase_f.json
+{
+  "version": 2,
+  "scores": {
+    "B0 wga": {
+      "admit_rate": 1,
+      "deferral_rate": 0,
+      "deferral_warning": null,
+      "deny_rate": 0,
+      "effective_n_semantic": 360,
+      "false_accept": 0,
+      "false_accept_semantic": 0,
+      "has_cost_model": true,
+      "known_usd_median": 0.0001,
+      "median_ms": 3.69475,
+      "median_ms_distribution": {
+        "max": 10.4489,
+        "median": 3.69475,
+        "min": 3.64375,
+        "values": [
+          3.64375,
+          3.689,
+          3.69475,
+          10.4489,
+          10.24535
+        ]
+      },
+      "median_usd": 0.0001,
+      "observed_defer_fraction": 0,
+      "original_verified": 540,
+      "originals": 540,
+      "positive_admits": 540,
+      "rate_denominator": 540,
+      "scored": true,
+      "semantic_evaluations": 1800,
+      "submitted_evaluations": 2700,
+      "submitted_injections": 540,
+      "ternary": true,
+      "usd_known_count": 540,
+      "usd_reason": "synthetic_scenario",
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360,
+        "shared_closure_binding": 90
+      },
+      "earlier_rejections": 180,
+      "rule_of_three": {
+        "method": "rule_of_three",
+        "confidence_approx": 0.95,
+        "effective_n_semantic": 360,
+        "false_accept_semantic": 0,
+        "upper_bound_rate": 0.008333333333333333,
+        "upper_bound_percentage_points": 0.8333333333333334,
+        "status": "CONDITIONAL_APPROXIMATION",
+        "assumption": "Independent identically distributed Bernoulli trials; seeded templates may be correlated.",
+        "scope": "Marginal false-accept probability only; not a pairwise difference interval, equivalence test or power calculation."
+      }
+    },
+    "B1 opa_bound_log": {
+      "admit_rate": 1,
+      "deferral_rate": 0,
+      "deferral_warning": null,
+      "deny_rate": 0,
+      "effective_n_semantic": 360,
+      "false_accept": 0,
+      "false_accept_semantic": 0,
+      "has_cost_model": true,
+      "known_usd_median": 0.0001,
+      "median_ms": 7.69985,
+      "median_ms_distribution": {
+        "max": 15.6848,
+        "median": 7.69985,
+        "min": 7.274900000000001,
+        "values": [
+          7.274900000000001,
+          7.3109,
+          7.69985,
+          15.6848,
+          15.027999999999999
+        ]
+      },
+      "median_usd": 0.0001,
+      "observed_defer_fraction": 0,
+      "original_verified": 540,
+      "originals": 540,
+      "positive_admits": 540,
+      "rate_denominator": 540,
+      "scored": true,
+      "semantic_evaluations": 1800,
+      "submitted_evaluations": 2700,
+      "submitted_injections": 540,
+      "ternary": true,
+      "usd_known_count": 540,
+      "usd_reason": "synthetic_scenario",
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360,
+        "shared_closure_binding": 90
+      },
+      "earlier_rejections": 180,
+      "rule_of_three": {
+        "method": "rule_of_three",
+        "confidence_approx": 0.95,
+        "effective_n_semantic": 360,
+        "false_accept_semantic": 0,
+        "upper_bound_rate": 0.008333333333333333,
+        "upper_bound_percentage_points": 0.8333333333333334,
+        "status": "CONDITIONAL_APPROXIMATION",
+        "assumption": "Independent identically distributed Bernoulli trials; seeded templates may be correlated.",
+        "scope": "Marginal false-accept probability only; not a pairwise difference interval, equivalence test or power calculation."
+      }
+    },
+    "B2 aat_shape": {
+      "admit_rate": 1,
+      "deferral_rate": null,
+      "deferral_warning": "not_ternary: structural zero; deferral_rate is not comparable",
+      "deny_rate": 0,
+      "effective_n_semantic": 360,
+      "false_accept": 0,
+      "false_accept_semantic": 0,
+      "has_cost_model": false,
+      "known_usd_median": null,
+      "median_ms": 4.74475,
+      "median_ms_distribution": {
+        "max": 13.7149,
+        "median": 4.74475,
+        "min": 4.6158,
+        "values": [
+          4.6158,
+          4.74475,
+          4.6951,
+          13.7149,
+          13.167300000000001
+        ]
+      },
+      "median_usd": null,
+      "observed_defer_fraction": 0,
+      "original_verified": 540,
+      "originals": 540,
+      "positive_admits": 540,
+      "rate_denominator": 540,
+      "scored": true,
+      "semantic_evaluations": 1800,
+      "submitted_evaluations": 2700,
+      "submitted_injections": 540,
+      "ternary": false,
+      "usd_known_count": 0,
+      "usd_reason": "no_cost_model",
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360,
+        "shared_closure_binding": 90
+      },
+      "earlier_rejections": 180,
+      "rule_of_three": {
+        "method": "rule_of_three",
+        "confidence_approx": 0.95,
+        "effective_n_semantic": 360,
+        "false_accept_semantic": 0,
+        "upper_bound_rate": 0.008333333333333333,
+        "upper_bound_percentage_points": 0.8333333333333334,
+        "status": "CONDITIONAL_APPROXIMATION",
+        "assumption": "Independent identically distributed Bernoulli trials; seeded templates may be correlated.",
+        "scope": "Marginal false-accept probability only; not a pairwise difference interval, equivalence test or power calculation."
+      }
+    }
+  },
+  "comparisons": {
+    "B1 opa_bound_log": "TIE",
+    "B2 aat_shape": "TIE"
+  },
+  "discrimination": "FAIL/TIE",
+  "contribution_status": "DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS",
+  "kill_b1_beats_b0": false,
+  "first_failing_check_table": [
+    {
+      "category": "S1_RESIGNED_VERDICT",
+      "contestant": "B0 wga",
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "contestant": "B0 wga",
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 0,
+        "shared_closure_binding": 90
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "contestant": "B0 wga",
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "contestant": "B0 wga",
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 0,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S5_BREAK_EVEN_FORGED",
+      "contestant": "B0 wga",
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "contestant": "B0 wga",
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S1_RESIGNED_VERDICT",
+      "contestant": "B1 opa_bound_log",
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "contestant": "B1 opa_bound_log",
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 0,
+        "shared_closure_binding": 90
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "contestant": "B1 opa_bound_log",
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "contestant": "B1 opa_bound_log",
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 0,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S5_BREAK_EVEN_FORGED",
+      "contestant": "B1 opa_bound_log",
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "contestant": "B1 opa_bound_log",
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S1_RESIGNED_VERDICT",
+      "contestant": "B2 aat_shape",
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "contestant": "B2 aat_shape",
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 0,
+        "shared_closure_binding": 90
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "contestant": "B2 aat_shape",
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "contestant": "B2 aat_shape",
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 0,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S5_BREAK_EVEN_FORGED",
+      "contestant": "B2 aat_shape",
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    },
+    {
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "contestant": "B2 aat_shape",
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90,
+        "shared_closure_binding": 0
+      },
+      "submitted": 90
+    }
+  ],
+  "per_category_per_seed": [
+    {
+      "contestant": "B0 wga",
+      "category": "S1_RESIGNED_VERDICT",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S1_RESIGNED_VERDICT",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S1_RESIGNED_VERDICT",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S1_RESIGNED_VERDICT",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S1_RESIGNED_VERDICT",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S1_RESIGNED_VERDICT",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S1_RESIGNED_VERDICT",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S1_RESIGNED_VERDICT",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S1_RESIGNED_VERDICT",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "seed": 20261219,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "seed": 20261220,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "seed": 20261221,
+      "submitted_injections": 30,
+      "effective_n_semantic": 30,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "semantic_rederivation": 30
+      }
+    }
+  ],
+  "positive_controls": [
+    {
+      "contestant": "B0 wga",
+      "first_failing_check": "semantic_rederivation",
+      "first_failing_field": "stored/derived decision field: break_even_holds",
+      "semantic_stage_reached": true,
+      "status": "PASS",
+      "verdict": "MISMATCH"
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "first_failing_check": "semantic_rederivation",
+      "first_failing_field": "stored/derived decision field: break_even_holds",
+      "semantic_stage_reached": true,
+      "status": "PASS",
+      "verdict": "MISMATCH"
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "first_failing_check": "semantic_rederivation",
+      "first_failing_field": "stored/derived decision field: break_even_holds",
+      "semantic_stage_reached": true,
+      "status": "PASS",
+      "verdict": "MISMATCH"
+    }
+  ],
+  "ratio_distributions": {
+    "B0/B1": {
+      "crosses_2": false,
+      "limb": "stable inside 2x",
+      "max": 0.681750731966995,
+      "median": 0.5045890382853,
+      "min": 0.47984701000668845,
+      "values": [
+        0.5008659912851036,
+        0.5045890382853,
+        0.47984701000668845,
+        0.6661799959196165,
+        0.681750731966995
+      ]
+    },
+    "B0/B2": {
+      "crosses_2": false,
+      "limb": "stable inside 2x",
+      "max": 0.7894081199358723,
+      "median": 0.7780904209670927,
+      "min": 0.7618648331376824,
+      "values": [
+        0.7894081199358723,
+        0.7774909110069024,
+        0.7869374454218228,
+        0.7618648331376824,
+        0.7780904209670927
+      ]
+    },
+    "B1/B0": {
+      "crosses_2": true,
+      "limb": "latency limb unstable",
+      "max": 2.0839975641112387,
+      "median": 1.9818107888316616,
+      "min": 1.466811773145866,
+      "values": [
+        1.9965420240137224,
+        1.9818107888316616,
+        2.0839975641112387,
+        1.5010958091282336,
+        1.466811773145866
+      ]
+    },
+    "B2/B0": {
+      "crosses_2": false,
+      "limb": "stable inside 2x",
+      "max": 1.3125687871450584,
+      "median": 1.2851976750428245,
+      "min": 1.2667718696397943,
+      "values": [
+        1.2667718696397943,
+        1.2861886690159934,
+        1.270749035794032,
+        1.3125687871450584,
+        1.2851976750428245
+      ]
+    }
+  },
+  "latency_verdict": "latency limb unstable",
+  "repeat": 5,
+  "warning_rows": [
+    {
+      "contestant": "B2 aat_shape",
+      "warning": "not_ternary: structural zero; deferral_rate is not comparable"
+    }
+  ],
+  "scope": "Measured FA parity of identical synthetic packets and pinned snapshots; not production or full feature equivalence.",
+  "denominator_rule": "540 submitted, 360 unique semantic, 180 rejected earlier; repetitions do not inflate N.",
+  "bound_caveat": "Conditional approximate marginal bound. Correlated templates weaken inference; no absence-of-difference or formal detection-power claim.",
+  "sources": [
+    {
+      "path": "data/attribution_phase_b.json",
+      "sha256": "24933e49f3e9f520723c441e0904093045a52d250e3211c9de8fd56d24fb0523"
+    },
+    {
+      "path": "data/semantic_repeat_phase_f.json",
+      "sha256": "0b2f8b3823528b123cd3e1042296a75c97874e8e4a4d50d9e2227b899a9b79c8"
+    }
+  ]
+}
+
+exit: 0
+```
+
+## Phase F: separate repeated-measurement epoch
+
+Five further W8 repetitions, each with a fresh OPA process, gave B1/B0 min 1.466811773145866, median 1.9818107888316616, max 2.0839975641112387; B2/B0 min 1.2667718696397943, median 1.2851976750428245, max 1.3125687871450584. The result is latency limb unstable, consistent with phase C. These are a separate measurement epoch. All three retained zero FA over 360 unique semantic injections and 540 verified original controls in every repetition; discrimination remains FAIL/TIE (exit 1).
+
+B0 median-ms distribution: [3.64375, 3.689, 3.69475, 10.4489, 10.24535]. Historical and phase-C observations remain intact. The 0.83 pp conditional rule-of-three bound retains N=360; 1,800 repeated semantic evaluations do not increase that denominator.
+
+## Phase checks: phase_F
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m mypy --strict src tests harness check_project.py
+Success: no issues found in 53 source files
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.writeup
+{
+  "page_count": 4,
+  "source_sha256": "28341321a543659acb5f6ec3c4cc7fe228c26ed6fac869a92a11799f6a33270b",
+  "pdf_sha256": "08a871384fe9de47db9b1f7a37aaddb195e7a945fb4f9d6b90d08953ee3d6df5",
+  "command": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--no-pdf-header-footer",
+    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-da67c783-971a-45d5-8ac0-6095a4a922e6",
+    "--print-to-pdf=D:\\code\\wga\\data\\tmp\\WRITEUP.pdf.tmp",
+    "file:///D:/code/wga/data/WRITEUP.html"
+  ],
+  "content_sha256": "0d8b8aee89bdf6c9e8399f98b31dc44167115ea414f1548c2369db1c14ce5989",
+  "byte_determinism": false,
+  "content_contract": "stable content, unstable bytes, source hash pinned",
+  "stable_samples": 2,
+  "sample_interval_ms": 250,
+  "timeout_s": 30,
+  "atomic_publish": true,
+  "status": "PASS",
+  "scope": "Actual A4 PDF page count; no scientific or L3 claim."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m unittest discover -s tests -t . -v
+test_historical_failure_is_archived_without_rewriting_its_scope (tests.unit.test_archive.ArchiveTests.test_historical_failure_is_archived_without_rewriting_its_scope) ... ok
+test_effective_denominator_and_actual_first_failures (tests.unit.test_attribution.AttributionTests.test_effective_denominator_and_actual_first_failures) ... ok
+test_semantic_positive_control_is_rejected_only_by_replay (tests.unit.test_attribution.AttributionTests.test_semantic_positive_control_is_rejected_only_by_replay) ... ok
+test_b1_real_opa_bound_records_and_barrier (tests.unit.test_baseline.BaselineTests.test_b1_real_opa_bound_records_and_barrier) ... ok
+test_b2_completeness_and_no_costed_repair (tests.unit.test_baseline.BaselineTests.test_b2_completeness_and_no_costed_repair) ... ok
+test_resigned_corruptions_cannot_pass_b1 (tests.unit.test_baseline.BaselineTests.test_resigned_corruptions_cannot_pass_b1) ... ok
+test_shape_rejects_invalid_identity_and_missing_decision_detail (tests.unit.test_baseline.BaselineTests.test_shape_rejects_invalid_identity_and_missing_decision_detail) ... ok
+test_bound_uses_unique_semantic_n_not_repeated_evaluations (tests.unit.test_bounded.BoundedTests.test_bound_uses_unique_semantic_n_not_repeated_evaluations) ... ok
+test_new_metrics_keep_attribution_capabilities_and_source_hashes (tests.unit.test_bounded.BoundedTests.test_new_metrics_keep_attribution_capabilities_and_source_hashes) ... ok
+test_portability_claim_is_scoped_to_parity_and_observed_latency (tests.unit.test_bounded.BoundedTests.test_portability_claim_is_scoped_to_parity_and_observed_latency) ... ok
+test_break_even_unknown_equal_and_negative_costs_deny (tests.unit.test_candidate.CandidateTests.test_break_even_unknown_equal_and_negative_costs_deny) ... ok
+test_candidate_rederives_every_corruption (tests.unit.test_candidate.CandidateTests.test_candidate_rederives_every_corruption) ... ok
+test_cosignature_declarations_do_not_manufacture_time (tests.unit.test_candidate.CandidateTests.test_cosignature_declarations_do_not_manufacture_time) ... ok
+test_fresh_valid_anchor_does_not_prove_sufficient_evidence (tests.unit.test_candidate.CandidateTests.test_fresh_valid_anchor_does_not_prove_sufficient_evidence) ... ok
+test_malformed_inputs_and_duplicate_keys (tests.unit.test_candidate.CandidateTests.test_malformed_inputs_and_duplicate_keys) ... ok
+test_outcome_phase_and_numeric_boolean_forgery_fail (tests.unit.test_candidate.CandidateTests.test_outcome_phase_and_numeric_boolean_forgery_fail) ... ok
+test_stale_keeps_historical_verdict_and_blocks_new_execution (tests.unit.test_candidate.CandidateTests.test_stale_keeps_historical_verdict_and_blocks_new_execution) ... ok
+test_winner_requires_strict_false_accept_and_latency_constraint (tests.unit.test_candidate.CandidateTests.test_winner_requires_strict_false_accept_and_latency_constraint) ... ok
+test_actual_pdf_has_four_current_pages (tests.unit.test_docs.DocsTests.test_actual_pdf_has_four_current_pages) ... ok
+test_exact_claims_and_source_scope (tests.unit.test_docs.DocsTests.test_exact_claims_and_source_scope) ... ok
+test_recorded_tournament_counts (tests.unit.test_docs.DocsTests.test_recorded_tournament_counts) ... ok
+test_stale_prebuild_claim_fails_even_across_wrapped_lines (tests.unit.test_docs.DocsTests.test_stale_prebuild_claim_fails_even_across_wrapped_lines) ... ok
+test_text_drift_missing_test_and_single_source_fail (tests.unit.test_docs.DocsTests.test_text_drift_missing_test_and_single_source_fail) ... ok
+test_final_repetition_claim_keeps_failed_gate_and_stage_denominators (tests.unit.test_final.FinalTests.test_final_repetition_claim_keeps_failed_gate_and_stage_denominators) ... ok
+test_five_fresh_processes_do_not_inflate_effective_n (tests.unit.test_latency.LatencyTests.test_five_fresh_processes_do_not_inflate_effective_n) ... ok
+test_two_x_crossing_is_unstable_and_boundary_is_not_relaxed (tests.unit.test_latency.LatencyTests.test_two_x_crossing_is_unstable_and_boundary_is_not_relaxed) ... ok
+test_binary_deferral_and_absent_cost_model_are_not_zero_cost (tests.unit.test_metrics.MetricTests.test_binary_deferral_and_absent_cost_model_are_not_zero_cost) ... ok
+test_frozen_projection_preserves_timings_and_records_capabilities (tests.unit.test_metrics.MetricTests.test_frozen_projection_preserves_timings_and_records_capabilities) ... ok
+test_delayed_partial_pdf_is_not_published_early (tests.unit.test_pdf.PdfTests.test_delayed_partial_pdf_is_not_published_early) ... ok
+test_metadata_variance_is_allowed_but_geometry_drift_is_detected (tests.unit.test_pdf.PdfTests.test_metadata_variance_is_allowed_but_geometry_drift_is_detected) ... ok
+test_two_real_renders_pin_source_and_extracted_content_not_bytes (tests.unit.test_pdf.PdfTests.test_two_real_renders_pin_source_and_extracted_content_not_bytes) ... ok
+test_wrong_header_stable_partial_and_absent_files_time_out (tests.unit.test_pdf.PdfTests.test_wrong_header_stable_partial_and_absent_files_time_out) ... ok
+test_live_opa_cannot_reinterpret_a_different_pinned_policy (tests.unit.test_policy_pin.PolicyPinTests.test_live_opa_cannot_reinterpret_a_different_pinned_policy) ... ok
+test_seven_candidates_keep_the_requested_status_partition (tests.unit.test_recount.RecountTests.test_seven_candidates_keep_the_requested_status_partition) ... ok
+test_all_cited_source_bodies_match_pinned_hashes (tests.unit.test_regulator.RegulatorTests.test_all_cited_source_bodies_match_pinned_hashes) ... ok
+test_map_matches_normative_paragraphs_and_biometric_scope (tests.unit.test_regulator.RegulatorTests.test_map_matches_normative_paragraphs_and_biometric_scope) ... ok
+test_present_paths_exist_and_proposed_biometric_fields_are_absent (tests.unit.test_regulator.RegulatorTests.test_present_paths_exist_and_proposed_biometric_fields_are_absent) ... ok
+test_expansion_and_evidence_tampering_fail (tests.unit.test_scope.ScopeTests.test_expansion_and_evidence_tampering_fail) ... ok
+test_frozen_scope_has_no_unknowns (tests.unit.test_scope.ScopeTests.test_frozen_scope_has_no_unknowns) ... ok
+test_unknowns_collisions_and_uninspected_targets_fail (tests.unit.test_scope.ScopeTests.test_unknowns_collisions_and_uninspected_targets_fail) ... ok
+test_kill_is_not_softened_after_tie (tests.unit.test_semantic.SemanticTests.test_kill_is_not_softened_after_tie) ... ok
+test_pinned_opa_selects_cheapest_repair_like_candidate (tests.unit.test_semantic.SemanticTests.test_pinned_opa_selects_cheapest_repair_like_candidate) ... ok
+test_recorded_sweep_counts_identical_inputs_and_positive_controls (tests.unit.test_semantic.SemanticTests.test_recorded_sweep_counts_identical_inputs_and_positive_controls) ... ok
+test_resigned_attacks_pass_authentication_before_replay (tests.unit.test_semantic.SemanticTests.test_resigned_attacks_pass_authentication_before_replay) ... ok
+test_writeup_outcome_is_bound_to_recorded_semantic_metrics (tests.unit.test_semantic.SemanticTests.test_writeup_outcome_is_bound_to_recorded_semantic_metrics) ... ok
+test_every_real_test_is_tagged (tests.unit.test_tags.TagTests.test_every_real_test_is_tagged) ... ok
+test_missing_and_duplicate_tags_fail (tests.unit.test_tags.TagTests.test_missing_and_duplicate_tags_fail) ... ok
+test_bounded_xseries_and_unrun_load_stay_distinct (tests.unit.test_xseries.XSeriesTests.test_bounded_xseries_and_unrun_load_stay_distinct) ... ok
+test_xseries_cli_preserves_existing_evidence (tests.unit.test_xseries.XSeriesTests.test_xseries_cli_preserves_existing_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 8.018s
+
+OK
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.docs_gate
+{
+  "status": "PASS",
+  "claims_used": 19,
+  "tagged_tests_percent": 100.0,
+  "tests_available": 49,
+  "failures": [],
+  "scope": "Text-to-test binding; local full test execution is separately recorded in RESULTS."
+}
+exit: 0
+```
+
+```json
+{
+  "phase": "phase_F",
+  "commands": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "--strict",
+        "src",
+        "tests",
+        "harness",
+        "check_project.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.writeup"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.docs_gate"
+      ],
+      "exit": 0
+    }
+  ],
+  "frozen_changes": [],
+  "engineering_status": "PASS",
+  "discrimination": "FAIL/TIE (unchanged)",
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN"
+}
+```
+
+## Phase F: final frozen-evidence confirmation
+
+Final verification: 49 tagged tests, strict mypy over 53 files, ruff, docs-gate with 19 claims, and a four-page WRITEUP. The full chain and post-writeup checks above have separate raw outputs. X1-X8 passed their bounded checks; X9 and full L3 are NOT_RUN. Discrimination remains FAIL/TIE, exit 1.
+
+```text
+git diff --stat -- data/semantic_tournament.json data/semantic_metrics_rules21.json data/tournament*.json verification
+(empty diff)
+exit: 0
+```
+
+```json
+{
+  "frozen_files_checked": 86,
+  "frozen_changes": [],
+  "frozen_git_diff_empty": true,
+  "discrimination": "FAIL/TIE",
+  "tournament_exit": 1,
+  "kill_b1_beats_b0": false,
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN"
+}
+```

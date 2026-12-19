@@ -23,7 +23,10 @@ Historical decision validity and current freshness are distinct. Later evidence 
 # 3. Repair and comparison
 
 <!-- claim:C15 -->
-Five fresh-process W8 repetitions gave B1/B0 min 1.9034933567643846, median 1.9124562621683074, max 2.0419906900328586; B2/B0 min 1.2630032324419629, median 1.280001065047794, max 1.293727620525807. B1/B0 crosses 2.0: latency limb unstable. Archived native B0 medians were 3.83135, 3.69705 and 19.972 ms, also showing an unstable native limb. Correctness remains FAIL/TIE; a single-run median cannot establish latency dominance.
+Five W8 repetitions, each with a fresh OPA process, gave B1/B0 min 1.9034933567643846, median 1.9124562621683074, max 2.0419906900328586; B2/B0 min 1.2630032324419629, median 1.280001065047794, max 1.293727620525807. B1/B0 crosses 2.0: latency limb unstable. Archived native B0 medians were 3.83135, 3.69705 and 19.972 ms, also showing an unstable native limb. Discrimination remains FAIL/TIE; a single-run median cannot establish latency dominance.
+
+<!-- claim:C18 -->
+Five further W8 repetitions, each with a fresh OPA process, gave B1/B0 min 1.466811773145866, median 1.9818107888316616, max 2.0839975641112387; B2/B0 min 1.2667718696397943, median 1.2851976750428245, max 1.3125687871450584. The result is latency limb unstable, consistent with phase C. These are a separate measurement epoch. All three retained zero FA over 360 unique semantic injections and 540 verified original controls in every repetition; discrimination remains FAIL/TIE (exit 1).
 
 <!-- claim:C14 -->
 Admission, denial and deferral rates have an explicit record denominator and contestant capabilities. Binary B2 has no comparable deferral rate and no cost model: both its median USD and known-subset USD median are null with reason no_cost_model. Native fixture rates and the all-ADMIT semantic controls are reported separately.

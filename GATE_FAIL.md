@@ -63,3 +63,7 @@ At Rules0-14, implementation stopped after the failed source gate. Rules15-24
 later added the bounded machine/auditor, synthetic trust adapters, X1-X8 fixtures
 and docs checks. X9, the formal model and full L3/second-machine verification
 remain NOT_RUN. No public release or push has been made.
+
+## Current research diagnostic: FAIL/TIE (phase F)
+
+`harness.tournament --semantic --require-discrimination --repeat 5 --out data/semantic_repeat_phase_f.json` exited 1. B0-B1 and B0-B2 both remained TIE with zero FA, so the registered discrimination condition failed. The machine status remains DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS. B1/B0 crossed 2.0 across repetitions. Exact output is in RESULTS.md and runs/phase_F_full/check_7.txt. Engineering checks are recorded separately; X9 and full L3 are NOT_RUN. The requested A-F follow-up records this failed diagnostic without weakening its threshold.
