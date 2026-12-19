@@ -20,6 +20,9 @@ A signed record is checked against pinned request, profile, policy, resolver and
 <!-- claim:C04 -->
 Historical decision validity and current freshness are distinct. Later evidence expiry yields STALE, preserves the recorded decision and prevents another execution through the shared barrier.
 
+<!-- claim:C19 -->
+Stage assignment follows the implementation. The phase-G prompt's six-semantic-field premise was wrong and is recorded as G_spec_mismatch, with the denominator enumerated from pinned code. Binding identifies the pinned context; re-derivation checks the stored decision. The architecture and frozen tournament attribution remain intact.
+
 # 3. Repair and comparison
 
 <!-- claim:C15 -->

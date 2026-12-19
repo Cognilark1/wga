@@ -183,3 +183,12 @@ C18:
   test_id: tests.unit.test_final.FinalTests.test_final_repetition_claim_keeps_failed_gate_and_stage_denominators
   level: L0
   source_status: LOCAL_TESTED
+C19:
+  text: Stage assignment follows the implementation. The phase-G prompt's six-semantic-field
+    premise was wrong and is recorded as G_spec_mismatch, with the denominator enumerated
+    from pinned code. Binding identifies the pinned context; re-derivation checks
+    the stored decision. The architecture and frozen tournament attribution remain
+    intact.
+  test_id: tests.unit.test_spec_mismatch.SpecMismatchTests.test_mismatch_uses_real_denominators_and_preserves_frozen_attribution
+  level: L0
+  source_status: LOCAL_TESTED
