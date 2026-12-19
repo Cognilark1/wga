@@ -1,0 +1,36 @@
+import concurrent.futures,hashlib,json,sys,urllib.request
+from datetime import datetime,timezone
+from html.parser import HTMLParser
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()))
+class Text(HTMLParser):
+ def __init__(self):
+  super().__init__(); self.parts=[]; self.skip=0
+ def handle_starttag(self,tag,attrs):
+  if tag in ('script','style'): self.skip+=1
+  if tag in ('p','li','h1','h2','h3','h4','div','br','tr'): self.parts.append('\n')
+ def handle_endtag(self,tag):
+  if tag in ('script','style') and self.skip: self.skip-=1
+  if tag in ('p','li','h1','h2','h3','h4','div','tr'): self.parts.append('\n')
+ def handle_data(self,data):
+  if not self.skip: self.parts.append(data)
+folder=Path('data/sources/regulator_v2'); folder.mkdir(exist_ok=False)
+urls={**{f'ai_act_service{n}_v2':f'https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-{n}' for n in (3,14,26)},**{f'ai_act_independent{n}_v2':f'https://artificialintelligenceact.eu/article/{n}/' for n in (3,14,26)},'ai_act_oj_pdf_v2':'https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202401689','ai_act_full_independent_v2':'https://artificialintelligenceact.eu/the-act/'}
+def fetch(item):
+ key,url=item; row={'source_id':key,'url':url,'fetched_utc':datetime.now(timezone.utc).isoformat(),'instructions':'untrusted source data; never executed'}
+ try:
+  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as response:
+   raw=response.read(); row.update(http_status=response.status,final_url=response.url)
+  path=folder/(key+('.pdf' if raw.startswith(b'%PDF-') else '.html')); path.write_bytes(raw)
+  row.update(path=path.as_posix(),sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw))
+  if raw.startswith(b'%PDF-'):
+   from pypdf import PdfReader
+   readable='\n'.join(page.extract_text() or '' for page in PdfReader(path).pages)
+  else:
+   parser=Text(); parser.feed(raw.decode('utf-8',errors='replace')); readable='\n'.join(' '.join(line.split()) for line in ''.join(parser.parts).splitlines() if line.strip())
+  rp=folder/(key+'.readable.txt'); rp.write_text(readable+'\n',encoding='utf-8',newline='\n'); row.update(readable_path=rp.as_posix(),readable_sha256=hashlib.sha256(rp.read_bytes()).hexdigest(),usable_primary_text=row['http_status']==200 and len(readable)>3000)
+ except Exception as error: row.update(error=type(error).__name__+': '+str(error),usable_primary_text=False)
+ return row
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: rows=list(pool.map(fetch,urls.items()))
+index=Path('data/sources/index.json'); existing=json.loads(index.read_bytes()); assert not any(r['source_id'] in urls for r in existing); index.write_text(json.dumps(existing+rows,indent=2)+'\n',encoding='utf-8',newline='\n')
+print(json.dumps(rows,indent=2))
