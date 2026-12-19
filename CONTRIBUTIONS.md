@@ -1,28 +1,78 @@
-# Seven proposed cells — prior-art accounting before novelty claims
+# Documented extension to OPA-bound logs
 
-Status: candidate deltas. Source statuses are in VERIFY.md; operational matrix
-cells remain unknown unless the exact definition has been checked. None of these
-rows establishes a globally vacant cell or a superiority result.
+## Rule20 pre-registration (before semantic results)
 
-| candidate | nearest works / identifiers | candidate delta to test | falsifier | attack |
+Seeds are fixed at 20261219, 20261220 and 20261221. Each S1-S6 category has
+30 original controls and 30 operator-re-signed injections per seed. Every
+contestant audits identical post-attack bytes against the same independently
+pinned snapshot, roots and execution barrier. B2 receives a renewed completeness
+statement and its full re-check; B1 retains real, pinned OPA policy replay.
+
+The hypotheses, not expected outcomes, are: S1 RESIGNED_VERDICT may expose B2;
+S2 SET_TRUNCATE_RESIGN may expose B2/B1; S3 INDEPENDENCE_COLLAPSE,
+S4 ANCHOR_DECLARED_ONLY, S5 BREAK_EVEN_FORGED and S6 CHEAPER_REPAIR_EXISTS may
+expose B1/B2. Existing shared checks will not be removed to obtain discrimination.
+An integrity/signature-only rejection is distinguished from a semantic rejection.
+
+Kill condition: if B0, B1 and B2 all have zero false accepts in all six categories
+across all three seeds, the contribution becomes **documented extension to
+OPA-bound logs** and WRITEUP is rewritten. If B0 has zero false accepts everywhere
+and B1 has at least one in a semantic category, semantic re-derivation remains a
+candidate contribution, subject to the unchanged latency rule. Any B0 false
+accept defeats the tested B0 assurance claim. B0 wins only at strictly fewer
+false accepts and no more than 2x the baseline median_ms. More than 2x latency
+is reported as technically correct, practically expensive, not a win.
+
+`--require-discrimination` is a research diagnostic and exits1 when every
+comparison is TIE. The user's Rules20-24 explicitly require writing a TIE and
+then completing PDF, archive and Art12 work; that diagnostic does not stop those
+authorized steps or become a conformance PASS.
+
+## Historical candidate recount: two strong, three contested, two covered
+
+These labels rank investigation priority. STRONG does not mean demonstrated
+novelty or superiority. The current bounded tournament gives B0-B1 and B0-B2
+TIE on the prescribed false-accept/latency rule; measured results are in RESULTS.
+
+## Rule20 measured outcome: demotion applied
+
+The pre-registered sweep gave all three contestants zero false accepts in every
+S1-S6 cell across all three seeds: 540 original controls and 540 injections per
+contestant, 30 of each per category per seed. Every original was VERIFIED and
+admitted through the barrier. Every injection had valid record/anchor signatures
+and a renewed, re-checked completeness statement. S1/S3/S5/S6 also passed shared
+closure and were rejected by decision replay; S2 failed pinned set binding and
+S4 failed the common anchor control-origin requirement.
+
+The contribution is now **documented extension to OPA-bound logs**, as required
+by the registered kill. The investigation labels below are historical candidate
+priorities, not surviving exclusive-capability claims. Both B0 and real OPA B1
+now replay the cheapest offered repair route; B2 retains its strongest binary
+completeness/decision check. No baseline check was removed. The six semantic
+categories do not establish a WGA-exclusive re-derivation advantage.
+
+W8 audit medians from this sweep are B0 2.06195 ms, B1 13.5471 ms and B2
+2.6494 ms. They exclude common capture/signing, fixture minting and the barrier;
+they cannot be compared directly with the older W1-W4 plus W8 medians. Equal
+false accepts remain TIE irrespective of those timing differences.
+
+| candidate | status | nearest works | proposed delta | falsifier |
 | --- | --- | --- | --- | --- |
-| External-anchor requirement | RFC3161; C2SP tlog-cosignature; AAT-11 §3.2 | Require an appraised external action-bound anchor at the WGA acceptance level, with time semantics distinct from consistency. | An unrelated imprint or operator-only origin is accepted; a baseline already supplies the same obligation. | P7 |
-| Typed economic repair | ACS/Agent Hooks pinned commits; ACP2603.18829; OPA decision logs | Identify the unmet evidence item and comparable expected settlement cost while blocking the action. | Unknown prices produce profitable DEFER, or the enriched OPA/ACS baseline is equivalent. | P2, P4 |
-| Completeness at action gate | ClaimReceipt2609.01992; AAT-11 §8.5; Cedar | Gate a live action on appraised evidence minima, not just a post-hoc record-completeness assertion. | An invalid required item admits; an existing implementation satisfies the same operational definition. | P3, P5, P6 |
-| Corrupted-DR acceptance metric | Actual paper2610.00327, AppendixD.1/TableS21 and D.2; ClaimReceipt2609.01992 | Score whether the portable auditor VERIFIED a corrupted DR, with explicit denominators and valid controls. Do not claim prior art lacks malicious-packet scoring. | False accepts, missing denominator records, or an always-reject auditor passes. | P3, P7 |
-| Conformance ladder | SLSAv1.0; AAT-11 identity trust levels; Agent Hooks conformance | Define WGA-specific cumulative action/audit obligations and independent-machine replay. | Levels reuse identity labels as assurance, or a level passes without its evidence. | P1, P7 |
-| Witness-age appraisal | RFC3161; AAT-11 freshness/attestation appraisal; TUF expiry (unverified row) | Report historical decision validity and current evidence STALE separately without deleting records. | Audit-time expiry rewrites history or the freshness snapshot is mutable. | P6, P7 |
-| Domain transfer with shared trust algebra | Cedar; ClaimReceipt2609.01992; W3C PROV (unverified row) | Reuse one auditor/schema over six FMEA-linked profiles, with controls for domain-specific invalid evidence. | A domain needs an undocumented special case or profile minimum lacks failure provenance. | P3, P5 |
+| Costed repair and break-even | STRONG | OPA decision logs; ACS/Agent Hooks; AAT-11 ?8.5 | Bind named unmet evidence and comparable expected repair costs to the blocked decision; unknown economics means DENY. | Enriched OPA offers the same behavior at the same error rate/cost, or DEFER is chosen with unknown prices or a false inequality. Current B1 has matching repair behavior, so no measured exclusive capability is established. |
+| Control-origin appraisal | STRONG | SPIFFE trust domains; C2SP cosigning; AAT-11 recording independence | Appraise correlated administrative control origins, not witness/URI/key counts, under a pinned graph. | A one-origin evidence set satisfies the required independent-origin minimum, or a baseline already performs the same appraisal with equivalent outcomes. Current baselines deliberately share this appraisal. |
+| Predicate replay | CONTESTED | Fixed-Key Typed Audit Programs2610.00327; ClaimReceipt2609.01992; Cedar | Re-evaluate authenticated validity inputs for an action gate and compare the stored decision, retaining exact policy versions. | Missing operands or changed policy produces VERIFIED; an existing typed audit program meets the same contract. |
+| L0-L3 conformance ladder | CONTESTED | SLSAv1.0; AAT-11 ??13.1-13.6; Agent Hooks conformance | Assign cumulative WGA obligations with explicit frozen thresholds and tagged tests. | A level passes without its required evidence; identity trust levels are confused with conformance. No WGA level is certified here. |
+| Portable pack and second-machine audit | CONTESTED | AAT-11 ??6.3,8.5,13; ClaimReceipt; Fixed-Key Typed Audit Programs | Export exact records, snapshots, roots and verifier inputs for review without operator repository access. | A second machine cannot independently reproduce the verdicts, or omitted evidence silently verifies. Second-machine replay remains NOT_RUN. |
+| External anchor | COVERED | RFC3161; C2SP checkpoint cosignatures; RFC9943/9942; AAT-11 ?3.2 | Adopt verified authority/signature/inclusion/time mechanisms; specify the required trust boundary. | An unrelated imprint, operator-only declaration or bare quorum passes. The tournament uses a labelled synthetic signed anchor, not these production adapters. |
+| Completeness statement | COVERED | AAT-11 ?8.5 and ?14.7; ClaimReceipt | Adopt scope/as_of/count/root and retain falsifiability of omission claims. | Scope/count/root mismatch verifies or a statement is treated as proof of source truth. B2 implements the bounded single-record AAT-shaped comparison. |
 
-The actual2610.00327 paper describes independently pinned run/root/key context,
-malicious opening producers and acceptance measurements. Its trust boundary
-remains a necessary comparison, not a missing-feature assertion.
+The tournament is the deliverable that tests these deltas. B1 is an actual OPA
+engine with bound evidence and the same barrier, not an unbound log straw man.
+B2 is our AAT-shaped comparison adapter; its behavior does not describe all AAT
+implementations. Hostile re-derivation and malicious-packet scoring are already
+present in the reviewed prior work and are not claimed as absent.
 
-No nearest-neighbour distance is reported while operational bits are unknown.
-For a row with u unknown bits, its Hamming distance to (true,true,true) is an
-interval from the number of known false bits to that count plus u. The probe
-must retain the interval; it cannot fill unknowns with false.
-
-If a prior row satisfies all three operational definitions, the novelty gate
-fails and this table must be changed. Even a fully assessed finite table can
-only support a scoped comparison with its reviewed rows, not universal novelty.
+Nineteen document targets, expanded catalog entities and deployed systems are
+different units. The scoped probe checks zero unknown in-scope operational bits
+and zero all-three collisions in reviewed documents; it does not certify global
+novelty or infer unreviewed integration capabilities.

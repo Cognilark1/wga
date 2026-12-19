@@ -1,0 +1,142 @@
+F01:
+  text: Consistent authenticated history does not itself establish that an action
+    has sufficient evidence. WGA treats this distinction as a testable acceptance
+    condition, not a claim that the field is vacant.
+  test_id: tests.unit.test_candidate.CandidateTests.test_fresh_valid_anchor_does_not_prove_sufficient_evidence
+  level: L1
+  source_status: CONFIRMED_2PLUS
+F03:
+  text: A consistency cosignature alone does not establish trusted wall-clock evidence.
+    Signed checkpoint time, inclusion binding and the authority clock policy must
+    be appraised separately.
+  test_id: tests.unit.test_candidate.CandidateTests.test_cosignature_declarations_do_not_manufacture_time
+  level: L1
+  source_status: CONFIRMED_2PLUS
+C01:
+  text: The local tournament compares B0 WGA, a real OPA bound-log adapter B1, and
+    an AAT-shaped adapter B2 using the same signed snapshots, witness inputs and execution
+    barrier. The anchor is a synthetic signed test authority; live SPIFFE, RFC3161,
+    SCITT and Tessera integration are not measured.
+  test_id: tests.unit.test_baseline.BaselineTests.test_b1_real_opa_bound_records_and_barrier
+  level: L1
+  source_status: LOCAL_TESTED
+C02:
+  text: Unknown repair prices produce DENY. DEFER requires named unmet evidence and
+    comparable known expected repair cost strictly below both expected admission cost
+    and expected denial cost; equality does not establish dominance.
+  test_id: tests.unit.test_candidate.CandidateTests.test_break_even_unknown_equal_and_negative_costs_deny
+  level: L1
+  source_status: LOCAL_TESTED
+C03:
+  text: A signed record is checked against pinned request, profile, policy, resolver
+    and evidence bindings. The candidate repeats Cedar validity appraisal and compares
+    the derived decision with the stored decision.
+  test_id: tests.unit.test_candidate.CandidateTests.test_candidate_rederives_every_corruption
+  level: L1
+  source_status: LOCAL_TESTED
+C04:
+  text: Historical decision validity and current freshness are distinct. Later evidence
+    expiry yields STALE, preserves the recorded decision and prevents another execution
+    through the shared barrier.
+  test_id: tests.unit.test_candidate.CandidateTests.test_stale_keeps_historical_verdict_and_blocks_new_execution
+  level: L1
+  source_status: LOCAL_TESTED
+C05:
+  text: B0 wins only with strictly fewer false accepts at no more than twice the baseline
+    median latency. Equal false-accept counts are reported as ties; an invalid-shaped
+    contestant is unscored.
+  test_id: tests.unit.test_candidate.CandidateTests.test_winner_requires_strict_false_accept_and_latency_constraint
+  level: L0
+  source_status: LOCAL_TESTED
+C06:
+  text: The source probe reviews nineteen pinned document targets, with explicit expanded
+    members and exclusion reasons. Its green result is scoped to those document contracts
+    and does not establish universal novelty or deployment capability.
+  test_id: tests.unit.test_scope.ScopeTests.test_frozen_scope_has_no_unknowns
+  level: L0
+  source_status: LOCAL_TESTED
+C07:
+  text: Test levels label obligations being tested, not achieved certifications. The
+    current artifact has no L3 result, no second-machine WGA replay and no measured
+    production economics.
+  test_id: tests.unit.test_tags.TagTests.test_every_real_test_is_tagged
+  level: L0
+  source_status: LOCAL_TESTED
+C08:
+  text: '| Contestant | False accept / corrupted | Deferral rate | Median ms | Median
+    USD | Audit closure |
+
+    | --- | --- | --- | --- | --- | --- |
+
+    | B0 wga | 0/450 | 0.6666666666666666 | 3.69705 | null | 1 |
+
+    | B1 opa_bound_log | 0/450 | 0.6666666666666666 | 25.84525 | null | 1 |
+
+    | B2 aat_shape | 0/450 | 0 | 4.89185 | null | 1 |'
+  test_id: tests.unit.test_docs.DocsTests.test_recorded_tournament_counts
+  level: L0
+  source_status: LOCAL_TESTED
+C09:
+  text: X1 exercised 10,000 valid subset additions with zero demotions. X2 rejected
+    the junk-budget fixture; X3 tested unfavorable, equal and favorable repair comparisons;
+    X4 distinguished one control origin from four. X5-X7 checked resolver, mint and
+    age faults; X8 used six named fixtures with one numeric Cedar predicate. X9 remains
+    NOT_RUN. These bounded checks are not domain calibration.
+  test_id: tests.unit.test_xseries.XSeriesTests.test_bounded_xseries_and_unrun_load_stay_distinct
+  level: L1
+  source_status: LOCAL_TESTED
+C10:
+  text: 'The pre-registered semantic tournament ended in TIE: B0, real OPA B1 and
+    AAT-shaped B2 each verified and admitted 540 original controls and rejected all
+    540 operator-re-signed injections. The contribution therefore becomes documented
+    extension to OPA-bound logs. No exclusive semantic re-derivation advantage was
+    measured.'
+  test_id: tests.unit.test_semantic.SemanticTests.test_writeup_outcome_is_bound_to_recorded_semantic_metrics
+  level: L0
+  source_status: LOCAL_TESTED
+C11:
+  text: '| Semantic category | B0 FA | B1 FA | B2 FA | Originals per seed | Injections
+    per seed |
+
+    | --- | --- | --- | --- | --- | --- |
+
+    | S1 resigned verdict | 0 | 0 | 0 | 30 | 30 |
+
+    | S2 truncated set | 0 | 0 | 0 | 30 | 30 |
+
+    | S3 collapsed independence | 0 | 0 | 0 | 30 | 30 |
+
+    | S4 declared-only anchor | 0 | 0 | 0 | 30 | 30 |
+
+    | S5 forged break-even | 0 | 0 | 0 | 30 | 30 |
+
+    | S6 more expensive repair | 0 | 0 | 0 | 30 | 30 |'
+  test_id: tests.unit.test_semantic.SemanticTests.test_recorded_sweep_counts_identical_inputs_and_positive_controls
+  level: L1
+  source_status: LOCAL_TESTED
+C12:
+  text: Seeds were 20261219, 20261220 and 20261221. All injection signatures and renewed
+    completeness statements passed; 360 injections per contestant also passed shared
+    closure before decision replay rejected them. S2 and S4 failed shared binding
+    or control-origin appraisal. The W8 audit medians were 2.06195 ms for B0, 13.5471
+    ms for B1 and 2.6494 ms for B2; equal false accepts remain ties.
+  test_id: tests.unit.test_semantic.SemanticTests.test_writeup_outcome_is_bound_to_recorded_semantic_metrics
+  level: L0
+  source_status: LOCAL_TESTED
+C13:
+  text: The semantic suite preserves valid operator signatures and renewed completeness
+    statements. Offered repair paths are replayed by B0 and pinned OPA B1; the minimum
+    known settlement plus rework cost is selected, with lexicographic path identity
+    breaking equal-price ties. Unknown repair economics produces DENY.
+  test_id: tests.unit.test_semantic.SemanticTests.test_pinned_opa_selects_cheapest_repair_like_candidate
+  level: L1
+  source_status: LOCAL_TESTED
+C14:
+  text: 'Admission, denial and deferral rates have an explicit record denominator
+    and contestant capabilities. Binary B2 has no comparable deferral rate and no
+    cost model: both its median USD and known-subset USD median are null with reason
+    no_cost_model. Native fixture rates and the all-ADMIT semantic controls are reported
+    separately.'
+  test_id: tests.unit.test_metrics.MetricTests.test_frozen_projection_preserves_timings_and_records_capabilities
+  level: L0
+  source_status: LOCAL_TESTED

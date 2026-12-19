@@ -1,0 +1,2 @@
+check_project.py:42: error: Argument 1 to "list2cmdline" has incompatible type "object"; expected "Iterable[str | bytes | PathLike[str] | PathLike[bytes]]"  [arg-type]
+Found 1 error in 1 file (checked 8 source files)

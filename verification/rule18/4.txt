@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "claims_used": 11,
+  "tests_available": 23,
+  "failures": [],
+  "scope": "Text-to-test binding; local full test execution is separately recorded in RESULTS."
+}
