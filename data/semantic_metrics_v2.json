@@ -1089,5 +1089,9 @@
       "path": "data/latency_phase_c.json",
       "sha256": "6a4b51a8fe99bd1ef47d74e6cde6c7d136a3ce4efa6ad011a47626790930ffd2"
     }
-  ]
+  ],
+  "epoch": "C",
+  "state": "SUPERSEDED",
+  "supersedes": null,
+  "superseded_by": "data/semantic_metrics_phase_f.json"
 }

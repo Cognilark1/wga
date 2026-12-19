@@ -37,6 +37,38 @@ def stale_result_claims(text: str) -> list[str]:
     return ["RESULTS.md: stale pre-build assertion"] if "code has not been written" in normalized else []
 
 
+def metric_lineage(root: Path) -> list[str]:
+    artifacts = {p.relative_to(root).as_posix(): json.loads(p.read_text(encoding="utf-8"))
+        for p in (root / "data").glob("semantic_metrics*.json")}
+    artifacts = {name: value for name, value in artifacts.items() if value.get("version") == 2}
+    failures = []
+    live = [name for name, value in artifacts.items() if value.get("state", "CURRENT") == "CURRENT"]
+    for index, first in enumerate(live):
+        for second in live[index + 1:]:
+            if artifacts[first].get("supersedes") != second and artifacts[second].get("supersedes") != first:
+                failures.append("live metric artifacts lack a lineage edge: " + first + ", " + second)
+    if artifacts and len(live) != 1:
+        failures.append("metric lineage requires exactly one current artifact")
+    for name, value in artifacts.items():
+        if value.get("state") not in ("CURRENT", "SUPERSEDED") or not value.get("epoch"):
+            failures.append("metric lineage metadata missing: " + name)
+        for key, inverse in (("supersedes", "superseded_by"), ("superseded_by", "supersedes")):
+            pointer = value.get(key)
+            if pointer is not None and (pointer not in artifacts or artifacts[pointer].get(inverse) != name):
+                failures.append("metric lineage edge is not reciprocal: " + name)
+        if value.get("state") == "SUPERSEDED" and not value.get("superseded_by"):
+            failures.append("superseded metric has no successor: " + name)
+        visited = {name}
+        pointer = value.get("supersedes")
+        while pointer in artifacts:
+            if pointer in visited:
+                failures.append("metric lineage cycle: " + name)
+                break
+            visited.add(pointer)
+            pointer = artifacts[pointer].get("supersedes")
+    return failures
+
+
 def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]:
     if ledger is None:
         ledger = yaml.safe_load((root / "claims/claims.yaml").read_text(encoding="utf-8"))
@@ -45,6 +77,7 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
     levels = test_levels(suite)
     failures = []
     failures.extend(stale_result_claims((root / "RESULTS.md").read_text(encoding="utf-8")))
+    failures.extend(metric_lineage(root))
     used = set()
     try:
         pagination(root)

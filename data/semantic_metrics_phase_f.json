@@ -1089,5 +1089,9 @@
       "path": "data/semantic_repeat_phase_f.json",
       "sha256": "0b2f8b3823528b123cd3e1042296a75c97874e8e4a4d50d9e2227b899a9b79c8"
     }
-  ]
+  ],
+  "epoch": "F",
+  "state": "CURRENT",
+  "supersedes": "data/semantic_metrics_v2.json",
+  "superseded_by": null
 }

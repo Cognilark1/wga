@@ -33,7 +33,8 @@ class BoundedTests(unittest.TestCase):
         attribution = json.loads(Path("data/attribution_phase_b.json").read_bytes())
         repeated = json.loads(Path("data/latency_phase_c.json").read_bytes())
         evidence = json.loads(Path("data/semantic_metrics_v2.json").read_bytes())
-        self.assertEqual(project(attribution, repeated), {k: v for k, v in evidence.items() if k != "sources"})
+        self.assertEqual(project(attribution, repeated), {k: v for k, v in evidence.items()
+            if k not in ("sources", "epoch", "state", "supersedes", "superseded_by")})
         for source in evidence["sources"]:
             self.assertEqual(hashlib.sha256(Path(source["path"]).read_bytes()).hexdigest(), source["sha256"])
         self.assertEqual(len(evidence["per_category_per_seed"]), 54)
