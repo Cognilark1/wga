@@ -6,3 +6,4 @@ scratch/
 .tools/
 *.egg-info/
 build/
+data/tmp/

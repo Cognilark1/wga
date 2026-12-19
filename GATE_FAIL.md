@@ -1,4 +1,9 @@
-# Current engineering check — FAIL (Rule18 PDF)
+# Historical engineering check — FAIL (Rule18 PDF)
+
+Rules20-24 authorize continuation. Rule22 fixes the PDF completion race using
+Chrome, stable validated temporary bytes and atomic rename. Its exact command
+and four-page result are retained in RESULTS.md and verification/rule22/.
+This supersedes the stop below without converting the historical FAIL to PASS.
 
 User Rule13: "Gate fails -> GATE_FAIL.md with the cause and stop."
 

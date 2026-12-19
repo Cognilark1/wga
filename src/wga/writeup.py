@@ -1,15 +1,80 @@
-"""Render the claim-bound Markdown with Edge and verify actual PDF pagination."""
+"""Render with Chrome/Edge, atomically publish complete PDF, verify pagination."""
 
 import hashlib
 import json
 import os
 import subprocess
+import threading
+import time
 import uuid
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import markdown
 from pypdf import PdfReader
+from pypdf.errors import PdfReadError
+
+TIMEOUT_S = 30
+SAMPLE_S = 0.25
+
+
+def browsers() -> list[Path]:
+    override = os.environ.get("WGA_PRINT_BROWSER")
+    if override:
+        path = Path(override)
+        if not path.is_file():
+            raise ValueError("WGA_PRINT_BROWSER does not exist")
+        return [path]
+    candidates = ["C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+        "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "C:/Program Files/Microsoft/Edge/Application/msedge.exe"]
+    found = [Path(p) for p in candidates if Path(p).is_file()]
+    if not found:
+        raise ValueError("Chrome and Edge unavailable")
+    return found
+
+
+def stable_pdf(temporary: Path, target: Path, deadline: float,
+        now: Callable[[], float] = time.monotonic,
+        wait: Callable[[float], object] = threading.Event().wait) -> None:
+    last = -1
+    stable = 0
+    while now() < deadline:
+        try:
+            size = temporary.stat().st_size
+            with temporary.open("rb") as stream:
+                header = stream.read(5)
+            stable = stable + 1 if size == last and header == b"%PDF-" else 0
+            last = size
+            if stable >= 2:
+                # Stable partial bytes are insufficient: the trailer/xref must parse.
+                PdfReader(temporary, strict=True)
+                temporary.replace(target)
+                return
+        except (OSError, PdfReadError, ValueError):
+            pass
+        wait(min(SAMPLE_S, max(0.0, deadline - now())))
+    raise TimeoutError("PDF did not become complete/stable within 30 seconds")
+
+
+def stop_owned_browser(process: subprocess.Popen[bytes], profile: Path) -> None:
+    if os.name == "nt":
+        # The unique profile belongs exclusively to this render. Edge's launcher
+        # may already be gone; inspect exact command-line arguments, not names.
+        escaped = str(profile).replace("'", "''")
+        script = "$profileArgument = '--user-data-dir=" + escaped + "'; "
+        script += "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($profileArgument) } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
+        import base64
+        subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-EncodedCommand",
+            base64.b64encode(script.encode("utf-16le")).decode("ascii")],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10,
+            creationflags=subprocess.CREATE_NO_WINDOW)
+    elif process.poll() is None:
+        process.terminate()
+    if process.poll() is None:
+        process.wait(timeout=5)
 
 
 def pagination(root: Path) -> dict[str, Any]:
@@ -44,18 +109,50 @@ th,td { border-bottom: 1px solid #ccd2db; padding: 7px 4px; text-align: left; }
 th { background: #edf0f4; }
 tr { break-inside: avoid; }
 </style>""" + body + "</html>", encoding="utf-8")
-    browser = Path(os.environ.get("WGA_PRINT_BROWSER", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"))
-    if not browser.is_file():
-        raise ValueError("Edge unavailable; set WGA_PRINT_BROWSER to a Chromium executable")
-    profile = root / ".tools" / ("writeup-edge-" + str(uuid.uuid4()))
     pdf = root / "data/WRITEUP.pdf"
-    command = [str(browser), "--headless", "--disable-gpu", "--no-first-run",
-        "--no-default-browser-check", "--no-pdf-header-footer",
-        "--user-data-dir=" + str(profile), "--print-to-pdf=" + str(pdf), html.as_uri()]
-    process = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-        timeout=45, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
-    if process.returncode != 0:
-        raise ValueError("PDF renderer failed: " + process.stdout.decode("utf-8", errors="replace"))
+    temporary = root / "data/tmp/WRITEUP.pdf.tmp"
+    temporary.parent.mkdir(parents=True, exist_ok=True)
+    lock = temporary.parent / "WRITEUP.lock"
+    descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    deadline = time.monotonic() + TIMEOUT_S
+    stderr = temporary.parent / "WRITEUP.stderr.txt"
+    command: list[str] = []
+    process: subprocess.Popen[bytes] | None = None
+    profile = root / ".tools" / ("writeup-browser-" + str(uuid.uuid4()))
+    try:
+        temporary.unlink(missing_ok=True)
+        for browser in browsers():
+            command = [str(browser), "--headless=new", "--disable-gpu", "--no-first-run",
+                "--no-default-browser-check", "--no-pdf-header-footer",
+                "--user-data-dir=" + str(profile), "--print-to-pdf=" + str(temporary), html.as_uri()]
+            with stderr.open("wb") as log:
+                process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=log,
+                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+                try:
+                    process.wait(timeout=min(2, max(0.01, deadline - time.monotonic())))
+                except subprocess.TimeoutExpired:
+                    pass
+            if process.poll() not in (None, 0) and not temporary.exists():
+                stop_owned_browser(process, profile)
+                continue
+            stable_pdf(temporary, pdf, deadline)
+            break
+        else:
+            raise TimeoutError("No PDF from Chrome or Edge within the shared 30-second deadline")
+    except (TimeoutError, OSError, ValueError) as exc:
+        if process is not None:
+            stop_owned_browser(process, profile)
+        temporary.unlink(missing_ok=True)
+        launcher_stderr = stderr.read_text(encoding="utf-8", errors="replace") if stderr.exists() else ""
+        failure = "\n## Rule22 PDF failure\n\n" + str(exc) + "\n\n```text\n" + subprocess.list2cmdline(command) + "\n" + launcher_stderr + "\n```\n\nNo partial temporary PDF retained; old completed PDF is not a new PASS.\n"
+        with (root / "GATE_FAIL.md").open("a", encoding="utf-8", newline="\n") as log:
+            log.write(failure)
+        with (root / "RESULTS.md").open("a", encoding="utf-8", newline="\n") as log:
+            log.write(failure)
+        raise
+    finally:
+        os.close(descriptor)
+        lock.unlink(missing_ok=True)
     pages = PdfReader(pdf).pages
     if len(pages) != 4:
         raise ValueError("rendered pagination differs from four requested pages")
@@ -65,7 +162,8 @@ tr { break-inside: avoid; }
             raise ValueError("WRITEUP section overflow or missing page heading")
     report = {"page_count": len(pages), "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(), "command": command,
-        "status": "PASS", "scope": "Actual A4 PDF page count; no scientific or L3 claim."}
+        "stable_samples": 2, "sample_interval_ms": 250, "timeout_s": TIMEOUT_S,
+        "atomic_publish": True, "status": "PASS", "scope": "Actual A4 PDF page count; no scientific or L3 claim."}
     (root / "data/writeup_pages.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return pagination(root)
 
