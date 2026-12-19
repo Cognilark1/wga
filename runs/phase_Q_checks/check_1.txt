@@ -1,0 +1,3 @@
+harness\ordering.py:55: error: Value of type "Collection[str]" is not indexable  [index]
+harness\ordering.py:56: error: Value of type "Collection[str]" is not indexable  [index]
+Found 2 errors in 1 file (checked 75 source files)

@@ -1,0 +1,8 @@
+def authenticate(packet: dict[str, Any], snapshot: dict[str, Any]) -> None:
+    record, anchor = packet["record"], packet["anchor"]
+    if shape_errors(record) or not valid_signature(record, snapshot["operator_pem"]):
+        raise ValueError("record shape/signature")
+    if not valid_signature(anchor, snapshot["anchor_pem"]) or anchor["authority"] != snapshot["anchor_authority"]:
+        raise ValueError("external anchor signature/authority")
+    if anchor["record_digest"] != digest(record) or anchor["timestamp_s"] != snapshot["action_at_s"]:
+        raise ValueError("external anchor binding/time")

@@ -1,5 +1,6 @@
 """Bounded X1-X8 checks; costs/hazards are explicit synthetic fixtures."""
 
+import argparse
 import copy
 import json
 import random
@@ -72,6 +73,11 @@ def run() -> dict[str, Any]:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    if args.out.exists():
+        raise ValueError("refusing to overwrite recorded X-series evidence")
     report = run()
-    Path("data/x_series.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(report, indent=2))

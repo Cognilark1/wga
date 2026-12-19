@@ -1,0 +1,591 @@
+{
+  "sites": [
+    {
+      "stage": "shared_closure_binding",
+      "field": "anchor.authority",
+      "site": "binding.anchor.authority",
+      "function": "authenticate",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 137,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "anchor.record_digest",
+      "site": "binding.anchor.record_digest",
+      "function": "authenticate",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 139,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "anchor.timestamp_s",
+      "site": "binding.anchor.timestamp_s",
+      "function": "authenticate",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 139,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "request",
+      "site": "binding.request",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "domain",
+      "site": "binding.domain",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "witness_set",
+      "site": "binding.witness_set",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "witness_hashes",
+      "site": "binding.witness_hashes",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "resolver_refs",
+      "site": "binding.resolver_refs",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "policy_digest",
+      "site": "binding.policy_digest",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "profile_digest",
+      "site": "binding.profile_digest",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "independence_k",
+      "site": "binding.independence_k",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "witness_valid",
+      "site": "binding.witness_valid",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "settle_cost",
+      "site": "binding.settle_cost",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "costs_digest",
+      "site": "binding.costs_digest",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "witness_mint",
+      "site": "binding.witness_mint",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "witness_ttl",
+      "site": "binding.witness_ttl",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "barrier_token",
+      "site": "binding.barrier_token",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "falsifier",
+      "site": "binding.falsifier",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 158,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "parent_record_id",
+      "site": "binding.parent_record_id",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 160,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "prev_hash",
+      "site": "binding.prev_hash",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 160,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "action_type",
+      "site": "binding.action_type",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 162,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "record_phase",
+      "site": "binding.record_phase",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 162,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "outcome",
+      "site": "binding.outcome",
+      "function": "shared_binding",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 164,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "control_origin_appraisal",
+      "field": "actual_origin",
+      "site": "origin.actual_origin",
+      "function": "control_origin_appraisal",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 172,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "completeness.detail",
+      "site": "binding.completeness.detail",
+      "function": "verify_completeness",
+      "source_file": "harness/aat.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/aat.py",
+        "line": 33,
+        "source_sha256": "de5d62e156fa209f912f89d5c1f5aa9d6305f4b5a2eb23aa64f974f7c12d8c55"
+      },
+      "applicable_to": [
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "completeness.session_id",
+      "site": "binding.completeness.session_id",
+      "function": "verify_completeness",
+      "source_file": "harness/aat.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/aat.py",
+        "line": 33,
+        "source_sha256": "de5d62e156fa209f912f89d5c1f5aa9d6305f4b5a2eb23aa64f974f7c12d8c55"
+      },
+      "applicable_to": [
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "completeness.parent_record_id",
+      "site": "binding.completeness.parent_record_id",
+      "function": "verify_completeness",
+      "source_file": "harness/aat.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/aat.py",
+        "line": 35,
+        "source_sha256": "de5d62e156fa209f912f89d5c1f5aa9d6305f4b5a2eb23aa64f974f7c12d8c55"
+      },
+      "applicable_to": [
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "shared_closure_binding",
+      "field": "completeness.prev_hash",
+      "site": "binding.completeness.prev_hash",
+      "function": "verify_completeness",
+      "source_file": "harness/aat.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/aat.py",
+        "line": 35,
+        "source_sha256": "de5d62e156fa209f912f89d5c1f5aa9d6305f4b5a2eb23aa64f974f7c12d8c55"
+      },
+      "applicable_to": [
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "semantic_rederivation",
+      "field": "break_even_holds",
+      "site": "semantic.break_even_holds",
+      "function": "audit_record",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 199,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "semantic_rederivation",
+      "field": "decision",
+      "site": "semantic.decision",
+      "function": "audit_record",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 199,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "semantic_rederivation",
+      "field": "missing_witness",
+      "site": "semantic.missing_witness",
+      "function": "audit_record",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 199,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "semantic_rederivation",
+      "field": "reason_code",
+      "site": "semantic.reason_code",
+      "function": "audit_record",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 199,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log",
+        "B2 aat_shape"
+      ]
+    },
+    {
+      "stage": "semantic_rederivation",
+      "field": "repair_choice",
+      "site": "semantic.repair_choice",
+      "function": "audit_record",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 199,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log"
+      ]
+    },
+    {
+      "stage": "semantic_rederivation",
+      "field": "repair_total_micro_usd",
+      "site": "semantic.repair_total_micro_usd",
+      "function": "audit_record",
+      "source_file": "harness/common.py",
+      "loc": {
+        "path": "data/control_site_sources/harness/common.py",
+        "line": 199,
+        "source_sha256": "5cd8c1e18f4dab468051de67e56ed1e6161828207315494a877ba6f737a10c7d"
+      },
+      "applicable_to": [
+        "B0 wga",
+        "B1 opa_bound_log"
+      ]
+    }
+  ],
+  "denominators": {
+    "B0 wga": {
+      "shared_closure_binding": 23,
+      "control_origin_appraisal": 1,
+      "semantic_rederivation": 6
+    },
+    "B1 opa_bound_log": {
+      "shared_closure_binding": 23,
+      "control_origin_appraisal": 1,
+      "semantic_rederivation": 6
+    },
+    "B2 aat_shape": {
+      "shared_closure_binding": 27,
+      "control_origin_appraisal": 1,
+      "semantic_rederivation": 4
+    }
+  },
+  "binding_granularity": "The five named bindings are five separate comparisons, not one composite digest; profile and policy are individually digested objects.",
+  "scope": "Field equality/identity obligations, including dynamic-loop field expansions. Shape and signature verification predicates are validation guards, excluded from this comparison-site denominator. Decision presence and equality form one obligation per output field."
+}

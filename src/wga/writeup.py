@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 import threading
 import time
@@ -12,11 +13,67 @@ from pathlib import Path
 from typing import Any
 
 import markdown
+import yaml
 from pypdf import PdfReader
 from pypdf.errors import PdfReadError
 
 TIMEOUT_S = 30
 SAMPLE_S = 0.25
+CONTENT_CONTRACT = "stable content, unstable bytes, source hash pinned"
+
+
+def document(text: str) -> tuple[dict[str, Any], str]:
+    match = re.match(r"\A---\n(.*?)\n---\n\n", text, re.S)
+    if match is None:
+        raise ValueError("WRITEUP requires external page-budget front matter")
+    metadata = yaml.safe_load(match[1])
+    if not isinstance(metadata, dict):
+        raise ValueError("WRITEUP front matter must be an object")
+    budget = metadata.get("page_budget")
+    if not isinstance(budget, dict) or budget.get("limit") != 4 or budget.get("external") is not True or not budget.get("authority"):
+        raise ValueError("WRITEUP must retain the external four-page limit")
+    if not isinstance(metadata.get("table_only_claims"), list):
+        raise ValueError("WRITEUP front matter must enumerate table-only claims")
+    return metadata, text[match.end():]
+
+
+def source_sections(body: str) -> list[str]:
+    sections = [part for part in body.split("\n# ") if part.strip()]
+    sections = [section if section.startswith("# ") else "# " + section for section in sections]
+    if len(sections) != 4:
+        raise ValueError("expected the four requested WRITEUP sections")
+    return sections
+
+
+def claim_density(text: str) -> list[dict[str, Any]]:
+    metadata, body = document(text)
+    rows = []
+    seen: set[str] = set()
+    tables = []
+    for index, section in enumerate(source_sections(body), 1):
+        blocks = re.findall(r"<!-- claim:([A-Z0-9]+) -->\n(.*?)(?=\n\n|\Z)", section, re.S)
+        claims = [key for key, _ in blocks]
+        if len(set(claims)) != len(claims) or seen & set(claims):
+            raise ValueError("duplicate WRITEUP claim")
+        seen.update(claims)
+        table_only = [key for key, block in blocks if block.startswith("|")]
+        tables.extend(table_only)
+        rows.append({"page": index, "title": section.splitlines()[0].removeprefix("# "),
+            "claim_ids": claims, "claim_count": len(claims), "table_only_claims": table_only,
+            "source_word_count": sum(len(block.split()) for _, block in blocks)})
+    if sorted(tables) != sorted(metadata["table_only_claims"]):
+        raise ValueError("table-only claim inventory drift")
+    return rows
+
+
+def content_fingerprint(path: Path) -> str:
+    """Fingerprint normalized extracted text and geometry, not pixels or bytes."""
+    pages = [{"text": " ".join((page.extract_text() or "").split()),
+        "media_box": [float(value) for value in page.mediabox],
+        "crop_box": [float(value) for value in page.cropbox], "rotation": page.rotation}
+        for page in PdfReader(path, strict=True).pages]
+    return hashlib.sha256(json.dumps(pages, ensure_ascii=False,
+        sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
 def browsers() -> list[Path]:
@@ -79,10 +136,16 @@ def stop_owned_browser(process: subprocess.Popen[bytes], profile: Path) -> None:
 
 def pagination(root: Path) -> dict[str, Any]:
     report = json.loads((root / "data/writeup_pages.json").read_text(encoding="utf-8"))
-    for name, key in (("WRITEUP.md", "source_sha256"), ("data/WRITEUP.pdf", "pdf_sha256")):
+    for name, key in (("WRITEUP.md", "writeup_source_sha256"), ("data/WRITEUP.pdf", "pdf_sha256")):
         if hashlib.sha256((root / name).read_bytes()).hexdigest() != report[key]:
             raise ValueError("stale pagination evidence: " + name)
     pages = PdfReader(root / "data/WRITEUP.pdf").pages
+    text = (root / "WRITEUP.md").read_text(encoding="utf-8")
+    metadata, _ = document(text)
+    if report["page_budget"] != metadata["page_budget"] or report["page_claim_density"] != claim_density(text):
+        raise ValueError("WRITEUP page-budget or claim density drift")
+    if content_fingerprint(root / "data/WRITEUP.pdf") != report["content_sha256"]:
+        raise ValueError("PDF extracted content or geometry drifted")
     if len(pages) != report["page_count"] or not 1 <= len(pages) <= 4:
         raise ValueError("WRITEUP exceeds the four-page bound or page count drifted")
     return dict(report)
@@ -91,10 +154,8 @@ def pagination(root: Path) -> dict[str, Any]:
 def render(root: Path) -> dict[str, Any]:
     source = root / "WRITEUP.md"
     text = source.read_text(encoding="utf-8")
-    sections = [part for part in text.split("\n# ") if part.strip()]
-    sections = [section if section.startswith("# ") else "# " + section for section in sections]
-    if len(sections) != 4:
-        raise ValueError("expected the four requested WRITEUP sections")
+    metadata, source_body = document(text)
+    sections = source_sections(source_body)
     body = "".join('<section class="page">' + markdown.markdown(s, extensions=["tables"]) + "</section>" for s in sections)
     html = root / "data/WRITEUP.html"
     html.write_text("""<!doctype html><html lang="en"><meta charset="utf-8">
@@ -160,8 +221,11 @@ tr { break-inside: avoid; }
         title = sections[index].splitlines()[0].removeprefix("# ")
         if title not in (page.extract_text() or ""):
             raise ValueError("WRITEUP section overflow or missing page heading")
-    report = {"page_count": len(pages), "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+    report = {"page_count": len(pages), "writeup_source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "page_budget": metadata["page_budget"], "page_claim_density": claim_density(text),
         "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(), "command": command,
+        "content_sha256": content_fingerprint(pdf), "byte_determinism": False,
+        "content_contract": CONTENT_CONTRACT,
         "stable_samples": 2, "sample_interval_ms": 250, "timeout_s": TIMEOUT_S,
         "atomic_publish": True, "status": "PASS", "scope": "Actual A4 PDF page count; no scientific or L3 claim."}
     (root / "data/writeup_pages.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

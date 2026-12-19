@@ -1,0 +1,102 @@
+{
+  "source": "data/site_controls_phase_g2.json",
+  "source_sha256": "843f548e79d26a881742cf76f51a12c9f3ebe53dcfc874ee8ecf706af09ebfe9",
+  "catalog_sha256": "1339531944d4ed5355c2eadcf0f85b0245b1e886ea3e17b00e95a539cf7eb242",
+  "distinct_sites": 34,
+  "applications": 92,
+  "applications_killed": 92,
+  "all_applications_killed": true,
+  "coverage": {
+    "B0 wga": {
+      "shared_closure_binding": {
+        "covered": 23,
+        "total": 23,
+        "mutants_killed": 23
+      },
+      "control_origin_appraisal": {
+        "covered": 1,
+        "total": 1,
+        "mutants_killed": 1
+      },
+      "semantic_rederivation": {
+        "covered": 6,
+        "total": 6,
+        "mutants_killed": 6
+      }
+    },
+    "B1 opa_bound_log": {
+      "shared_closure_binding": {
+        "covered": 23,
+        "total": 23,
+        "mutants_killed": 23
+      },
+      "control_origin_appraisal": {
+        "covered": 1,
+        "total": 1,
+        "mutants_killed": 1
+      },
+      "semantic_rederivation": {
+        "covered": 6,
+        "total": 6,
+        "mutants_killed": 6
+      }
+    },
+    "B2 aat_shape": {
+      "shared_closure_binding": {
+        "covered": 27,
+        "total": 27,
+        "mutants_killed": 27
+      },
+      "control_origin_appraisal": {
+        "covered": 1,
+        "total": 1,
+        "mutants_killed": 1
+      },
+      "semantic_rederivation": {
+        "covered": 4,
+        "total": 4,
+        "mutants_killed": 4
+      }
+    }
+  },
+  "obligation_mix": {
+    "B0 wga": {
+      "binding_obligations": 23,
+      "semantic_obligations": 6,
+      "origin_obligations": 1,
+      "total_including_origin": 30,
+      "total_excluding_origin": 29,
+      "extra_completeness_obligations": 0,
+      "not_applicable_semantic": [],
+      "not_applicable_reason": null
+    },
+    "B1 opa_bound_log": {
+      "binding_obligations": 23,
+      "semantic_obligations": 6,
+      "origin_obligations": 1,
+      "total_including_origin": 30,
+      "total_excluding_origin": 29,
+      "extra_completeness_obligations": 0,
+      "not_applicable_semantic": [],
+      "not_applicable_reason": null
+    },
+    "B2 aat_shape": {
+      "binding_obligations": 27,
+      "semantic_obligations": 4,
+      "origin_obligations": 1,
+      "total_including_origin": 32,
+      "total_excluding_origin": 31,
+      "extra_completeness_obligations": 4,
+      "not_applicable_semantic": [
+        "repair_choice",
+        "repair_total_micro_usd"
+      ],
+      "not_applicable_reason": "no_cost_model"
+    }
+  },
+  "score_adjustment": false,
+  "count_unit": "site-contestant application, not independent comparison-site mutation",
+  "validation": "post-hoc; instrumentation_link.json records the provenance gap",
+  "tournament_rerun": false,
+  "discrimination": "FAIL/TIE"
+}

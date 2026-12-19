@@ -1,4 +1,4 @@
-# Documented extension to OPA-bound logs
+# Portable semantic appraisal at measured parity
 
 ## Rule20 pre-registration (before semantic results)
 
@@ -34,7 +34,30 @@ These labels rank investigation priority. STRONG does not mean demonstrated
 novelty or superiority. The current bounded tournament gives B0-B1 and B0-B2
 TIE on the prescribed false-accept/latency rule; measured results are in RESULTS.
 
-## Rule20 measured outcome: demotion applied
+## Current outcome: bounded null and portable appraisal
+
+The registered machine status stays DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS and
+discrimination stays FAIL/TIE. Semantic appraisal is portable to OPA-bound logs
+and AAT-shaped records at measured false-accept parity on the tested synthetic
+endpoint; the OPA path pays observed latency cost, with no observed correctness
+cost. This is a measured transfer result, not a claim of full feature equivalence.
+
+Actual auditor attribution separates 540 submitted injections from 360 effective
+semantic injections per contestant. S2's 90 were rejected by shared binding and
+S4's 90 by control-origin appraisal; S1/S3/S5/S6 reached semantic replay. All
+three had zero false accepts on those 360 effective vectors. The rule-of-three
+gives an approximate marginal 95% upper bound of 3/360, about 0.83 percentage
+points, conditional on independent identically distributed Bernoulli trials.
+Seeded templates may be correlated. This is neither proof of equivalence nor a
+power calculation or confidence interval for pairwise differences. Smaller
+differences remain unresolved; five repeated audits do not increase the unique N.
+
+Five fresh-process W8 repetitions in data/latency_phase_c.json gave B1/B0
+min/median/max 1.9034933567643846 / 1.9124562621683074 / 2.0419906900328586,
+so the latency limb is unstable. B2/B0 stayed inside 2x. No latency win follows
+from zero-FA parity, and the threshold remains unchanged.
+
+## Rule20 measured outcome (historical): registered status applied
 
 The pre-registered sweep gave all three contestants zero false accepts in every
 S1-S6 cell across all three seeds: 540 original controls and 540 injections per

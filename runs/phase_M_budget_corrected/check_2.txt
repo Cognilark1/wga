@@ -1,0 +1,91 @@
+{
+  "page_count": 4,
+  "source_sha256": "fe124d2ef2eca8ad477d4452d94c99b493edd94aef04ba1cbfe5b4c3ccf1be5b",
+  "page_budget": {
+    "limit": 4,
+    "external": true,
+    "authority": "User acceptance requirement: WRITEUP <= four pages; retained in the M3 revision"
+  },
+  "page_claim_density": [
+    {
+      "page": 1,
+      "title": "1. The acceptance inversion",
+      "claim_ids": [
+        "F01",
+        "F03",
+        "C10",
+        "C01"
+      ],
+      "claim_count": 4,
+      "table_only_claims": [],
+      "source_word_count": 193
+    },
+    {
+      "page": 2,
+      "title": "2. Records and appraisal",
+      "claim_ids": [
+        "C03",
+        "C04",
+        "C19",
+        "C22"
+      ],
+      "claim_count": 4,
+      "table_only_claims": [],
+      "source_word_count": 162
+    },
+    {
+      "page": 3,
+      "title": "3. Repair and comparison",
+      "claim_ids": [
+        "C20",
+        "C21",
+        "C14",
+        "C02",
+        "C05",
+        "C06"
+      ],
+      "claim_count": 6,
+      "table_only_claims": [
+        "C21"
+      ],
+      "source_word_count": 315
+    },
+    {
+      "page": 4,
+      "title": "4. Bounded results and falsifiers",
+      "claim_ids": [
+        "C11",
+        "C12",
+        "C09",
+        "C07",
+        "C17"
+      ],
+      "claim_count": 5,
+      "table_only_claims": [
+        "C11"
+      ],
+      "source_word_count": 392
+    }
+  ],
+  "pdf_sha256": "8c00e697d1247feec3d8484febf9415595b5a5da3b814992d44d5822ad783d48",
+  "command": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--no-pdf-header-footer",
+    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-3cea8e4e-d9fc-4318-8f07-48b8f0e7d968",
+    "--print-to-pdf=D:\\code\\wga\\data\\tmp\\WRITEUP.pdf.tmp",
+    "file:///D:/code/wga/data/WRITEUP.html"
+  ],
+  "content_sha256": "45814babcd162e542200c18c087958d8a5fd7a41bb9c97d31a546a92e1448fa1",
+  "byte_determinism": false,
+  "content_contract": "stable content, unstable bytes, source hash pinned",
+  "stable_samples": 2,
+  "sample_interval_ms": 250,
+  "timeout_s": 30,
+  "atomic_publish": true,
+  "status": "PASS",
+  "scope": "Actual A4 PDF page count; no scientific or L3 claim."
+}

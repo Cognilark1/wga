@@ -1,0 +1,293 @@
+{
+  "scores": {
+    "B0 wga": {
+      "submitted_injections": 540,
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "originals": 540,
+      "original_verified": 540,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 90,
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360
+      }
+    },
+    "B1 opa_bound_log": {
+      "submitted_injections": 540,
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "originals": 540,
+      "original_verified": 540,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 90,
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360
+      }
+    },
+    "B2 aat_shape": {
+      "submitted_injections": 540,
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "originals": 540,
+      "original_verified": 540,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 90,
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360
+      }
+    }
+  },
+  "categories": [
+    {
+      "contestant": "B0 wga",
+      "category": "S1_RESIGNED_VERDICT",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "submitted": 90,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 90,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 0
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "submitted": 90,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 0
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B0 wga",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S1_RESIGNED_VERDICT",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "submitted": 90,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 90,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 0
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "submitted": 90,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 0
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S1_RESIGNED_VERDICT",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "submitted": 90,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 90,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 0
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "submitted": 90,
+      "effective_n_semantic": 0,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 0
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S5_BREAK_EVEN_FORGED",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "submitted": 90,
+      "effective_n_semantic": 90,
+      "false_accept_semantic": 0,
+      "first_failing_check_counts": {
+        "shared_closure_binding": 0,
+        "control_origin_appraisal": 0,
+        "semantic_rederivation": 90
+      }
+    }
+  ],
+  "positive_controls": [
+    {
+      "contestant": "B0 wga",
+      "status": "PASS",
+      "verdict": "MISMATCH",
+      "first_failing_check": "semantic_rederivation",
+      "first_failing_field": "stored/derived decision field: break_even_holds",
+      "semantic_stage_reached": true
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "status": "PASS",
+      "verdict": "MISMATCH",
+      "first_failing_check": "semantic_rederivation",
+      "first_failing_field": "stored/derived decision field: break_even_holds",
+      "semantic_stage_reached": true
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "status": "PASS",
+      "verdict": "MISMATCH",
+      "first_failing_check": "semantic_rederivation",
+      "first_failing_field": "stored/derived decision field: break_even_holds",
+      "semantic_stage_reached": true
+    }
+  ],
+  "unexpected_semantic_reach": [],
+  "discrimination": "FAIL/TIE",
+  "contribution_status": "DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS",
+  "scope": "First-check attribution of frozen vectors; 540 submitted is not the semantic denominator.",
+  "source_path": "data/semantic_tournament.json",
+  "source_sha256": "4f04eb45451e32a2d3e660ab1c26b28422bae42c717f37f36366bfaa4089b74a"
+}

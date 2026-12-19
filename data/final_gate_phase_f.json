@@ -1,0 +1,105 @@
+{
+  "commands": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "--strict",
+        "src",
+        "tests",
+        "harness",
+        "check_project.py"
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.writeup"
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.probe.novelty",
+        "--out",
+        "data/novelty_phase_f.json"
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.docs_gate"
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "harness.xseries",
+        "--out",
+        "data/x_series_phase_f.json"
+      ],
+      "exit": 0,
+      "expected_failed_diagnostic": false
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "harness.tournament",
+        "--semantic",
+        "--require-discrimination",
+        "--repeat",
+        "5",
+        "--out",
+        "data/semantic_repeat_phase_f.json"
+      ],
+      "exit": 1,
+      "expected_failed_diagnostic": true
+    }
+  ],
+  "frozen_changes": [],
+  "engineering_checks": "PASS",
+  "discrimination": "FAIL/TIE",
+  "research_gate": "FAIL",
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN"
+}

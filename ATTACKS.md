@@ -1,7 +1,10 @@
 # Rule 1 — attacks, design changes and kill conditions
 
-Status: written design review before execution code. None of the planned tests
-below has run. A source-specific difference is not a global novelty claim.
+Status: Rules0-14 design review, retained with current implementation annotations.
+Planned test identifiers below describe the original design, not the current
+suite's execution status. Rules15-24 implemented a bounded tournament and37
+baseline tests; exact outputs are in RESULTS. A source-specific difference is
+not a global novelty claim.
 Every retained proposal names what would kill it.
 
 ## P1 — “This is SLSA for agents”
@@ -36,7 +39,9 @@ must be OPA plus the same anchors, witness inputs and action barrier.
 
 Kill condition: if this enriched baseline meets the same closure, false-accept
 and throughput gates with no measurable disadvantage, a superiority claim fails.
-Planned test: T-P2-OPA-BOUND-LOG; currently NOT_RUN.
+Original planned identifier: T-P2-OPA-BOUND-LOG. The implemented real OPA bound-log
+baseline and semantic sweep are recorded under Rules16/20; both comparisons
+remain TIE. This does not imply measured production throughput.
 
 ## P3 — “Completeness is just required fields / assertions”
 

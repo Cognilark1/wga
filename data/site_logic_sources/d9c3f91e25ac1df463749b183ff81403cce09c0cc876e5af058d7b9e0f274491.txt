@@ -1,0 +1,10 @@
+    def derive(self, packet: dict[str, Any], snapshot: dict[str, Any]) -> str:
+        try:
+            appraisal = closure(packet, snapshot)
+            expected = self.opa.evaluate(decision_input(snapshot, appraisal), snapshot["policy"]["opa_sha256"])
+            ext = packet["record"]["action_detail"]["wga_ext"]
+            if any(k not in ext or canonical(ext[k]) != canonical(v) for k, v in expected.items()):
+                return "MISMATCH"
+            return "STALE" if appraisal["stale"] else "VERIFIED"
+        except (ValueError, KeyError, TypeError, OverflowError):
+            return "MISMATCH"

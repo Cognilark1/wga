@@ -1,0 +1,2 @@
+harness\control_sites.py:36: error: "AST" has no attribute "lineno"  [attr-defined]
+Found 1 error in 1 file (checked 56 source files)

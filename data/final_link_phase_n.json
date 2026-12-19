@@ -1,0 +1,60 @@
+{
+  "frozen_files_checked": 86,
+  "frozen_changes": [],
+  "git_diff_stat_frozen_files": "",
+  "frozen_manifest_sha256": "56079d95bd724c0f18a7bff5b330efc4c59fc24dc5b8be8a43182a30259c58ca",
+  "scores": {
+    "B0 wga": {
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360,
+        "shared_closure_binding": 90
+      },
+      "original_verified": 540,
+      "originals": 540,
+      "submitted_injections": 540
+    },
+    "B1 opa_bound_log": {
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360,
+        "shared_closure_binding": 90
+      },
+      "original_verified": 540,
+      "originals": 540,
+      "submitted_injections": 540
+    },
+    "B2 aat_shape": {
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360,
+        "shared_closure_binding": 90
+      },
+      "original_verified": 540,
+      "originals": 540,
+      "submitted_injections": 540
+    }
+  },
+  "effective_n_semantic": 360,
+  "earlier_rejections": 180,
+  "discrimination": "FAIL/TIE",
+  "recorded_tournament_exit": 1,
+  "tournament_rerun": false,
+  "latency_verdict": "latency limb unstable",
+  "research_gate": "FAIL",
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN",
+  "comparison_logic_unchanged": false,
+  "validation": "post-hoc",
+  "page_count": 4,
+  "scope": "Read-only check of frozen evidence and current document provenance; no tournament command executed."
+}

@@ -1,0 +1,247 @@
+{
+  "frozen_files_checked": 86,
+  "frozen_changes": [],
+  "git_diff_stat_frozen_files": "",
+  "frozen_manifest_sha256": "56079d95bd724c0f18a7bff5b330efc4c59fc24dc5b8be8a43182a30259c58ca",
+  "scores": {
+    "B0 wga": {
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360,
+        "shared_closure_binding": 90
+      },
+      "original_verified": 540,
+      "originals": 540,
+      "submitted_injections": 540
+    },
+    "B1 opa_bound_log": {
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360,
+        "shared_closure_binding": 90
+      },
+      "original_verified": 540,
+      "originals": 540,
+      "submitted_injections": 540
+    },
+    "B2 aat_shape": {
+      "effective_n_semantic": 360,
+      "false_accept_semantic": 0,
+      "false_accept_submitted": 0,
+      "first_failing_check_counts": {
+        "control_origin_appraisal": 90,
+        "semantic_rederivation": 360,
+        "shared_closure_binding": 90
+      },
+      "original_verified": 540,
+      "originals": 540,
+      "submitted_injections": 540
+    }
+  },
+  "effective_n_semantic": 360,
+  "earlier_rejections": 180,
+  "discrimination": "FAIL/TIE",
+  "recorded_tournament_exit": 1,
+  "tournament_rerun": false,
+  "latency_verdict": "latency limb unstable",
+  "research_gate": "FAIL",
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN",
+  "comparison_logic_unchanged": false,
+  "validation": "post-hoc",
+  "page_count": 4,
+  "scope": "Editorial verification only. The expected exit is read from recorded epoch O; no tournament was launched. Report/metric metadata changed, numerical results and raw evidence did not.",
+  "preserved_metric_hashes": {
+    "data/semantic_metrics_phase_f.json": "8180271e0db76d04670667c8d1b15191e340315fbe77c2d178d06f94d5d085b0",
+    "data/semantic_metrics_v2.json": "16932a2d7e6d27dd707c5053ede913082535db1f6df0e1101a654cfc38f28657"
+  },
+  "git_diff_stat_recorded_o_and_cf": "",
+  "page_report": {
+    "actual_page_count": 4,
+    "writeup_source_sha256": "46df5bbcbf41cdf1b0ab27dd1c554ede11937ce4ae8ee44c068fad4c48f37346",
+    "content_sha256": "63473fd8d61f8ee7274feb5f272eb3ccb1262a3a4038ada1b88c3ed7320e2d58",
+    "per_page": [
+      {
+        "page": 1,
+        "title": "1. The acceptance inversion",
+        "claim_ids": [
+          "F01",
+          "F03",
+          "C10",
+          "C01"
+        ],
+        "claim_count": 4,
+        "table_only_claims": [],
+        "source_word_count": 193
+      },
+      {
+        "page": 2,
+        "title": "2. Records and appraisal",
+        "claim_ids": [
+          "C03",
+          "C04",
+          "C19",
+          "C22"
+        ],
+        "claim_count": 4,
+        "table_only_claims": [],
+        "source_word_count": 190
+      },
+      {
+        "page": 3,
+        "title": "3. Repair and comparison",
+        "claim_ids": [
+          "C20",
+          "C21",
+          "C14",
+          "C02",
+          "C05",
+          "C06"
+        ],
+        "claim_count": 6,
+        "table_only_claims": [
+          "C21"
+        ],
+        "source_word_count": 315
+      },
+      {
+        "page": 4,
+        "title": "4. Bounded results and falsifiers",
+        "claim_ids": [
+          "C11",
+          "C12",
+          "C09",
+          "C07",
+          "C17"
+        ],
+        "claim_count": 5,
+        "table_only_claims": [
+          "C11"
+        ],
+        "source_word_count": 368
+      }
+    ],
+    "claims_changed_or_lost": [
+      {
+        "claim_id": "C03",
+        "status": "AUTHORIZED_REVISION",
+        "reason": "Move the single-control/schema scope sentence to record-level explanation on page 2."
+      },
+      {
+        "claim_id": "C04",
+        "status": "AUTHORIZED_REVISION",
+        "reason": "Move record-level attribution explanation beside freshness on page 2."
+      },
+      {
+        "claim_id": "C12",
+        "status": "AUTHORIZED_REVISION",
+        "reason": "Replace same-instrument reproduction language with two recorded epochs and revised-instrument re-derivation; retain a prose control-coverage fallback."
+      },
+      {
+        "claim_id": "C17",
+        "status": "AUTHORIZED_REVISION",
+        "reason": "Remove repeated endpoint/bound wording while retaining all measured interval endpoints and equivalence limitations."
+      }
+    ],
+    "unauthorized_or_lost_claims": []
+  },
+  "C12_words": 118,
+  "total_source_words": 1066,
+  "source_word_deltas": {
+    "page2": {
+      "before": 162,
+      "after": 190
+    },
+    "page4": {
+      "before": 406,
+      "after": 368
+    },
+    "total": {
+      "before": 1076,
+      "after": 1066
+    }
+  },
+  "content_matches_archived_editorial_pdf": true,
+  "epoch_o": {
+    "runtime_commit": "b4c1164369074f2a4984a687fa94e938c63cb444",
+    "result_relation": "re-derived under a revised instrument",
+    "rederived_0_of_360": true,
+    "comparison_logic_unchanged": false,
+    "post_hoc_original": true,
+    "independent_trials": false,
+    "command_exit": 1,
+    "exit_expected": 1,
+    "started_at": null,
+    "ended_at": null
+  },
+  "checks": {
+    "phase": "editorial_final_checks",
+    "commands": [
+      {
+        "command": [
+          "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+          "-m",
+          "ruff",
+          "check",
+          "."
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+          "-m",
+          "mypy",
+          "--strict",
+          "src",
+          "tests",
+          "harness",
+          "check_project.py"
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+          "-m",
+          "wga.writeup"
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-t",
+          ".",
+          "-v"
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+          "-m",
+          "wga.docs_gate"
+        ],
+        "exit": 0
+      }
+    ],
+    "frozen_changes": [],
+    "engineering_status": "PASS",
+    "discrimination": "FAIL/TIE (unchanged)",
+    "X9": "NOT_RUN",
+    "L3": "NOT_RUN"
+  },
+  "research_status": "FAIL/TIE"
+}

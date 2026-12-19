@@ -1,0 +1,274 @@
+[
+  {
+    "site": "binding.outcome",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 177,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.anchor.authority",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 150,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.anchor.record_digest",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 152,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.anchor.timestamp_s",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 152,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.request",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.domain",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.witness_set",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.witness_hashes",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.resolver_refs",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.policy_digest",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.profile_digest",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.independence_k",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.witness_valid",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.settle_cost",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.costs_digest",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.witness_mint",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.witness_ttl",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.barrier_token",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.falsifier",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 171,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.parent_record_id",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 173,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.prev_hash",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 173,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.action_type",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 175,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.record_phase",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 175,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "origin.actual_origin",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 185,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "semantic.break_even_holds",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 212,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "semantic.decision",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 212,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "semantic.missing_witness",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 212,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "semantic.reason_code",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 212,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "semantic.repair_choice",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 212,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "semantic.repair_total_micro_usd",
+    "loc": {
+      "path": "harness/common.py",
+      "line": 212,
+      "source_sha256": "9fd169e969ae7782217104da6fc8724153ba991c7031a8341bab516d974e84ef"
+    }
+  },
+  {
+    "site": "binding.completeness.detail",
+    "loc": {
+      "path": "harness/aat.py",
+      "line": 35,
+      "source_sha256": "2bdca24d3d06ac5194b1254a52dd8ce778509c8deb0a95b5836d33c375ef43ac"
+    }
+  },
+  {
+    "site": "binding.completeness.session_id",
+    "loc": {
+      "path": "harness/aat.py",
+      "line": 35,
+      "source_sha256": "2bdca24d3d06ac5194b1254a52dd8ce778509c8deb0a95b5836d33c375ef43ac"
+    }
+  },
+  {
+    "site": "binding.completeness.parent_record_id",
+    "loc": {
+      "path": "harness/aat.py",
+      "line": 37,
+      "source_sha256": "2bdca24d3d06ac5194b1254a52dd8ce778509c8deb0a95b5836d33c375ef43ac"
+    }
+  },
+  {
+    "site": "binding.completeness.prev_hash",
+    "loc": {
+      "path": "harness/aat.py",
+      "line": 37,
+      "source_sha256": "2bdca24d3d06ac5194b1254a52dd8ce778509c8deb0a95b5836d33c375ef43ac"
+    }
+  }
+]

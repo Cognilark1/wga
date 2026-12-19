@@ -3,7 +3,7 @@
 from typing import Any
 
 from harness.common import Fixture, decision_input, make_packet
-from wga.audit.derive import derive
+from wga.audit.derive import audit_report, derive
 from wga.machine.decide import decide
 from wga.witness.resolver import appraise
 
@@ -18,3 +18,6 @@ class WgaCandidate:
 
     def derive(self, packet: dict[str, Any], snapshot: dict[str, Any]) -> str:
         return derive(packet, snapshot)
+
+    def audit_report(self, packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
+        return audit_report(packet, snapshot)

@@ -1,0 +1,50 @@
+{
+  "source_path": "data/semantic_repeat_epoch_o.json",
+  "source_sha256": "80b65cd13ddbedba3cb1e804d0f57b6375d96ddc059b742c7614b201e64a8965",
+  "repetitions": [
+    {
+      "repetition": 1,
+      "full_repetition_sha256": "6ac3beefea5cbe50b972611b448b1dbeff177ce19e979049bc0e6036ec50c609",
+      "terminal_outcome_sha256": "22478d44b0d678323285529ff1c57b427284f1c1c2c89d7ebf221c314a886b99",
+      "semantic_attribution_outcome_sha256": "9c1106cce00c11dce80a5982f3f90e22d702722fd5dee86b44f7ad76c88f6894",
+      "records": 3240
+    },
+    {
+      "repetition": 2,
+      "full_repetition_sha256": "fe483aa8ae489564284b4c36ac7101d7fcfadee3cfeb36edebc06397fd1ca2ab",
+      "terminal_outcome_sha256": "22478d44b0d678323285529ff1c57b427284f1c1c2c89d7ebf221c314a886b99",
+      "semantic_attribution_outcome_sha256": "9c1106cce00c11dce80a5982f3f90e22d702722fd5dee86b44f7ad76c88f6894",
+      "records": 3240
+    },
+    {
+      "repetition": 3,
+      "full_repetition_sha256": "0cf792058e48b0e81b7996b657a314f6f721045cf802c783726387a958225f37",
+      "terminal_outcome_sha256": "22478d44b0d678323285529ff1c57b427284f1c1c2c89d7ebf221c314a886b99",
+      "semantic_attribution_outcome_sha256": "9c1106cce00c11dce80a5982f3f90e22d702722fd5dee86b44f7ad76c88f6894",
+      "records": 3240
+    },
+    {
+      "repetition": 4,
+      "full_repetition_sha256": "b1361ecf72df607ffe4d4e17f3799252bfecffd51c9acd86f35d0efe8fb0a104",
+      "terminal_outcome_sha256": "22478d44b0d678323285529ff1c57b427284f1c1c2c89d7ebf221c314a886b99",
+      "semantic_attribution_outcome_sha256": "9c1106cce00c11dce80a5982f3f90e22d702722fd5dee86b44f7ad76c88f6894",
+      "records": 3240
+    },
+    {
+      "repetition": 5,
+      "full_repetition_sha256": "5e8bd432b483d3af0e50e42ee4f28b92f65dc6283921cb991c1f3cefb391c529",
+      "terminal_outcome_sha256": "22478d44b0d678323285529ff1c57b427284f1c1c2c89d7ebf221c314a886b99",
+      "semantic_attribution_outcome_sha256": "9c1106cce00c11dce80a5982f3f90e22d702722fd5dee86b44f7ad76c88f6894",
+      "records": 3240
+    }
+  ],
+  "terminal_outcomes_agree": true,
+  "semantic_attribution_outcomes_agree": true,
+  "frozen_terminal_outcome_sha256": "22478d44b0d678323285529ff1c57b427284f1c1c2c89d7ebf221c314a886b99",
+  "origin_f_terminal_outcome_sha256": "22478d44b0d678323285529ff1c57b427284f1c1c2c89d7ebf221c314a886b99",
+  "terminal_matches_frozen_and_f": true,
+  "independent_trials": false,
+  "effective_n_semantic": 360,
+  "record_count_explanation": "3240 rows per repetition = 540 paired vectors x 3 contestants x 2 kinds (original and injection); these rows do not increase the 360 unique semantic-injection denominator.",
+  "normalization": "Sorted unique contestant/category/seed/index/kind identities. Full hashes include timing/PID/order; outcome hashes exclude those volatile fields. Semantic hashes also pin stage, field, packet, snapshot and shape results."
+}

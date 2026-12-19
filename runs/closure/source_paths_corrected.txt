@@ -1,0 +1,15 @@
+{
+  "frozen_vector_source": {
+    "path": "data/semantic_tournament.json",
+    "sha256": "4f04eb45451e32a2d3e660ab1c26b28422bae42c717f37f36366bfaa4089b74a"
+  },
+  "attribution_source": {
+    "path": "data/attribution_epoch_o.json",
+    "sha256": "a4ebcb81b02e5da7f938471fc07a525cc417fa9544842629f93090fc9dcf50e9"
+  },
+  "frozen_manifest": {
+    "path": "data/frozen_evidence_phase_a.json",
+    "sha256": "56079d95bd724c0f18a7bff5b330efc4c59fc24dc5b8be8a43182a30259c58ca"
+  }
+}
+3240 rows per repetition = 540 paired vectors x 3 contestants x 2 kinds (original and injection); these rows do not increase the 360 unique semantic-injection denominator.
