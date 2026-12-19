@@ -26,7 +26,7 @@ Stage assignment follows the implementation. The phase-G prompt's six-semantic-f
 # 3. Repair and comparison
 
 <!-- claim:C20 -->
-F-epoch repetition medians show a simultaneous step at 3?4 under the strict adjacent ratio >1.5 rule. Repetitions 1?3 form the fast state, 4?5 the slow state. B1/B0 is near 2.0 in the fast state and near 1.48 in the slow state: latency limb unstable. The ratio is not an estimator of a stable quantity, so the 2x limb cannot decide an outcome. State labels describe a shared latency regime; its hardware cause was not measured.
+F-epoch repetition medians show a simultaneous step at 3 to 4 under the strict adjacent ratio >1.5 rule. Repetitions 1-3 form the fast state, 4-5 the slow state. B1/B0 is near 2.0 in the fast state and near 1.48 in the slow state: latency limb unstable. The ratio is not an estimator of a stable quantity, so the 2x limb cannot decide an outcome. State labels describe a shared latency regime; its hardware cause was not measured.
 
 <!-- claim:C21 -->
 | Repetition | State | B0 median ms | B1 median ms | B2 median ms | B1/B0 |
@@ -71,4 +71,4 @@ X1 exercised 10,000 valid subset additions with zero demotions. X2 rejected the 
 Test levels label obligations being tested, not achieved certifications. The current artifact has no L3 result, no second-machine WGA replay and no measured production economics.
 
 <!-- claim:C17 -->
-Semantic appraisal is portable to OPA-bound logs and AAT-shaped records at measured false-accept parity: the OPA path pays observed latency cost, with no observed correctness cost on the tested synthetic endpoint. The five-repetition phase-C B1/B0 ratio crossed 2.0, so the latency limb is unstable. This result establishes transfer of the tested appraisal, not full feature equivalence or a WGA-exclusive advantage.
+The measured false-accept parity indicates that the tested semantic appraisal is portable to OPA-bound logs and AAT-shaped records. B1/B0 ranged from 1.9034933567643846 to 2.0419906900328586 in epoch C and 1.466811773145866 to 2.0839975641112387 in epoch F; both crossed 2.0, and F split into fast and slow regimes. The OPA path showed observed latency cost, with no observed correctness cost on the synthetic endpoint. Zero FA over 360 unique semantic injections gives a conditional marginal bound of about 0.83 percentage points; it does not establish pairwise equivalence or a WGA-exclusive advantage.

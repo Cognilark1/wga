@@ -37,6 +37,27 @@ def stale_result_claims(text: str) -> list[str]:
     return ["RESULTS.md: stale pre-build assertion"] if "code has not been written" in normalized else []
 
 
+def results_digit_adjacency(text: str) -> list[str]:
+    failures = []
+    fence: str | None = None
+    for number, line in enumerate(text.splitlines(), 1):
+        marker = re.match(r"\s*(`{3,}|~{3,})", line)
+        if marker:
+            if fence is None:
+                fence = marker[1][0]
+            elif marker[1][0] == fence:
+                fence = None
+            continue
+        if fence is not None:
+            continue
+        prose = re.sub(r"`+[^`]*`+", "", line)
+        prose = re.sub(r"\]\([^)]*\)", "]", prose)
+        prose = re.sub(r"https?://\S+", "", prose)
+        if re.search(r"\d[A-Za-z]", prose):
+            failures.append("RESULTS.md: digit followed by letter in prose at line " + str(number))
+    return failures
+
+
 def metric_lineage(root: Path) -> list[str]:
     artifacts = {p.relative_to(root).as_posix(): json.loads(p.read_text(encoding="utf-8"))
         for p in (root / "data").glob("semantic_metrics*.json")}
@@ -77,6 +98,7 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
     levels = test_levels(suite)
     failures = []
     failures.extend(stale_result_claims((root / "RESULTS.md").read_text(encoding="utf-8")))
+    failures.extend(results_digit_adjacency((root / "RESULTS.md").read_text(encoding="utf-8")))
     failures.extend(metric_lineage(root))
     used = set()
     try:

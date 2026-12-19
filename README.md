@@ -22,7 +22,7 @@ Test levels label obligations being tested, not achieved certifications. The cur
 PDF publication promises stable content, unstable bytes, source hash pinned. Two real renders of one frozen source have identical normalized extracted-text and page-geometry fingerprints; byte hashes are recorded separately and need not match. This is not a pixel-equality claim.
 
 <!-- claim:C17 -->
-Semantic appraisal is portable to OPA-bound logs and AAT-shaped records at measured false-accept parity: the OPA path pays observed latency cost, with no observed correctness cost on the tested synthetic endpoint. The five-repetition phase-C B1/B0 ratio crossed 2.0, so the latency limb is unstable. This result establishes transfer of the tested appraisal, not full feature equivalence or a WGA-exclusive advantage.
+The measured false-accept parity indicates that the tested semantic appraisal is portable to OPA-bound logs and AAT-shaped records. B1/B0 ranged from 1.9034933567643846 to 2.0419906900328586 in epoch C and 1.466811773145866 to 2.0839975641112387 in epoch F; both crossed 2.0, and F split into fast and slow regimes. The OPA path showed observed latency cost, with no observed correctness cost on the synthetic endpoint. Zero FA over 360 unique semantic injections gives a conditional marginal bound of about 0.83 percentage points; it does not establish pairwise equivalence or a WGA-exclusive advantage.
 
 # Secondary timing summary: C15
 

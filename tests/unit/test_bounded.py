@@ -64,3 +64,9 @@ class BoundedTests(unittest.TestCase):
             self.assertIn(phrase, text)
         self.assertIn("0.83 percentage points", ledger["C10"]["text"])
         self.assertIn("not equivalence", ledger["C10"]["text"])
+        self.assertIn("indicates", text)
+        self.assertNotIn("establishes", text)
+        for path in ("data/semantic_metrics_v2.json", "data/semantic_metrics_phase_f.json"):
+            epoch = json.loads(Path(path).read_bytes())
+            for field in ("min", "max"):
+                self.assertIn(str(epoch["ratio_distributions"]["B1/B0"][field]), text)
