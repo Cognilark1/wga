@@ -32,6 +32,28 @@ These labels rank investigation priority. STRONG does not mean demonstrated
 novelty or superiority. The current bounded tournament gives B0-B1 and B0-B2
 TIE on the prescribed false-accept/latency rule; measured results are in RESULTS.
 
+## Rule20 measured outcome: demotion applied
+
+The pre-registered sweep gave all three contestants zero false accepts in every
+S1-S6 cell across all three seeds: 540 original controls and 540 injections per
+contestant, 30 of each per category per seed. Every original was VERIFIED and
+admitted through the barrier. Every injection had valid record/anchor signatures
+and a renewed, re-checked completeness statement. S1/S3/S5/S6 also passed shared
+closure and were rejected by decision replay; S2 failed pinned set binding and
+S4 failed the common anchor control-origin requirement.
+
+The contribution is now **documented extension to OPA-bound logs**, as required
+by the registered kill. The investigation labels below are historical candidate
+priorities, not surviving exclusive-capability claims. Both B0 and real OPA B1
+now replay the cheapest offered repair route; B2 retains its strongest binary
+completeness/decision check. No baseline check was removed. The six semantic
+categories do not establish a WGA-exclusive re-derivation advantage.
+
+W8 audit medians from this sweep are B0 2.06195 ms, B1 13.5471 ms and B2
+2.6494 ms. They exclude common capture/signing, fixture minting and the barrier;
+they cannot be compared directly with the older W1-W4 plus W8 medians. Equal
+false accepts remain TIE irrespective of those timing differences.
+
 | candidate | status | nearest works | proposed delta | falsifier |
 | --- | --- | --- | --- | --- |
 | Costed repair and break-even | STRONG | OPA decision logs; ACS/Agent Hooks; AAT-11 ?8.5 | Bind named unmet evidence and comparable expected repair costs to the blocked decision; unknown economics means DENY. | Enriched OPA offers the same behavior at the same error rate/cost, or DEFER is chosen with unknown prices or a false inequality. Current B1 has matching repair behavior, so no measured exclusive capability is established. |

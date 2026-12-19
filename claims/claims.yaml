@@ -85,3 +85,49 @@ C09:
   test_id: tests.unit.test_xseries.XSeriesTests.test_bounded_xseries_and_unrun_load_stay_distinct
   level: L1
   source_status: LOCAL_TESTED
+C10:
+  text: 'The pre-registered semantic tournament ended in TIE: B0, real OPA B1 and
+    AAT-shaped B2 each verified and admitted 540 original controls and rejected all
+    540 operator-re-signed injections. The contribution therefore becomes documented
+    extension to OPA-bound logs. No exclusive semantic re-derivation advantage was
+    measured.'
+  test_id: tests.unit.test_semantic.SemanticTests.test_writeup_outcome_is_bound_to_recorded_semantic_metrics
+  level: L0
+  source_status: LOCAL_TESTED
+C11:
+  text: '| Semantic category | B0 FA | B1 FA | B2 FA | Originals per seed | Injections
+    per seed |
+
+    | --- | --- | --- | --- | --- | --- |
+
+    | S1 resigned verdict | 0 | 0 | 0 | 30 | 30 |
+
+    | S2 truncated set | 0 | 0 | 0 | 30 | 30 |
+
+    | S3 collapsed independence | 0 | 0 | 0 | 30 | 30 |
+
+    | S4 declared-only anchor | 0 | 0 | 0 | 30 | 30 |
+
+    | S5 forged break-even | 0 | 0 | 0 | 30 | 30 |
+
+    | S6 more expensive repair | 0 | 0 | 0 | 30 | 30 |'
+  test_id: tests.unit.test_semantic.SemanticTests.test_recorded_sweep_counts_identical_inputs_and_positive_controls
+  level: L1
+  source_status: LOCAL_TESTED
+C12:
+  text: Seeds were 20261219, 20261220 and 20261221. All injection signatures and renewed
+    completeness statements passed; 360 injections per contestant also passed shared
+    closure before decision replay rejected them. S2 and S4 failed shared binding
+    or control-origin appraisal. The W8 audit medians were 2.06195 ms for B0, 13.5471
+    ms for B1 and 2.6494 ms for B2; equal false accepts remain ties.
+  test_id: tests.unit.test_semantic.SemanticTests.test_writeup_outcome_is_bound_to_recorded_semantic_metrics
+  level: L0
+  source_status: LOCAL_TESTED
+C13:
+  text: The semantic suite preserves valid operator signatures and renewed completeness
+    statements. Offered repair paths are replayed by B0 and pinned OPA B1; the minimum
+    known settlement plus rework cost is selected, with lexicographic path identity
+    breaking equal-price ties. Unknown repair economics produces DENY.
+  test_id: tests.unit.test_semantic.SemanticTests.test_pinned_opa_selects_cheapest_repair_like_candidate
+  level: L1
+  source_status: LOCAL_TESTED

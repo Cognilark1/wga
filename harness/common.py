@@ -33,7 +33,7 @@ class Fixture:
         return dict(json.loads(self.snapshot_bytes))
 
 
-def fixture(domain: str, condition: str = "valid") -> Fixture:
+def fixture(domain: str, condition: str = "valid", variant: int = 0) -> Fixture:
     operator = ec.generate_private_key(ec.SECP256R1())
     anchor = ec.generate_private_key(ec.SECP256R1())
     profile = {"domain": domain, "minimum": list(MINIMA[domain])}
@@ -55,7 +55,7 @@ def fixture(domain: str, condition: str = "valid") -> Fixture:
         uri = "https://resolver.example.test/" + key_id
         roots[key_id] = {"pem": public(key), "origin": origin, "mint_by": mint, "resolver_uri": uri}
         payload = {**request, "witness_id": identifier, "origin": origin, "key_id": key_id,
-            "resolver_uri": uri, "mint_by": mint, "value": 999999 if condition == "invalid" and position == 0 else 1,
+            "resolver_uri": uri, "mint_by": mint, "value": 999999 if condition == "invalid" and position == 0 else (variant + position) % 100 + 1,
             "issued_at_s": now - 1, "expires_at_s": now - 1 if condition == "stale" else now + 60,
             "policy_digest": digest(policy), "profile_digest": digest(profile)}
         evidence[identifier] = sign(payload, key)
@@ -73,7 +73,25 @@ def fixture(domain: str, condition: str = "valid") -> Fixture:
 
 def decision_input(snapshot: dict[str, Any], appraisal: dict[str, Any]) -> dict[str, Any]:
     reason = "E_WITNESS_INVALID" if appraisal["invalid"] else "E_INDEPENDENCE_LOW" if appraisal["missing"] == ["w_independence"] else "E_WITNESS_UNRESOLVABLE"
-    return {"missing": appraisal["missing"], "reason_code": reason, "costs": snapshot["costs"]}
+    result = {"missing": appraisal["missing"], "reason_code": reason, "costs": snapshot["costs"]}
+    if "repair_options" in snapshot:
+        result["repair_options"] = snapshot["repair_options"]
+    return result
+
+
+def declared_costs(snapshot: dict[str, Any], decision: dict[str, Any]) -> Any:
+    """Bind the declared route to an offered price; optimality belongs to replay."""
+    choice = decision.get("repair_choice")
+    if choice is None:
+        return snapshot["costs"]
+    options = [option for option in snapshot["repair_options"] if option["choice"] == choice]
+    if len(options) != 1:
+        raise ValueError("repair choice is not a unique offered path")
+    return options[0]
+
+
+def economic_digest(snapshot: dict[str, Any]) -> str:
+    return digest({"costs": snapshot["costs"], "repair_options": snapshot["repair_options"]}) if "repair_options" in snapshot else digest(snapshot["costs"])
 
 
 def make_packet(sample: Fixture, decision: dict[str, Any], appraisal: dict[str, Any]) -> dict[str, Any]:
@@ -89,8 +107,8 @@ def make_packet(sample: Fixture, decision: dict[str, Any], appraisal: dict[str, 
             "witness_mint": {k: v["mint_by"] for k, v in snapshot["evidence"].items()},
             "witness_ttl": {k: v["expires_at_s"] for k, v in snapshot["evidence"].items()},
             "policy_digest": digest(snapshot["policy"]), "profile_digest": digest(snapshot["profile"]),
-            "independence_k": appraisal["independence_k"], "settle_cost": settlement(snapshot["costs"]),
-            "costs_digest": digest(snapshot["costs"]),
+            "independence_k": appraisal["independence_k"], "settle_cost": settlement(declared_costs(snapshot, decision)),
+            "costs_digest": economic_digest(snapshot),
             "barrier_token": digest(snapshot["request"]), "falsifier": "MISMATCH_ON_REDERIVATION"}},
         "outcome": {"ADMIT": "success", "DEFER": "escalated", "DENY": "denied"}[decision["decision"]],
         "trust_level": "L1", "parent_record_id": None, "prev_hash": None, "record_phase": "pre_execution"}
@@ -106,12 +124,12 @@ def settlement(costs: Any) -> dict[str, Any]:
 def repack(record: dict[str, Any], sample: Fixture) -> dict[str, Any]:
     """Operator may re-sign; test authority honestly attests to any committed bytes."""
     signed = sign(record, sample.operator_key)
-    anchor = sign({"authority": "fixture-external-origin", "record_digest": digest(signed),
+    anchor = sign({"authority": sample.snapshot()["anchor_authority"], "record_digest": digest(signed),
         "timestamp_s": sample.snapshot()["action_at_s"], "kind": "synthetic-signature-anchor"}, sample.anchor_key)
     return {"record": signed, "anchor": anchor}
 
 
-def closure(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
+def authenticate(packet: dict[str, Any], snapshot: dict[str, Any]) -> None:
     record, anchor = packet["record"], packet["anchor"]
     if shape_errors(record) or not valid_signature(record, snapshot["operator_pem"]):
         raise ValueError("record shape/signature")
@@ -119,14 +137,23 @@ def closure(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("external anchor signature/authority")
     if anchor["record_digest"] != digest(record) or anchor["timestamp_s"] != snapshot["action_at_s"]:
         raise ValueError("external anchor binding/time")
+
+
+def closure(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
+    authenticate(packet, snapshot)
+    record = packet["record"]
+    if "anchor_control" in snapshot:
+        control = snapshot["anchor_control"]
+        if control["actual_origin"] == control["operator_origin"]:
+            raise ValueError("anchor authority is under operator control")
     ext = record["action_detail"]["wga_ext"]
     appraisal = appraise(snapshot)
     checks = {"request": snapshot["request"], "domain": snapshot["profile"]["domain"],
         "witness_set": sorted(appraisal["hashes"]), "witness_hashes": appraisal["hashes"],
         "resolver_refs": appraisal["refs"], "policy_digest": digest(snapshot["policy"]),
         "profile_digest": digest(snapshot["profile"]), "independence_k": appraisal["independence_k"],
-        "witness_valid": appraisal["flags"], "settle_cost": settlement(snapshot["costs"]),
-        "costs_digest": digest(snapshot["costs"]),
+        "witness_valid": appraisal["flags"], "settle_cost": settlement(declared_costs(snapshot, ext)),
+        "costs_digest": economic_digest(snapshot),
         "witness_mint": {k: v["mint_by"] for k, v in snapshot["evidence"].items()},
         "witness_ttl": {k: v["expires_at_s"] for k, v in snapshot["evidence"].items()},
         "barrier_token": digest(snapshot["request"]), "falsifier": "MISMATCH_ON_REDERIVATION"}

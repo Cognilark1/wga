@@ -1,5 +1,8 @@
 # Bounded tournament contract
 
+<!-- claim:C13 -->
+The semantic suite preserves valid operator signatures and renewed completeness statements. Offered repair paths are replayed by B0 and pinned OPA B1; the minimum known settlement plus rework cost is selected, with lexicographic path identity breaking equal-price ties. Unknown repair economics produces DENY.
+
 <!-- claim:F01 -->
 Consistent authenticated history does not itself establish that an action has sufficient evidence. WGA treats this distinction as a testable acceptance condition, not a claim that the field is vacant.
 

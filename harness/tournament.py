@@ -119,6 +119,8 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--b1-only", action="store_true")
     parser.add_argument("--baselines-only", action="store_true")
+    parser.add_argument("--semantic", action="store_true")
+    parser.add_argument("--require-discrimination", action="store_true")
     args = parser.parse_args()
     with Opa(Path.cwd()) as engine:
         contestants: list[Contestant] = [OpaBoundLog(engine)]
@@ -129,11 +131,21 @@ def main() -> None:
             from harness.b0 import WgaCandidate
             from harness.b2 import AatShape
             contestants = [WgaCandidate(), OpaBoundLog(engine), AatShape()]
-        report = run(contestants)
+        if args.semantic:
+            from harness.semantic import run as semantic_run
+            report = semantic_run(contestants, compare)
+        else:
+            report = run(contestants)
     args.out.write_bytes(canonical(report) + b"\n")
-    summary = {k: v for k, v in report.items() if not k.startswith("raw_") and k != "snapshots"}
+    summary = {k: v for k, v in report.items() if not k.startswith("raw") and k not in ("snapshots", "vectors")}
     print(json.dumps(summary, indent=2))
-    if report["kill_b1_beats_b0"] or not all(s["scored"] and s["false_accept"] == 0 and s["positive_admits"] == 6 for s in report["scores"].values()):
+    if args.require_discrimination and report["comparisons"] and all(v == "TIE" for v in report["comparisons"].values()):
+        print("discrimination: FAIL (all comparisons TIE; pre-registered demotion applies)")
+        raise SystemExit(1)
+    if args.semantic:
+        if not all(s["scored"] and s["original_verified"] == 540 and s["positive_admits"] == 540 for s in report["scores"].values()):
+            raise SystemExit(1)
+    elif report["kill_b1_beats_b0"] or not all(s["scored"] and s["false_accept"] == 0 and s["positive_admits"] == 6 for s in report["scores"].values()):
         raise SystemExit(1)
 
 

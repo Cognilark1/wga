@@ -1636,3 +1636,1134 @@ Command: `.venv/Scripts/python.exe` reading `data/WRITEUP.pdf` with `pypdf.PdfRe
 ```
 
 The four-page PDF exists after the failed check. The checked renderer still has a completion race; the engineering gate remains FAIL. Rule19 has not been implemented.
+
+## Rule20: exact semantic tournament diagnostic
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.tournament --semantic --require-discrimination --out data/semantic_tournament.json
+{
+  "scores": {
+    "B0 wga": {
+      "scored": true,
+      "false_accept": 0,
+      "originals": 540,
+      "corrupted_records": 540,
+      "positive_admits": 540,
+      "original_verified": 540,
+      "median_ms": 2.06195,
+      "audit_closure": 1.0
+    },
+    "B1 opa_bound_log": {
+      "scored": true,
+      "false_accept": 0,
+      "originals": 540,
+      "corrupted_records": 540,
+      "positive_admits": 540,
+      "original_verified": 540,
+      "median_ms": 13.5471,
+      "audit_closure": 1.0
+    },
+    "B2 aat_shape": {
+      "scored": true,
+      "false_accept": 0,
+      "originals": 540,
+      "corrupted_records": 540,
+      "positive_admits": 540,
+      "original_verified": 540,
+      "median_ms": 2.6494,
+      "audit_closure": 1.0
+    }
+  },
+  "cells": [
+    {
+      "seed": 20261219,
+      "category": "S1_RESIGNED_VERDICT",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.09685
+    },
+    {
+      "seed": 20261219,
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 2.0458499999999997
+    },
+    {
+      "seed": 20261219,
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.0756
+    },
+    {
+      "seed": 20261219,
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 1.22815
+    },
+    {
+      "seed": 20261219,
+      "category": "S5_BREAK_EVEN_FORGED",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 1.9516
+    },
+    {
+      "seed": 20261219,
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 1.91695
+    },
+    {
+      "seed": 20261220,
+      "category": "S1_RESIGNED_VERDICT",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.06985
+    },
+    {
+      "seed": 20261220,
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 2.0557499999999997
+    },
+    {
+      "seed": 20261220,
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.15985
+    },
+    {
+      "seed": 20261220,
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 1.7202
+    },
+    {
+      "seed": 20261220,
+      "category": "S5_BREAK_EVEN_FORGED",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 1.78845
+    },
+    {
+      "seed": 20261220,
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.05295
+    },
+    {
+      "seed": 20261221,
+      "category": "S1_RESIGNED_VERDICT",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.10525
+    },
+    {
+      "seed": 20261221,
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 2.0822000000000003
+    },
+    {
+      "seed": 20261221,
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.1187500000000004
+    },
+    {
+      "seed": 20261221,
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 1.3788
+    },
+    {
+      "seed": 20261221,
+      "category": "S5_BREAK_EVEN_FORGED",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 1.96495
+    },
+    {
+      "seed": 20261221,
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "contestant": "B0 wga",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.1999
+    },
+    {
+      "seed": 20261219,
+      "category": "S1_RESIGNED_VERDICT",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 17.30765
+    },
+    {
+      "seed": 20261219,
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 3.0917000000000003
+    },
+    {
+      "seed": 20261219,
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 16.77695
+    },
+    {
+      "seed": 20261219,
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 2.15985
+    },
+    {
+      "seed": 20261219,
+      "category": "S5_BREAK_EVEN_FORGED",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 15.7958
+    },
+    {
+      "seed": 20261219,
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 16.3696
+    },
+    {
+      "seed": 20261220,
+      "category": "S1_RESIGNED_VERDICT",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 16.60465
+    },
+    {
+      "seed": 20261220,
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 3.29045
+    },
+    {
+      "seed": 20261220,
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 14.9275
+    },
+    {
+      "seed": 20261220,
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 2.77825
+    },
+    {
+      "seed": 20261220,
+      "category": "S5_BREAK_EVEN_FORGED",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 15.972750000000001
+    },
+    {
+      "seed": 20261220,
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 13.350950000000001
+    },
+    {
+      "seed": 20261221,
+      "category": "S1_RESIGNED_VERDICT",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 16.4268
+    },
+    {
+      "seed": 20261221,
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 3.3503499999999997
+    },
+    {
+      "seed": 20261221,
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 14.26755
+    },
+    {
+      "seed": 20261221,
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 2.35235
+    },
+    {
+      "seed": 20261221,
+      "category": "S5_BREAK_EVEN_FORGED",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 16.6
+    },
+    {
+      "seed": 20261221,
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "contestant": "B1 opa_bound_log",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 10.1133
+    },
+    {
+      "seed": 20261219,
+      "category": "S1_RESIGNED_VERDICT",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.7527
+    },
+    {
+      "seed": 20261219,
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 2.2915
+    },
+    {
+      "seed": 20261219,
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.67985
+    },
+    {
+      "seed": 20261219,
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 1.655
+    },
+    {
+      "seed": 20261219,
+      "category": "S5_BREAK_EVEN_FORGED",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.51665
+    },
+    {
+      "seed": 20261219,
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.6109999999999998
+    },
+    {
+      "seed": 20261220,
+      "category": "S1_RESIGNED_VERDICT",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.6914499999999997
+    },
+    {
+      "seed": 20261220,
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 2.2991
+    },
+    {
+      "seed": 20261220,
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.7069
+    },
+    {
+      "seed": 20261220,
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 1.87195
+    },
+    {
+      "seed": 20261220,
+      "category": "S5_BREAK_EVEN_FORGED",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.5326
+    },
+    {
+      "seed": 20261220,
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.6140999999999996
+    },
+    {
+      "seed": 20261221,
+      "category": "S1_RESIGNED_VERDICT",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.68905
+    },
+    {
+      "seed": 20261221,
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 2.3613
+    },
+    {
+      "seed": 20261221,
+      "category": "S3_INDEPENDENCE_COLLAPSE",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.72925
+    },
+    {
+      "seed": 20261221,
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 0,
+      "median_ms": 1.5275
+    },
+    {
+      "seed": 20261221,
+      "category": "S5_BREAK_EVEN_FORGED",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.541
+    },
+    {
+      "seed": 20261221,
+      "category": "S6_CHEAPER_REPAIR_EXISTS",
+      "contestant": "B2 aat_shape",
+      "originals": 30,
+      "original_verified": 30,
+      "original_admits": 30,
+      "injections": 30,
+      "false_accept": 0,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 30
+      },
+      "authenticated_injections": 30,
+      "renewed_completeness": 30,
+      "shared_closure_pass": 30,
+      "median_ms": 2.91295
+    }
+  ],
+  "comparisons": {
+    "B1 opa_bound_log": "TIE",
+    "B2 aat_shape": "TIE"
+  },
+  "contribution_status": "DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS",
+  "seeds": [
+    20261219,
+    20261220,
+    20261221
+  ],
+  "per_category_per_seed": 30,
+  "scope": "Operator-key attacker; honest signed synthetic registration; pinned resolver/cost snapshots. No production or L3 claim.",
+  "latency_definition": "W8 per-record audit replay, includes shared closure, excludes fixture minting/signing/barrier. Not the previous W1-W4+W8 median.",
+  "snapshot_rule": "Identical snapshot per contestant per vector; S3/S5/S6 independently pin new resolutions/costs before post-attack appraisal.",
+  "warning": "Shared strong baselines retain origin/cost/completeness replay; no checks removed to manufacture discrimination."
+}
+discrimination: FAIL (all comparisons TIE; pre-registered demotion applies)
+
+exit: 1
+```
+
+Exit1 on all ties is the pre-registered research diagnostic, not an engineering/L3 PASS. Rules20-24 authorize recording the demotion and completing remaining work.
+
+## Rule20 focused engineering verification
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m mypy src tests harness check_project.py
+Success: no issues found in 38 source files
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m unittest tests.unit.test_semantic tests.unit.test_candidate tests.unit.test_baseline -v
+test_kill_is_not_softened_after_tie (tests.unit.test_semantic.SemanticTests.test_kill_is_not_softened_after_tie) ... ok
+test_pinned_opa_selects_cheapest_repair_like_candidate (tests.unit.test_semantic.SemanticTests.test_pinned_opa_selects_cheapest_repair_like_candidate) ... ok
+test_recorded_sweep_counts_identical_inputs_and_positive_controls (tests.unit.test_semantic.SemanticTests.test_recorded_sweep_counts_identical_inputs_and_positive_controls) ... ok
+test_resigned_attacks_pass_authentication_before_replay (tests.unit.test_semantic.SemanticTests.test_resigned_attacks_pass_authentication_before_replay) ... ok
+test_writeup_outcome_is_bound_to_recorded_semantic_metrics (tests.unit.test_semantic.SemanticTests.test_writeup_outcome_is_bound_to_recorded_semantic_metrics) ... ok
+test_break_even_unknown_equal_and_negative_costs_deny (tests.unit.test_candidate.CandidateTests.test_break_even_unknown_equal_and_negative_costs_deny) ... ok
+test_candidate_rederives_every_corruption (tests.unit.test_candidate.CandidateTests.test_candidate_rederives_every_corruption) ... ok
+test_cosignature_declarations_do_not_manufacture_time (tests.unit.test_candidate.CandidateTests.test_cosignature_declarations_do_not_manufacture_time) ... ok
+test_fresh_valid_anchor_does_not_prove_sufficient_evidence (tests.unit.test_candidate.CandidateTests.test_fresh_valid_anchor_does_not_prove_sufficient_evidence) ... ok
+test_malformed_inputs_and_duplicate_keys (tests.unit.test_candidate.CandidateTests.test_malformed_inputs_and_duplicate_keys) ... ok
+test_outcome_phase_and_numeric_boolean_forgery_fail (tests.unit.test_candidate.CandidateTests.test_outcome_phase_and_numeric_boolean_forgery_fail) ... ok
+test_stale_keeps_historical_verdict_and_blocks_new_execution (tests.unit.test_candidate.CandidateTests.test_stale_keeps_historical_verdict_and_blocks_new_execution) ... ok
+test_winner_requires_strict_false_accept_and_latency_constraint (tests.unit.test_candidate.CandidateTests.test_winner_requires_strict_false_accept_and_latency_constraint) ... ok
+test_b1_real_opa_bound_records_and_barrier (tests.unit.test_baseline.BaselineTests.test_b1_real_opa_bound_records_and_barrier) ... ok
+test_b2_completeness_and_no_costed_repair (tests.unit.test_baseline.BaselineTests.test_b2_completeness_and_no_costed_repair) ... ok
+test_resigned_corruptions_cannot_pass_b1 (tests.unit.test_baseline.BaselineTests.test_resigned_corruptions_cannot_pass_b1) ... ok
+test_shape_rejects_invalid_identity_and_missing_decision_detail (tests.unit.test_baseline.BaselineTests.test_shape_rejects_invalid_identity_and_missing_decision_detail) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.507s
+
+OK
+exit: 0
+```
+
+The focused checks passed. The semantic discrimination diagnostic remains FAIL/TIE; this is not a full project or L3 PASS.
