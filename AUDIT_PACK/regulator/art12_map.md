@@ -1,14 +1,14 @@
 ---
-map_version: "3.1"
+map_version: "3.2"
 artifact_state: "FROZEN"
 reviewed_on: "2026-12-19"
 review_base_commit: "bebef72196aba3c8572bb7a75d2ec5b624ec3f83"
 publication_commit: "c1c1575"
 publication_commit_scope: "Map v2 publication commit; separate from the frozen tournament publication commit"
 revision_commit: "25d5f34"
-revision_commit_scope: "Map v3 revision commit; this v3.1 closure is a later change, not content published at that commit"
+revision_commit_scope: "Map v3 revision commit; this v3.2 closure is a later change, not content published at that commit"
 frozen_tournament_publication_commit: "209d537"
-supersedes_manifest: "data/regulator_map_v3.json"
+supersedes_manifest: "data/regulator_map_v3_1.json"
 paragraph_pins: "data/regulator_paragraphs_v3.json"
 legal_baseline: "Regulation (EU) 2024/1689; act dated 13 June 2024"
 official_journal: "OJ L, 2024/1689, 12.7.2024"
@@ -22,6 +22,8 @@ has signed synthetic decision records, pinned snapshots and local re-derivation;
 it has no production lifecycle collector, biometric subsystem or retention
 service. PARTIAL means that a field can support a review, not that an obligation
 is satisfied. NOT_IMPLEMENTED marks required evidence absent from this artifact.
+FROZEN here means hash-pinned by `data/regulator_map_v3_2.json`, not membership
+of the 86-file frozen evidence set.
 
 ## Scope and source status
 
@@ -66,6 +68,7 @@ second subparagraph does so for relevant financial-institution deployers.
 Article 3(41)'s **without active involvement** condition concerns how a person
 participates in the identification, not where the server runs. **Typically at a
 distance** describes the usual context; it is not an absolute distance threshold.
+'Typically' qualifies distance only, not active involvement.
 The proposed review records both facts and their assessment evidence. Unknown or
 missing evidence for either blocks an assessed classification; a known near
 distance alone does not exclude remote identification. Article 3(35)'s identification
@@ -121,9 +124,9 @@ been verified. This is a selected baseline evidence map, not consolidated
 current law. The map v2 publication commit is `c1c1575`; the map v3 revision commit
 is `25d5f34`; the frozen tournament publication commit is `209d537`. The
 `review_base_commit` (`bebef72`) identifies the WGA artifact baseline used for
-the map review, not the commit carrying this map. This v3.1 closure retains
-`data/regulator_map_v3.json` as its historical predecessor and freezes its own
-map hash in `data/regulator_map_v3_1.json`. Neither commit metadata nor a text
+the map review, not the commit carrying this map. This v3.2 closure retains
+`data/regulator_map_v3_1.json` as its historical predecessor and freezes its own
+map hash in `data/regulator_map_v3_2.json`. Neither commit metadata nor a text
 hash establishes legal authenticity or a runtime.
 
 ## Field mapping
@@ -159,7 +162,7 @@ must never stand in for a required but unresolved value.
 | Proposed field | Type / representation | Nullability and validation / access |
 | --- | --- | --- |
 | `applicability` | Enum `ANNEX_III_1_A`, `OUTSIDE_1_A`, `UNASSESSED`, plus opaque classification-assessment reference | Non-null; only an assessed `ANNEX_III_1_A` record activates the four biometric minimum rows. `UNASSESSED` does not establish exemption. OUTSIDE_1_A deactivates only the four Article 12(3) rows; the general Article 12, 19 and 26(6) rows are unaffected |
-| `classification_evidence` | Boolean `identification`, `sole_purpose_verification`, `active_involvement`; distance context enum `NEAR`, `DISTANT`; opaque `assessment_ref` URI | Missing/unknown facts prevent assessed screening. Identification and sole-purpose verification cannot both be asserted for the same comparison. Distance is required evidence, not a mandatory distant outcome; actual deployment/Article 6 assessment remains external |
+| `classification_evidence` | Boolean `identification`, `sole_purpose_verification`, `active_involvement`; distance context enum `NEAR`, `DISTANT`; opaque `assessment_ref` URI | Missing/unknown facts prevent assessed screening. Identification and sole-purpose verification cannot both be asserted for the assessed system's intended purpose. Assert `sole_purpose_verification` only when the assessed system's intended purpose is entirely identity confirmation; a single one-to-one comparison inside an identification system is insufficient. Distance is required evidence, not a mandatory distant outcome; actual deployment/Article 6 assessment remains external |
 | `use_ref`, `use_unit`, `boundary_assessment_ref` | Opaque use URI; enum `DETECTION`, `SESSION`, `OPERATING_WINDOW`; opaque boundary/purpose assessment URI | Non-null for an applicable use. The units are proposed operational choices, not statutory enumerations; see selection rules below |
 | `use_start`, `use_end` | RFC 3339 date-time strings with explicit UTC offset | Non-null for an applicable recorded use; end must not precede start. Clock authority and lifecycle boundaries require separate evidence |
 | `reference_database_ref` | Object: `database_identity` (non-empty string naming the database or managing authority), `resolver_uri` (URI), `version_id` (non-empty string), `snapshot_digest` (64 lowercase hexadecimal SHA-256 characters) | Non-null for applicable use; identity and version_id are required together, bound to the immutable snapshot and authorized resolution pointer. A digest alone does not name the reference database |

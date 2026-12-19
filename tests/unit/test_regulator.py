@@ -123,7 +123,7 @@ class RegulatorTests(unittest.TestCase):
         self.assertFalse(result["tournament_rerun"])
         self.assertFalse(result["pdf_rendered"])
         metadata = manifest["metadata"]
-        self.assertEqual(metadata["map_version"], "3.1")
+        self.assertEqual(metadata["map_version"], "3.2")
         self.assertEqual(result["artifact_state"], "FROZEN")
         self.assertEqual(metadata["official_journal"], "OJ L, 2024/1689, 12.7.2024")
         self.assertIn("13 June 2024", metadata["legal_baseline"])
@@ -134,7 +134,7 @@ class RegulatorTests(unittest.TestCase):
         self.assertEqual(metadata["revision_commit"], "25d5f34")
         self.assertIn("Map v3 revision commit", metadata["revision_commit_scope"])
         self.assertEqual(metadata["frozen_tournament_publication_commit"], "209d537")
-        self.assertEqual(manifest["supersedes"]["path"], "data/regulator_map_v3.json")
+        self.assertEqual(manifest["supersedes"]["path"], "data/regulator_map_v3_1.json")
         self.assertEqual(hashlib.sha256(Path(manifest["supersedes"]["path"]).read_bytes()).hexdigest(), manifest["supersedes"]["sha256"])
 
     @level("L0")
