@@ -1,12 +1,12 @@
 {
-  "format": "wga-landscape-review.v1",
+  "format": "wga-landscape-review.v2",
   "basis": "67 displayed grouped rows transcribed from the supplied ten-family table; not 70 verified systems",
   "operational_definitions": {
     "has_external_anchor": "Spec mandates a non-operator authority for the record",
     "has_typed_deferral": "Three-valued execution decision names the missing evidence item",
     "has_hostile_rederive": "Party without system access recomputes verdict and false accept is scored"
   },
-  "unknown_policy": "Any null prevents novelty PASS. Missing pages or absent keywords do not establish false. No global novelty inference from this finite table.",
+  "unknown_policy": "Only the nineteen frozen document inspections determine the scoped novelty gate. Unknown remains null elsewhere; excluded members carry reasons. No universal absence/novelty claim.",
   "supplied_summary": {
     "claimed_rows": 70,
     "ADOPT": 26,
@@ -35,7 +35,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "RFC9162",
+        "Trillian"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "RFC9162": "OUT_OF_SCOPE",
+        "Trillian": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "A02",
@@ -49,7 +61,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Rekor"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Rekor": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "A03",
@@ -66,7 +88,32 @@
       "has_typed_deferral": false,
       "has_hostile_rederive": false,
       "operational_status": "PARTIAL_PRIMARY_TEXT_REVIEW",
-      "note": "RFC 9943 defines payload-agnostic TS protocol and registration policy; WGA-style typed missing-evidence DEFER and false-accept scoring are not specified in this RFC. External-authority requirement unassessed across deployments."
+      "note": "RFC 9943 defines payload-agnostic TS protocol and registration policy; WGA-style typed missing-evidence DEFER and false-accept scoring are not specified in this RFC. External-authority requirement unassessed across deployments.",
+      "members": [
+        "RFC9943",
+        "RFC9942"
+      ],
+      "group_size": 2,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/rfc9943.txt",
+          "section": "Sections3,5.1.1,6,7,9.2",
+          "sha256": "204aea020731e1306e8ffe0aaae5c9559a7a8edf24bd089ae79d6a6d6c7676f1",
+          "rationale": "TS may be operated under configured trust roots; no non-operator mandate. Opaque statements and registration policy do not specify missing-item execution DEFER or scored hostile verdict replay."
+        },
+        {
+          "path": "data/sources/rfc9942.txt",
+          "section": "Sections3,4.3,5.2.1",
+          "sha256": "da8ed24ef2d757ece900decf34a003a7b02679a16f4c1f25670ea59435372da0",
+          "rationale": "Defines COSE proofs and signer/VDS encoding; no mandatory distinct operator authority, action-defer object or action verdict false-accept protocol."
+        }
+      ],
+      "member_scope": {
+        "RFC9943": "IN_SCOPE",
+        "RFC9942": "IN_SCOPE"
+      }
     },
     {
       "row_id": "A04",
@@ -84,7 +131,26 @@
       "has_typed_deferral": false,
       "has_hostile_rederive": false,
       "operational_status": "PARTIAL_PRIMARY_TEXT_REVIEW",
-      "note": "C2SP cosigning checks log consistency; does not specify WGA action deferral or false-accept scoring. Timestamp semantics require separate clock trust."
+      "note": "C2SP cosigning checks log consistency; does not specify WGA action deferral or false-accept scoring. Timestamp semantics require separate clock trust.",
+      "members": [
+        "Sigsum",
+        "C2SP"
+      ],
+      "group_size": 2,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/c2sp_cosign.txt",
+          "section": "Cosigners; Checkpoint cosignatures; Subtree cosignatures",
+          "sha256": "9cf3f0ef2690319697fcbb4d1e823b593d90a1769912fdcb859ab89a3f924fbe",
+          "rationale": "Clients configure accepted signer tuples; distinct control ownership is not required. Cosigning attests consistency, not missing execution evidence or decision replay with false accepts."
+        }
+      ],
+      "member_scope": {
+        "Sigsum": "OUT_OF_SCOPE",
+        "C2SP": "IN_SCOPE"
+      }
     },
     {
       "row_id": "A05",
@@ -98,7 +164,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Tessera"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Tessera": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "A06",
@@ -112,7 +188,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "immudb"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "immudb": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "A07",
@@ -128,7 +214,24 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "PARTIAL_PRIMARY_TEXT_REVIEW",
-      "note": "AAT 3.2 makes external_timestamp optional and recommended for L3+, so this spec does not mandate it for every record. AAT already includes reproducibility and completeness; no general absence claim is licensed."
+      "note": "AAT 3.2 makes external_timestamp optional and recommended for L3+, so this spec does not mandate it for every record. AAT already includes reproducibility and completeness; no general absence claim is licensed.",
+      "members": [
+        "AAT-11"
+      ],
+      "group_size": 1,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/aat11.txt",
+          "section": "Sections3.2,7.3,8.5,13.1-13.6,14.7",
+          "sha256": "377ed33392a8657f936a9bf13dbaaa5efb6bacbabcd8a0d62600248210d5e902",
+          "rationale": "External_timestamp is OPTIONAL/RECOMMENDED, not mandatory. Completeness and reproducibility exist; normative decision details do not mandate missing-item DEFER, and no false-accept scoring procedure is specified."
+        }
+      ],
+      "member_scope": {
+        "AAT-11": "IN_SCOPE"
+      }
     },
     {
       "row_id": "A08",
@@ -144,7 +247,24 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "AAT website"
+      ],
+      "group_size": 1,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/aat_standard.readable.txt",
+          "section": "Requirement families R1-R12; Implementation; Verify",
+          "sha256": "7952a66651f19b8c709348124c0a95f0ffdc3bc4764650b20fa2258a672a1688",
+          "rationale": "R4 calls Merkle external notarisation optional; offline chain verification is described, but neither priced missing-item execution DEFER nor scored hostile verdict replay is the stated contract."
+        }
+      ],
+      "member_scope": {
+        "AAT website": "IN_SCOPE"
+      }
     },
     {
       "row_id": "B01",
@@ -160,7 +280,24 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "SLSA"
+      ],
+      "group_size": 1,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/slsa.readable.txt",
+          "section": "Build levels; Provenance; Build platform trust",
+          "sha256": "006d0331e5000e5907ad932dd077c16762eef2ace8774f2a102187ffb97fc53c",
+          "rationale": "Builder trust/provenance may be operator-owned. Build assurances do not define missing-evidence action DEFER or scored hostile action-verdict recomputation."
+        }
+      ],
+      "member_scope": {
+        "SLSA": "IN_SCOPE"
+      }
     },
     {
       "row_id": "B02",
@@ -174,7 +311,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "in-toto"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "in-toto": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "B03",
@@ -188,7 +335,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "TUF"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "TUF": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "B04",
@@ -202,7 +359,21 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Tekton Chains",
+        "Witness (in-toto)",
+        "Chainloop"
+      ],
+      "group_size": 3,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Tekton Chains": "OUT_OF_SCOPE",
+        "Witness (in-toto)": "OUT_OF_SCOPE",
+        "Chainloop": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "B05",
@@ -216,7 +387,24 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Kosli"
+      ],
+      "group_size": 1,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/kosli_attest.readable.txt",
+          "section": "Attestation types; Compliance templates; Edit/override attestations",
+          "sha256": "8b925c40f3ed38501cab7de8f3494fa96c7e6f446de9128af2eef3854c990692",
+          "rationale": "Explicit compliance checks/evidence, including overrides, exist. Reviewed attestation contract does not mandate a non-operator record anchor, missing-item three-valued execution DEFER or scored hostile offline verdict derivation."
+        }
+      ],
+      "member_scope": {
+        "Kosli": "IN_SCOPE"
+      }
     },
     {
       "row_id": "B06",
@@ -230,7 +418,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "C2PA"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "C2PA": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "B07",
@@ -244,7 +442,23 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "SPDX",
+        "CycloneDX",
+        "OpenVEX",
+        "CSAF"
+      ],
+      "group_size": 4,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "SPDX": "OUT_OF_SCOPE",
+        "CycloneDX": "OUT_OF_SCOPE",
+        "OpenVEX": "OUT_OF_SCOPE",
+        "CSAF": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "C01",
@@ -260,7 +474,24 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "OPA"
+      ],
+      "group_size": 1,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/opa_log.readable.txt",
+          "section": "Decision Log Service API; Decision log event; Masking sensitive data",
+          "sha256": "3604b36f29855cf8ce2a0b0376cd24977962de941ad10077b48e9bf0f50b8048",
+          "rationale": "Documents input/result/bundle metadata and optional log reporting. User-defined structured results can add mechanisms, but these are not mandated by the reviewed decision-log contract."
+        }
+      ],
+      "member_scope": {
+        "OPA": "IN_SCOPE"
+      }
     },
     {
       "row_id": "C02",
@@ -276,7 +507,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Cedar",
+        "Cedar Analysis"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Cedar": "OUT_OF_SCOPE",
+        "Cedar Analysis": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "C03",
@@ -290,7 +533,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "OpenFGA",
+        "Zanzibar"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "OpenFGA": "OUT_OF_SCOPE",
+        "Zanzibar": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "C04",
@@ -304,7 +559,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Envoy ext_authz"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Envoy ext_authz": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "C05",
@@ -322,7 +587,32 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Agent Hooks escalation is deny+approval; the supplied untyped-escalate assertion is contradicted. Performance and missing-item operational booleans remain unassessed."
+      "note": "Agent Hooks escalation is deny+approval; the supplied untyped-escalate assertion is contradicted. Performance and missing-item operational booleans remain unassessed.",
+      "members": [
+        "Microsoft Agent Governance Toolkit",
+        "ACS"
+      ],
+      "group_size": 2,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/acs_verdict.txt",
+          "section": "evaluations: normalizes-allow/deny/escalate; manifest_yaml",
+          "sha256": "2e10c323d153f33bb395761af70ae3c635af5e0ae47c32e7c232831df8bef2a1",
+          "rationale": "Pinned runtime vector normalizes escalation to deny+approval. Its contract does not require external anchor or named missing-item DEFER; it is an engine conformance vector, not a hostile replay metric."
+        },
+        {
+          "path": "data/sources/acs_contract.txt",
+          "section": "Contract boundary; Host responsibilities; Engine inputs/outputs",
+          "sha256": "17f11eddf8075a581d89bad5a3462e5e7665ce23372fe1d3a50395023bbb9b5f",
+          "rationale": "Scoped host/engine composition contract, with pinned snapshots and policy responses; no mandatory distinct anchor, named missing-item DEFER or scored offline hostile auditor procedure."
+        }
+      ],
+      "member_scope": {
+        "Microsoft Agent Governance Toolkit": "OUT_OF_SCOPE",
+        "ACS": "IN_SCOPE"
+      }
     },
     {
       "row_id": "C06",
@@ -338,7 +628,24 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "ACP"
+      ],
+      "group_size": 1,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/acp_html.txt",
+          "section": "Protocol decision/risk contract; LedgerQuerier; temporal validation",
+          "sha256": "3bd4f86241274721a05896e43e1b1634691adcca2e261e239e46a8788d529a04",
+          "rationale": "Temporal risk-based approve/escalate/deny concerns behavioral traces rather than naming absent witness items. Contract does not mandate independent anchoring or a scored offline hostile re-derivation of evidence sufficiency."
+        }
+      ],
+      "member_scope": {
+        "ACP": "IN_SCOPE"
+      }
     },
     {
       "row_id": "C07",
@@ -354,7 +661,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Launch-policy paper"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Launch-policy paper": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "C08",
@@ -368,7 +685,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "SAFi"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "SAFi": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "D01",
@@ -384,7 +711,24 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "CaMeL"
+      ],
+      "group_size": 1,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/camel_html.readable.txt",
+          "section": "Architecture; security policies; Limitations and future work",
+          "sha256": "6faaef36815c84a1a797b1dacf20df553c759a52bc29972c450505fae9239de6",
+          "rationale": "Capability/data-flow enforcement and exception handling are specified, not externally anchored DRs, missing-item execution DEFER or a false-accept-scored offline verdict auditor. MCP is integration context, not another system."
+        }
+      ],
+      "member_scope": {
+        "CaMeL": "IN_SCOPE"
+      }
     },
     {
       "row_id": "D02",
@@ -398,7 +742,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "FIDES"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "FIDES": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "D03",
@@ -412,7 +766,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Dual-LLM pattern"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Dual-LLM pattern": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "D04",
@@ -426,7 +790,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "seL4"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "seL4": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "D05",
@@ -440,7 +814,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "CHERI",
+        "Capsicum"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "CHERI": "OUT_OF_SCOPE",
+        "Capsicum": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "D06",
@@ -454,7 +840,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "WASI",
+        "Wasmtime"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "WASI": "OUT_OF_SCOPE",
+        "Wasmtime": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "D07",
@@ -468,7 +866,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "gVisor",
+        "Firecracker"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "gVisor": "OUT_OF_SCOPE",
+        "Firecracker": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "D08",
@@ -482,7 +892,25 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "seccomp-bpf",
+        "eBPF",
+        "Tetragon",
+        "Falco",
+        "Cilium"
+      ],
+      "group_size": 5,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "seccomp-bpf": "OUT_OF_SCOPE",
+        "eBPF": "OUT_OF_SCOPE",
+        "Tetragon": "OUT_OF_SCOPE",
+        "Falco": "OUT_OF_SCOPE",
+        "Cilium": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "D09",
@@ -498,7 +926,26 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "SPIFFE",
+        "SPIRE"
+      ],
+      "group_size": 2,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/spiffe.readable.txt",
+          "section": "Trust domain; SPIFFE ID; SVID; Trust bundles",
+          "sha256": "532f5f904b5f33dbc09ab612e4a88fc2fc02087c10a9102e677ec5f71612139a",
+          "rationale": "Workload identity under trust roots does not mandate distinct ownership of evidence/clock sources, nor define three-valued action deferral or hostile verdict replay metrics."
+        }
+      ],
+      "member_scope": {
+        "SPIFFE": "IN_SCOPE",
+        "SPIRE": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "D10",
@@ -512,7 +959,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Vault"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Vault": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "E01",
@@ -526,7 +983,24 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "OpenTelemetry"
+      ],
+      "group_size": 1,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/otel4499.json",
+          "section": "Issue body: Receiver verdict; Evidence reference; Telemetry signals",
+          "sha256": "29901e6fcad7290e626e44de5a0e7347e783ba80ece317406dcf79e9e78a935c",
+          "rationale": "Open proposal for rely/do_not_rely/cannot_decide and evidence_ref, not an execution gate naming missing witnesses. No external authority mandate or hostile audit scoring procedure."
+        }
+      ],
+      "member_scope": {
+        "OpenTelemetry": "IN_SCOPE"
+      }
     },
     {
       "row_id": "E02",
@@ -542,7 +1016,24 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Issue exists and is open; proposed attributes include evidence_ref. This is not a merged normative convention."
+      "note": "Issue exists and is open; proposed attributes include evidence_ref. This is not a merged normative convention.",
+      "members": [
+        "OpenTelemetry"
+      ],
+      "group_size": 1,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/otel4499.json",
+          "section": "Issue body: Receiver verdict; Evidence reference; Telemetry signals",
+          "sha256": "29901e6fcad7290e626e44de5a0e7347e783ba80ece317406dcf79e9e78a935c",
+          "rationale": "Open proposal for rely/do_not_rely/cannot_decide and evidence_ref, not an execution gate naming missing witnesses. No external authority mandate or hostile audit scoring procedure."
+        }
+      ],
+      "member_scope": {
+        "OpenTelemetry": "IN_SCOPE"
+      }
     },
     {
       "row_id": "E03",
@@ -556,7 +1047,40 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Langfuse",
+        "Phoenix",
+        "LangSmith"
+      ],
+      "group_size": 3,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/langfuse_concepts.txt",
+          "section": "Data model: traces, observations, scores",
+          "sha256": "a887622c66daa729da405986970b2f9ef9b330c519786d187e43b1989082dbee",
+          "rationale": "Trace/observation contract describes spans/events and scores, not mandatory external authority, missing-witness execution DEFER or hostile verdict replay metrics."
+        },
+        {
+          "path": "data/sources/phoenix_repo.txt",
+          "section": "Tracing; Evaluation; Data inspection",
+          "sha256": "67cc768ef1aef8ee3391e4f4dcb4e70ef035b22c70346846cabbaec84b417ddf",
+          "rationale": "Reviewed tracing/evaluation contract captures spans and evaluations; no mandatory external DR anchor or typed missing-item execution gate or scored hostile verdict auditor."
+        },
+        {
+          "path": "data/sources/langsmith_trace.readable.txt",
+          "section": "Runs; Traces; Threads; sending traces",
+          "sha256": "7d61f926976c77763835a7b6ca5469205c0070bb6c14d67ebf9ccc58bf679a19",
+          "rationale": "Runs/traces describe observed agent steps; contract does not mandate a distinct record anchor, missing-item execution DEFER or scored hostile offline re-derivation."
+        }
+      ],
+      "member_scope": {
+        "Langfuse": "IN_SCOPE",
+        "Phoenix": "IN_SCOPE",
+        "LangSmith": "IN_SCOPE"
+      }
     },
     {
       "row_id": "E04",
@@ -570,7 +1094,23 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Helicone",
+        "Portkey",
+        "LiteLLM",
+        "OpenLLMetry"
+      ],
+      "group_size": 4,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Helicone": "OUT_OF_SCOPE",
+        "Portkey": "OUT_OF_SCOPE",
+        "LiteLLM": "OUT_OF_SCOPE",
+        "OpenLLMetry": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "E05",
@@ -588,7 +1128,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Current v1 source supplies metrics=copy.copy(self.stats); optional constructor metrics is not a proof that historical 0.24/0.27 always returns None."
+      "note": "Current v1 source supplies metrics=copy.copy(self.stats); optional constructor metrics is not a proof that historical 0.24/0.27 always returns None.",
+      "members": [
+        "vLLM"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "vLLM": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "E06",
@@ -602,7 +1152,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Pyroscope",
+        "Parca"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Pyroscope": "OUT_OF_SCOPE",
+        "Parca": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "E07",
@@ -616,7 +1178,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Tail sampling",
+        "Goodput"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Tail sampling": "OUT_OF_SCOPE",
+        "Goodput": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "E08",
@@ -630,7 +1204,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "SLO/error-budget/burn-rate"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "SLO/error-budget/burn-rate": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "E09",
@@ -644,7 +1228,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Chaos engineering"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Chaos engineering": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "F01",
@@ -660,7 +1254,26 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "RFC3161",
+        "RFC3628"
+      ],
+      "group_size": 2,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/rfc3161.txt",
+          "section": "Sections2,2.1,2.2",
+          "sha256": "39fd17644ff2d654bc83814a78b1c5b5e7517f496741f34ead5064943eb98240",
+          "rationale": "TSA is a trusted third party with trustworthy time and verified imprint. The transaction is timestamp issuance/verification, not three-valued missing-evidence execution or scored verdict re-derivation."
+        }
+      ],
+      "member_scope": {
+        "RFC3161": "IN_SCOPE",
+        "RFC3628": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "F02",
@@ -674,7 +1287,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "eIDAS timestamps"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "eIDAS timestamps": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "F03",
@@ -688,7 +1311,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "NTP",
+        "chrony"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "NTP": "OUT_OF_SCOPE",
+        "chrony": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "F04",
@@ -702,7 +1337,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "IEEE1588 PTP"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "IEEE1588 PTP": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "F05",
@@ -722,7 +1367,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Official ELI responses are WAF/empty HTTP202; guessed ESMA/FINRA pages 404. No numerical threshold verified."
+      "note": "Official ELI responses are WAF/empty HTTP202; guessed ESMA/FINRA pages 404. No numerical threshold verified.",
+      "members": [
+        "MiFID II RTS25",
+        "FINRA CAT"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "MiFID II RTS25": "OUT_OF_SCOPE",
+        "FINRA CAT": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "F06",
@@ -736,7 +1393,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "RFC8785"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "RFC8785": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "G01",
@@ -750,7 +1417,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "TLA+/TLC",
+        "Alloy"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "TLA+/TLC": "OUT_OF_SCOPE",
+        "Alloy": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "G02",
@@ -764,7 +1443,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Coq",
+        "Lean4"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Coq": "OUT_OF_SCOPE",
+        "Lean4": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "G03",
@@ -778,7 +1469,23 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Dafny",
+        "Kani",
+        "Creusot",
+        "Prusti"
+      ],
+      "group_size": 4,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Dafny": "OUT_OF_SCOPE",
+        "Kani": "OUT_OF_SCOPE",
+        "Creusot": "OUT_OF_SCOPE",
+        "Prusti": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "G04",
@@ -792,7 +1499,23 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Iris",
+        "Refinement types",
+        "Linear types",
+        "Session types"
+      ],
+      "group_size": 4,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Iris": "OUT_OF_SCOPE",
+        "Refinement types": "OUT_OF_SCOPE",
+        "Linear types": "OUT_OF_SCOPE",
+        "Session types": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "G05",
@@ -806,7 +1529,21 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Jif",
+        "FlowCaml",
+        "LIO"
+      ],
+      "group_size": 3,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Jif": "OUT_OF_SCOPE",
+        "FlowCaml": "OUT_OF_SCOPE",
+        "LIO": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "H01",
@@ -820,7 +1557,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "NIST800-61r3",
+        "VERIS"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "NIST800-61r3": "OUT_OF_SCOPE",
+        "VERIS": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "H02",
@@ -834,7 +1583,23 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "CVSSv4",
+        "EPSS",
+        "SSVC",
+        "CISA KEV"
+      ],
+      "group_size": 4,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "CVSSv4": "OUT_OF_SCOPE",
+        "EPSS": "OUT_OF_SCOPE",
+        "SSVC": "OUT_OF_SCOPE",
+        "CISA KEV": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "H03",
@@ -848,7 +1613,23 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Diamond Model",
+        "ATT&CK",
+        "ATLAS",
+        "D3FEND"
+      ],
+      "group_size": 4,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Diamond Model": "OUT_OF_SCOPE",
+        "ATT&CK": "OUT_OF_SCOPE",
+        "ATLAS": "OUT_OF_SCOPE",
+        "D3FEND": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "H04",
@@ -862,7 +1643,23 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Sigma",
+        "YARA",
+        "Suricata",
+        "Zeek"
+      ],
+      "group_size": 4,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Sigma": "OUT_OF_SCOPE",
+        "YARA": "OUT_OF_SCOPE",
+        "Suricata": "OUT_OF_SCOPE",
+        "Zeek": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "I01",
@@ -876,7 +1673,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "W3C PROV"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "W3C PROV": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "I02",
@@ -890,7 +1697,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "OpenLineage",
+        "Marquez"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "OpenLineage": "OUT_OF_SCOPE",
+        "Marquez": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "I03",
@@ -904,7 +1723,23 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "Delta Lake",
+        "Iceberg",
+        "lakeFS",
+        "DVC"
+      ],
+      "group_size": 4,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "Delta Lake": "OUT_OF_SCOPE",
+        "Iceberg": "OUT_OF_SCOPE",
+        "lakeFS": "OUT_OF_SCOPE",
+        "DVC": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "I04",
@@ -918,7 +1753,21 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "MLflow",
+        "Great Expectations",
+        "dbt"
+      ],
+      "group_size": 3,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "MLflow": "OUT_OF_SCOPE",
+        "Great Expectations": "OUT_OF_SCOPE",
+        "dbt": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "J01",
@@ -936,7 +1785,17 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Commission Service Desk and independent Future of Life Institute article text agree on Article12 section structure. Article19 currently only primary-sourced here. Legal applicability must include Article6/AnnexI, not AnnexIII alone."
+      "note": "Commission Service Desk and independent Future of Life Institute article text agree on Article12 section structure. Article19 currently only primary-sourced here. Legal applicability must include Article6/AnnexI, not AnnexIII alone.",
+      "members": [
+        "EU AI Act"
+      ],
+      "group_size": 1,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "EU AI Act": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "J02",
@@ -950,7 +1809,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "ISO42001",
+        "NIST AI RMF"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "ISO42001": "OUT_OF_SCOPE",
+        "NIST AI RMF": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "J03",
@@ -964,7 +1835,21 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "SOC2",
+        "DORA",
+        "Basel operational risk"
+      ],
+      "group_size": 3,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "SOC2": "OUT_OF_SCOPE",
+        "DORA": "OUT_OF_SCOPE",
+        "Basel operational risk": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "J04",
@@ -978,7 +1863,19 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "RFC5424",
+        "CEF"
+      ],
+      "group_size": 2,
+      "scope": "OUT_OF_SCOPE",
+      "scope_reason": "Outside the frozen nineteen-target record/deferral/hostile-audit comparison; retained as substrate/context, not an absence assertion.",
+      "inspection_evidence": [],
+      "member_scope": {
+        "RFC5424": "OUT_OF_SCOPE",
+        "CEF": "OUT_OF_SCOPE"
+      }
     },
     {
       "row_id": "J05",
@@ -995,7 +1892,24 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "The supplied identifier resolves to Fixed-Key Typed Audit Programs, not Actions with Receipts. The row must be re-scoped before operational scoring."
+      "note": "The supplied identifier resolves to Fixed-Key Typed Audit Programs, not Actions with Receipts. The row must be re-scoped before operational scoring.",
+      "members": [
+        "Fixed-Key Typed Audit Programs"
+      ],
+      "group_size": 1,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/fixedkey_html.readable.txt",
+          "section": "Sections3.4,4.2; AppendicesA.7,D.1/TableS21,D.2",
+          "sha256": "76813fa4b2bf20402bf865d0279eadf4638831d84bd4628b7c0a7acb05f14a0c",
+          "rationale": "External transparency remains future Tier2 infrastructure; diagnostic verdicts are not missing-item execution DEFER. Independently pinned offline verification and malicious-packet acceptance are explicitly tested."
+        }
+      ],
+      "member_scope": {
+        "Fixed-Key Typed Audit Programs": "IN_SCOPE"
+      }
     },
     {
       "row_id": "J06",
@@ -1011,7 +1925,489 @@
       "has_typed_deferral": null,
       "has_hostile_rederive": null,
       "operational_status": "UNASSESSED",
-      "note": "Null means unknown, never false. Grouped rows are not individual system counts."
+      "note": "Null means unknown, never false. Grouped rows are not individual system counts.",
+      "members": [
+        "ClaimReceipt"
+      ],
+      "group_size": 1,
+      "scope": "IN_SCOPE",
+      "scope_reason": "Contains an entity covered by the nineteen frozen inspection targets; other members remain explicitly excluded.",
+      "inspection_evidence": [
+        {
+          "path": "data/sources/claimreceipt_html_v1.readable.txt",
+          "section": "Sections3,4; R2,R4,R6; L1-L4 boundaries",
+          "sha256": "8fe18ef60802fd8a860de281e9e5c3c092b648e4cb4da1f2b8ec2bd5816013aa",
+          "rationale": "Signed experiment roots/openings are pinned; non-operator timestamp authority is not mandated. PASS/INVALID/INCONCLUSIVE are claim verdicts, not execution DEFER. Selective offline replay and counted fault/benign-control outcomes specify a bounded hostile audit (not WGA endpoint)."
+        }
+      ],
+      "member_scope": {
+        "ClaimReceipt": "IN_SCOPE"
+      }
     }
-  ]
+  ],
+  "inspection_targets": [
+    {
+      "target_id": "rfc9943",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "RFC9943",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/rfc9943.txt",
+              "section": "Sections3,5.1.1,6,7,9.2",
+              "sha256": "204aea020731e1306e8ffe0aaae5c9559a7a8edf24bd089ae79d6a6d6c7676f1",
+              "rationale": "TS may be operated under configured trust roots; no non-operator mandate. Opaque statements and registration policy do not specify missing-item execution DEFER or scored hostile verdict replay."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "rfc9942",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "RFC9942",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/rfc9942.txt",
+              "section": "Sections3,4.3,5.2.1",
+              "sha256": "da8ed24ef2d757ece900decf34a003a7b02679a16f4c1f25670ea59435372da0",
+              "rationale": "Defines COSE proofs and signer/VDS encoding; no mandatory distinct operator authority, action-defer object or action verdict false-accept protocol."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "c2sp_cosign",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "C2SP",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/c2sp_cosign.txt",
+              "section": "Cosigners; Checkpoint cosignatures; Subtree cosignatures",
+              "sha256": "9cf3f0ef2690319697fcbb4d1e823b593d90a1769912fdcb859ab89a3f924fbe",
+              "rationale": "Clients configure accepted signer tuples; distinct control ownership is not required. Cosigning attests consistency, not missing execution evidence or decision replay with false accepts."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "rfc3161",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "RFC3161",
+          "has_external_anchor": true,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/rfc3161.txt",
+              "section": "Sections2,2.1,2.2",
+              "sha256": "39fd17644ff2d654bc83814a78b1c5b5e7517f496741f34ead5064943eb98240",
+              "rationale": "TSA is a trusted third party with trustworthy time and verified imprint. The transaction is timestamp issuance/verification, not three-valued missing-evidence execution or scored verdict re-derivation."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "aat11",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "AAT-11",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/aat11.txt",
+              "section": "Sections3.2,7.3,8.5,13.1-13.6,14.7",
+              "sha256": "377ed33392a8657f936a9bf13dbaaa5efb6bacbabcd8a0d62600248210d5e902",
+              "rationale": "External_timestamp is OPTIONAL/RECOMMENDED, not mandatory. Completeness and reproducibility exist; normative decision details do not mandate missing-item DEFER, and no false-accept scoring procedure is specified."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "aat_standard",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "AAT website",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/aat_standard.readable.txt",
+              "section": "Requirement families R1-R12; Implementation; Verify",
+              "sha256": "7952a66651f19b8c709348124c0a95f0ffdc3bc4764650b20fa2258a672a1688",
+              "rationale": "R4 calls Merkle external notarisation optional; offline chain verification is described, but neither priced missing-item execution DEFER nor scored hostile verdict replay is the stated contract."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "hooks_verdict",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "Agent Hooks",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/hooks_verdict.txt",
+              "section": "Decisions; Escalation is a liftable deny; Validation",
+              "sha256": "47e5090d1a4108184a76d448292a38ad74609b8a5239be4ce06e311679d0b54c",
+              "rationale": "The three decisions are allow/transform/deny. Approval lifts a deny; the contract does not require naming missing witnesses, independent anchors or scored offline verdict recomputation."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "acs_verdict",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "ACS",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/acs_verdict.txt",
+              "section": "evaluations: normalizes-allow/deny/escalate; manifest_yaml",
+              "sha256": "2e10c323d153f33bb395761af70ae3c635af5e0ae47c32e7c232831df8bef2a1",
+              "rationale": "Pinned runtime vector normalizes escalation to deny+approval. Its contract does not require external anchor or named missing-item DEFER; it is an engine conformance vector, not a hostile replay metric."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "acs_contract",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "ACS",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/acs_contract.txt",
+              "section": "Contract boundary; Host responsibilities; Engine inputs/outputs",
+              "sha256": "17f11eddf8075a581d89bad5a3462e5e7665ce23372fe1d3a50395023bbb9b5f",
+              "rationale": "Scoped host/engine composition contract, with pinned snapshots and policy responses; no mandatory distinct anchor, named missing-item DEFER or scored offline hostile auditor procedure."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "fixedkey",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "Fixed-Key Typed Audit Programs",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": true,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/fixedkey_html.readable.txt",
+              "section": "Sections3.4,4.2; AppendicesA.7,D.1/TableS21,D.2",
+              "sha256": "76813fa4b2bf20402bf865d0279eadf4638831d84bd4628b7c0a7acb05f14a0c",
+              "rationale": "External transparency remains future Tier2 infrastructure; diagnostic verdicts are not missing-item execution DEFER. Independently pinned offline verification and malicious-packet acceptance are explicitly tested."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "claimreceipt",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "ClaimReceipt",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": true,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/claimreceipt_html_v1.readable.txt",
+              "section": "Sections3,4; R2,R4,R6; L1-L4 boundaries",
+              "sha256": "8fe18ef60802fd8a860de281e9e5c3c092b648e4cb4da1f2b8ec2bd5816013aa",
+              "rationale": "Signed experiment roots/openings are pinned; non-operator timestamp authority is not mandated. PASS/INVALID/INCONCLUSIVE are claim verdicts, not execution DEFER. Selective offline replay and counted fault/benign-control outcomes specify a bounded hostile audit (not WGA endpoint)."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "acp",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "ACP",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/acp_html.txt",
+              "section": "Protocol decision/risk contract; LedgerQuerier; temporal validation",
+              "sha256": "3bd4f86241274721a05896e43e1b1634691adcca2e261e239e46a8788d529a04",
+              "rationale": "Temporal risk-based approve/escalate/deny concerns behavioral traces rather than naming absent witness items. Contract does not mandate independent anchoring or a scored offline hostile re-derivation of evidence sufficiency."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "opa_log",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "OPA",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/opa_log.readable.txt",
+              "section": "Decision Log Service API; Decision log event; Masking sensitive data",
+              "sha256": "3604b36f29855cf8ce2a0b0376cd24977962de941ad10077b48e9bf0f50b8048",
+              "rationale": "Documents input/result/bundle metadata and optional log reporting. User-defined structured results can add mechanisms, but these are not mandated by the reviewed decision-log contract."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "slsa",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "SLSA",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/slsa.readable.txt",
+              "section": "Build levels; Provenance; Build platform trust",
+              "sha256": "006d0331e5000e5907ad932dd077c16762eef2ace8774f2a102187ffb97fc53c",
+              "rationale": "Builder trust/provenance may be operator-owned. Build assurances do not define missing-evidence action DEFER or scored hostile action-verdict recomputation."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "spiffe",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "SPIFFE",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/spiffe.readable.txt",
+              "section": "Trust domain; SPIFFE ID; SVID; Trust bundles",
+              "sha256": "532f5f904b5f33dbc09ab612e4a88fc2fc02087c10a9102e677ec5f71612139a",
+              "rationale": "Workload identity under trust roots does not mandate distinct ownership of evidence/clock sources, nor define three-valued action deferral or hostile verdict replay metrics."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "otel4499",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "OpenTelemetry",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/otel4499.json",
+              "section": "Issue body: Receiver verdict; Evidence reference; Telemetry signals",
+              "sha256": "29901e6fcad7290e626e44de5a0e7347e783ba80ece317406dcf79e9e78a935c",
+              "rationale": "Open proposal for rely/do_not_rely/cannot_decide and evidence_ref, not an execution gate naming missing witnesses. No external authority mandate or hostile audit scoring procedure."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "kosli",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "Kosli",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/kosli_attest.readable.txt",
+              "section": "Attestation types; Compliance templates; Edit/override attestations",
+              "sha256": "8b925c40f3ed38501cab7de8f3494fa96c7e6f446de9128af2eef3854c990692",
+              "rationale": "Explicit compliance checks/evidence, including overrides, exist. Reviewed attestation contract does not mandate a non-operator record anchor, missing-item three-valued execution DEFER or scored hostile offline verdict derivation."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "camel_mcp",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "CaMeL",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/camel_html.readable.txt",
+              "section": "Architecture; security policies; Limitations and future work",
+              "sha256": "6faaef36815c84a1a797b1dacf20df553c759a52bc29972c450505fae9239de6",
+              "rationale": "Capability/data-flow enforcement and exception handling are specified, not externally anchored DRs, missing-item execution DEFER or a false-accept-scored offline verdict auditor. MCP is integration context, not another system."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    },
+    {
+      "target_id": "trace_platforms",
+      "scope": "IN_SCOPE",
+      "inspection_status": "INSPECTED",
+      "members": [
+        {
+          "system_id": "Langfuse",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/langfuse_concepts.txt",
+              "section": "Data model: traces, observations, scores",
+              "sha256": "a887622c66daa729da405986970b2f9ef9b330c519786d187e43b1989082dbee",
+              "rationale": "Trace/observation contract describes spans/events and scores, not mandatory external authority, missing-witness execution DEFER or hostile verdict replay metrics."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        },
+        {
+          "system_id": "Phoenix",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/phoenix_repo.txt",
+              "section": "Tracing; Evaluation; Data inspection",
+              "sha256": "67cc768ef1aef8ee3391e4f4dcb4e70ef035b22c70346846cabbaec84b417ddf",
+              "rationale": "Reviewed tracing/evaluation contract captures spans and evaluations; no mandatory external DR anchor or typed missing-item execution gate or scored hostile verdict auditor."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        },
+        {
+          "system_id": "LangSmith",
+          "has_external_anchor": false,
+          "has_typed_deferral": false,
+          "has_hostile_rederive": false,
+          "inspection_evidence": [
+            {
+              "path": "data/sources/langsmith_trace.readable.txt",
+              "section": "Runs; Traces; Threads; sending traces",
+              "sha256": "7d61f926976c77763835a7b6ca5469205c0070bb6c14d67ebf9ccc58bf679a19",
+              "rationale": "Runs/traces describe observed agent steps; contract does not mandate a distinct record anchor, missing-item execution DEFER or scored hostile offline re-derivation."
+            }
+          ],
+          "scope_note": "Judgment of the cited pinned document contract, not every product integration."
+        }
+      ]
+    }
+  ],
+  "expanded_summary": {
+    "member_occurrences": 126,
+    "ADOPT": 31,
+    "BEAT": 26,
+    "INHERIT": 42,
+    "ORTHO": 27
+  },
+  "unique_system_summary": {
+    "catalog_entities": 125,
+    "ADOPT": 31,
+    "BEAT": 25,
+    "INHERIT": 42,
+    "ORTHO": 27
+  },
+  "expansion_rule": "Members enumerate distinct named catalog entities (products, standards, papers and practices). Slash aliases such as OPA/Rego, TLA+/TLC and PROV/PROV-O count once. Two OpenTelemetry source rows share one entity. Occurrence tally and deduplicated entity tally are both reported; neither is a deployment count. Three ACS/Agent-Hooks document targets do not represent three independent systems."
 }

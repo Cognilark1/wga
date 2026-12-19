@@ -3,3 +3,7 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 scratch/
+.tools/
+*.egg-info/
+build/
+data/tmp/

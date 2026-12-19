@@ -1,0 +1,87 @@
+{
+  "phase": "rule24_final_guarded",
+  "commands": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "src",
+        "tests",
+        "check_project.py",
+        "harness"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.writeup"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.probe.novelty",
+        "--out",
+        "data/novelty_rules15.json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "harness.tournament",
+        "--out",
+        "data/tournament_current.json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.docs_gate"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "harness.xseries"
+      ],
+      "exit": 0
+    }
+  ],
+  "status": "PASS",
+  "scope": "Local engineering checks; no L3 certification or global novelty claim."
+}

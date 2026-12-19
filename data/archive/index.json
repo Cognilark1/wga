@@ -1,0 +1,8 @@
+{
+  "archived_path": "data/archive/prebuild_gate_rules0_14.json",
+  "previous_path": "data/prebuild_gate.json",
+  "sha256": "56853f633ee0cd7b4062c4113d91e3d9a6e9cf73d6f0cbb8759d7aa4c56fef7e",
+  "status": "SUPERSEDED",
+  "superseded_by": "data/novelty_rules15.json",
+  "scope": "Historical Rules0-14 prebuild source gate. Current novelty assesses nineteen in-scope document targets, not all sixty-seven grouped rows."
+}

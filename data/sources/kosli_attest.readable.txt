@@ -1,0 +1,1041 @@
+Attestations - Kosli Documentation
+Documentation Index
+Fetch the complete documentation index at:
+/llms.txt
+Use this file to discover all available pages before exploring further.
+Skip to main content
+Assistant
+Responses are generated using AI and may contain mistakes.
+Kosli Documentation
+home page
+Search...
+⌘
+K
+Ask Assistant
+⌘
+I
+Support
+Kosli App
+Kosli App
+Search...
+Navigation
+Core concepts
+Attestations
+Discover Kosli
+Platform administration
+Risks and controls
+Environments and runtime
+Record evidence
+Reference
+Product updates
+Understand Kosli
+What is Kosli?
+How Kosli works
+Glossary
+Get started
+Install Kosli CLI
+Authenticating to Kosli
+Using Kosli CLI with an HTTP proxy
+Try Kosli locally
+Core concepts
+Flows
+Trails
+Artifacts
+Attestations
+Environments
+Environment Policies
+Learning labs
+Kosli Learning Labs
+Lab 1: Get Ready
+Lab 2: Flows and Trails
+Lab 3: Build Controls
+Lab 4: Release Controls
+Lab 5: Runtime Controls
+Help and troubleshooting
+FAQ
+What do I do if Kosli is down?
+AI access to these docs
+Common CLI errors
+On this page
+Back to top
+Example overview
+Steps
+Compliance
+Attesting with a template
+Attesting without a template
+Attestation immutability
+Overriding an attestation
+Evidence Vault
+Attaching data to attestations
+When to use which
+Annotating attestations
+Attestation types
+Summarizing custom attestations
+Core concepts
+Attestations
+Copy page
+Copy page
+Learn how to make attestations to Kosli to prove compliance in your software supply chain.
+Copy page
+Copy page
+Attestations are how you record the facts you care about in your software supply chain.
+They are the evidence that you have performed certain activities, such as running tests, security scans, or ensuring that a certain requirement is met.
+Kosli allows you to report different types of attestations about artifacts and trails.
+Kosli will process the evidence you provide and conclude whether the evidence proves compliance or otherwise.
+Let’s take a look at this example to understand how to make attestations to Kosli.
+Example overview
+The following compliance template is expecting 4 attestations, each with its own
+name
+.
+# yaml-language-server: $schema=https://docs.kosli.com/schemas/flow-template/v1.json
+version
+:
+1
+trail
+:
+attestations
+:
+-
+name
+:
+jira-ticket
+type
+:
+jira
+artifacts
+:
+-
+name
+:
+backend
+attestations
+:
+-
+name
+:
+unit-tests
+type
+:
+junit
+-
+name
+:
+security-scan
+type
+:
+snyk
+See the
+Flow Template reference
+for the full specification, available attestation types, and editor validation with JSON Schema.
+It expects
+jira-ticket
+on the trail, the
+backend
+artifact, with
+unit-tests
+and
+security-scan
+attached to it.
+When you make an attestation, you have the choice of what
+name
+to attach it to.
+Steps
+The following sections show how to make each of the four attestations defined in the template above.
+1
+Attest a Jira ticket to the trail
+The
+jira-ticket
+attestation belongs to a single trail and is not linked to a specific artifact. In this example, the id of the trail is the git commit.
+kosli
+attest
+jira
+\
+--flow
+backend-ci
+\
+--trail
+$(
+git
+rev-parse
+HEAD
+)
+\
+--name
+jira-ticket
+...
+2
+Attest unit tests to the backend artifact
+Some attestations are attached to a specific artifact, like the unit tests for the
+backend
+artifact. Often, evidence like unit tests are created
+before
+the artifact is built. To attach the evidence to the artifact before its creation, use
+backend
+(the artifact’s
+name
+from the template), as well as
+unit-tests
+(the attestation’s
+name
+from the template).
+kosli
+attest
+junit
+\
+--name
+backend.unit-tests
+\
+--flow
+backend-ci
+\
+--trail
+$(
+git
+rev-parse
+HEAD
+)
+\
+...
+This attestation belongs to any artifact attested with the matching
+name
+from the template (in this example
+backend
+) and a matching git commit.
+Notice this command has
+no fingerprint
+, no
+--artifact-type
+, and no positional artifact argument. When you pass
+--commit
+without a fingerprint, Kosli does not calculate or assume any fingerprint — it stores the attestation as
+pending
+against the artifact’s
+template name + commit
+and binds it to the real fingerprint later, when an
+artifact
+attestation arrives for that same template name and commit.
+The match key is
+(template artifact name, git commit)
+— not the fingerprint. The fingerprint is only resolved retroactively once the artifact itself is reported. Order doesn’t matter: you can report
+backend.unit-tests
+before or after
+backend
+itself.
+See
+Reporting a custom attestation → Attest before the artifact exists
+for the full subtleties.
+3
+Attest the backend artifact
+Once the artifact has been built, it can be attested with the following command.
+kosli
+attest
+artifact
+my_company/backend:latest
+\
+--artifact-type
+docker
+\
+--flow
+backend-ci
+\
+--trail
+$(
+git
+rev-parse
+HEAD
+)
+\
+--name
+backend
+...
+In this case the Kosli CLI will calculate the fingerprint of the docker image called
+my_company/backend:latest
+and attest it as the
+backend
+artifact
+name
+in the trail.
+In all attestation commands the Kosli CLI automatically gathers the git commit and other information from the current git repository and the
+CI environment
+. This is how the git commit is used to match attestations to artifacts. If the job that attests runs in a different repository from the trail’s, see
+Attest to a trail from another repository
+.
+4
+Attest a security scan to the backend artifact
+Often, evidence like snyk reports are created
+after
+the artifact is built. In this case, you can attach the evidence to the artifact after its creation. Use
+backend
+(the artifact’s
+name
+from the template), as well as
+security-scan
+(the attestation’s
+name
+from the template) to name the attestation.
+The following attestation will only belong to the artifact
+my_company/backend:latest
+attested above and its fingerprint, in this case calculated by the Kosli CLI.
+kosli
+attest
+snyk
+\
+--artifact-type
+docker
+my_company/backend:latest
+\
+--name
+backend.security-scan
+\
+--flow
+backend-ci
+\
+--trail
+$(
+git
+rev-parse
+HEAD
+)
+...
+Compliance
+Attesting with a template
+The four attestations above are all made against a Flow named
+backend-ci
+and a Trail named after the git commit.
+Typically, the Flow and Trail are explicitly set up before making the attestations (e.g. at the start of a CI workflow).
+This is done with the
+create flow
+and
+begin trail
+commands, either of which can specify the name of the template yaml file above
+(e.g.
+.kosli.yml
+) whose contents define overall compliance. For example:
+kosli
+create
+flow
+backend-ci
+\
+--template-file
+.kosli.yml
+...
+kosli
+begin
+trail
+$(
+git
+rev-parse
+HEAD
+)
+\
+--flow
+backend-ci
+\
+...
+An attested
+backend
+artifact is then compliant if and only if all the template attestations have been made
+against it and are themselves compliant:
+jira-ticket
+on its Trail
+backend.unit-tests
+for its junit evidence
+backend.security-scan
+for its snyk evidence
+If any of these attestations are missing, or are individually non-compliant then the
+backend
+artifact is non-compliant.
+Attesting without a template
+An attestation can also be made against a Flow and Trail
+not
+previously explicitly set up.
+In this case a Flow and Trail will be automatically set up but there will be no template yaml file defining
+overall compliance. The compliance of any attested artifact will depend only on the compliance of the attestations actually made
+and never because a specific attestation is missing.
+Attestation immutability
+You can set/edit the template yml file for the Flow/Trail at any time.
+This will affect compliance evaluations made after the edit.
+It will not affect earlier records of compliance evaluations (e.g. in Environment Snapshots).
+Attestations are append-only immutable records. You can report the same attestation multiple times, and each report will be recorded.
+However, only the latest version of the attestation is considered when evaluating compliance.
+Overriding an attestation
+Sometimes a reported attestation’s compliance status isn’t the decision your organization stands behind. For example, a security scan fails on a finding your security team has accepted.
+Use
+kosli attest override
+to set a new compliance status on the attestation and record why.
+The override becomes the newest attestation for that name, so Kosli uses its compliance status from then on.
+The original attestation stays in the audit trail, and the override records your reason alongside it.
+kosli
+attest
+override
+\
+--flow
+backend-ci
+\
+--trail
+$(
+git
+rev-parse
+HEAD
+)
+\
+--name
+jira-ticket
+\
+--original-attestation-type
+jira
+\
+--new-compliance-status=true
+\
+--reason
+"
+change approved out-of-band by the change advisory board
+"
+See
+Override an attestation’s compliance
+for overriding attestations on artifacts and control decisions, the API, and how overrides show up in the audit trail.
+Evidence Vault
+Along with attestations data, you can attach additional supporting evidence files. These will be securely stored in Kosli’s
+Evidence Vault
+and can easily be retrieved when needed. Alternatively, you can store the evidence files in your own preferred storage and only attach links to it in the Kosli attestation.
+For
+JUnit
+attestations (see below), Kosli automatically stores the JUnit XML results files in the Evidence Vault. You can disable this by setting
+--upload-results=false
+Attaching data to attestations
+All
+kosli attest
+commands support flags for attaching additional data. These flags accept file paths but serve different purposes:
+Flag
+Available on
+Purpose
+--user-data
+All evidence attest commands
+Attach structured JSON metadata that is stored and visible alongside the attestation in the Kosli UI
+--attachments
+All evidence attest commands
+Upload files or directories to the Evidence Vault as compressed archives for later download
+--attestation-data
+attest custom
+only
+Provide the JSON or YAML file that the custom type’s jq rules evaluate to determine compliance
+--annotate
+All evidence attest commands
+Attach
+key=value
+annotations that are displayed as a label/value pair on the attestation in the Kosli UI
+When to use which
+Use
+--user-data
+when you want to store additional context — such as build metadata, environment
+variables, or tool versions — that is visible alongside the attestation in the Kosli UI.
+kosli
+attest
+generic
+\
+--name
+security-scan
+\
+--flow
+backend-ci
+\
+--trail
+$(
+git
+rev-parse
+HEAD
+)
+\
+--user-data
+scan-metadata.json
+Use
+--attachments
+when you want to archive files for audit purposes — such as test reports,
+scan output, or policy files — in the Evidence Vault for later retrieval. Provide multiple paths
+as a comma-separated list. A single file is uploaded as it is; a directory, or several paths, are
+packaged into one tar archive first.
+The upload can be up to 100 MB by default. The limit is per organization; contact Kosli support
+to raise it. The CLI sends the file to the Evidence Vault over the same Kosli hostname it uses
+for everything else, so no further network access is needed.
+kosli
+attest
+generic
+\
+--name
+security-scan
+\
+--flow
+backend-ci
+\
+--trail
+$(
+git
+rev-parse
+HEAD
+)
+\
+--attachments
+scan-report.html,scan-config.yml
+Use
+--attestation-data
+on
+kosli attest custom
+to provide the data that the custom
+attestation type’s jq expression evaluates. This is what determines the compliance status of the
+attestation. See the
+Custom
+attestation type below for details.
+The file can be JSON or YAML. The CLI picks the format from the file extension: it converts a
+.yaml
+or
+.yml
+file to JSON before sending it, and reads any other file as JSON. YAML reads an
+unquoted number with a leading zero as octal (
+0644
+becomes
+420
+) and drops trailing zeros from
+decimals (
+1.10
+becomes
+1.1
+), so quote version-like values and codes (
+"1.10"
+,
+"0123"
+)
+to keep them as written. A YAML file with several documents needs
+--attestation-data-as-list
+,
+which sends the documents as a JSON list. See
+kosli attest custom
+for the full conversion rules.
+The
+--attestation-data
+JSON payload sent to Kosli is limited to 1 MB, measured after any YAML
+conversion; larger payloads fail with a 400 error. For larger reports, distill the data you need into a summary and attach the full document
+separately — see
+Attesting large documents
+.
+kosli
+attest
+custom
+\
+--type
+coverage-metrics
+\
+--name
+unit-tests
+\
+--flow
+backend-ci
+\
+--trail
+$(
+git
+rev-parse
+HEAD
+)
+\
+--attestation-data
+coverage-results.json
+These flags can be combined. For example, you can use
+--attestation-data
+for compliance evaluation,
+--user-data
+to store extra metadata, and
+--attachments
+to archive the full report — all on the
+same attestation.
+Annotating attestations
+Use
+--annotate
+to attach lightweight
+key=value
+pairs to an attestation. Annotations are
+intended for short, human-readable context (links, ticket IDs, build numbers, environment names,
+etc.) that should appear directly on the attestation in the Kosli UI. For larger structured
+metadata, prefer
+--user-data
+.
+kosli
+attest
+generic
+\
+--name
+security-scan
+\
+--flow
+backend-ci
+\
+--trail
+$(
+git
+rev-parse
+HEAD
+)
+\
+--annotate
+scan_tool=trivy
+\
+--annotate
+report_url=https://ci.example.com/runs/42
+Keys may only contain
+[A-Za-z0-9_]
+(letters, digits, and underscores). You can pass
+--annotate
+multiple times to add several annotations to the same attestation.
+How annotations appear in the Kosli UI
+Annotation
+keys
+are automatically humanized for display: underscores become spaces and the
+first letter is capitalized. For example, the key
+something_key
+is rendered as
+Something key
+.
+Annotation
+values
+are displayed as-is, except that values that are valid URLs are
+automatically rendered as clickable links.
+Choose your annotation keys with this transformation in mind — e.g. use
+report_url
+(displayed as
+Report url
+) rather than mixed-case or camelCase keys.
+Attestation types
+Currently, we support the following types of evidence:
+Pull requests
+If you use GitHub, Bitbucket, Gitlab or Azure DevOps you can use Kosli to verify if a given git commit comes from a pull/merge request.
+Currently, the status of the PR does NOT impact the compliance status of the attestation.
+If there is no pull request for the commit, the attestation will be reported as
+non-compliant
+. You can choose to short-circuit execution in case pull request is missing by using the
+--assert
+flag.
+See the CLI reference for the following commands for more details and examples:
+attest Github PR
+attest Bitbucket PR
+attest Gitlab PR
+attest Azure Devops PR
+JUnit test results
+If you produce your test results in JUnit format, you can attest the test results to Kosli. Kosli will analyze the JUnit results and determine the compliance status based on whether any tests have failed and/or errored or not.
+See
+attest JUnit results to an artifact or a trail
+for usage details and examples.
+Snyk security scans
+You can report results of a Snyk security scan to Kosli and it will analyze the Snyk scan results and determine the compliance status based on whether vulnerabilities were found or not.
+See
+attest Snyk results to an artifact or a trail
+for usage details and examples.
+SBOM
+You can attest a software bill of materials in CycloneDX (JSON or XML) or SPDX (JSON or
+tag-value) format. Kosli reads the format, the creation time, the tools that produced it,
+the subject it describes and how many packages it lists, and records those alongside the
+file itself in the
+Evidence Vault
+.
+The file is uploaded as supplied, so the checksum Kosli records is the checksum of your
+file and you can verify it by hand. Kosli sets the
+sbom_format
+and
+sbom_sha256
+annotations for you; you do not pass them with
+--annotate
+.
+A plain SBOM file is not checked against the artifact. It is recorded as reported, so the
+attestation says what the SBOM claims, not whether the claim is true.
+The SBOM can also arrive inside a signed in-toto attestation, as a Sigstore bundle or a DSSE
+envelope. Kosli then uploads and checksums the bundle or envelope, and reads the SPDX or
+CycloneDX document from inside it. When the artifact’s fingerprint is known, calculated or
+given with
+--fingerprint
+, the attestation must list that artifact as its subject. Attested
+to a trail alone, or bound by template name and commit, it has no fingerprint, so the subject
+is not checked. To verify who signed it, pass
+--certificate-identity
+(or
+--certificate-identity-regexp
+) with
+--certificate-oidc-issuer
+, or
+--key
+. Without
+those flags the signature is not checked, and the record is annotated with
+verified
+set to
+false. To pick an SBOM or SLSA provenance from a file that holds several attestations, use
+kosli attest in-toto
+(beta).
+What you get depends on the tool, not just the format.
+Kosli records what the document
+declares, and tools fill the same fields differently. Three differences catch people out.
+The subject’s digest is often absent from CycloneDX.
+Kosli fills
+subject.sha256
+from
+the subject’s SHA-256 checksum. Each format spells that differently:
+hashes
+in
+CycloneDX, and
+checksums
+in SPDX, written
+PackageChecksum
+in the tag-value form. Syft’s
+SPDX output fills it. Snyk’s and Syft’s CycloneDX output does not: both leave
+hashes
+empty and put the digest in
+version
+, where it reads as a version string rather than a
+checksum. Kosli does not infer a checksum from a version, so
+subject.sha256
+is empty for
+those two, and the digest they wrote is in
+subject.version
+. That is the tool’s choice
+rather than a limit of CycloneDX, so check what yours writes instead of assuming either
+way.
+A digest that is present is not automatically the artifact’s.
+The subject identifies what
+the generator scanned. Point one at a tag and it records whatever that tag resolved to on
+that machine. For a multi-architecture image that is a single architecture, and it can be a
+local image id rather than a registry digest. Kosli does not check a plain SBOM’s subject
+against the artifact, so a digest that is present can still belong to something else. Compare the two
+only where your pipeline pointed the generator at the exact artifact it attests. Otherwise
+check it in the pipeline, where the build can fail, rather than in a policy.
+Package counts are not comparable between formats.
+package_count
+counts what each
+format calls a package. A CycloneDX component with
+type: file
+is skipped, while the SPDX
+package describing that same file is counted. Syft reports one package for
+kosli_Linux_arm64.rpm
+in CycloneDX and two for the same file in SPDX.
+Only
+Rego
+can read these fields. Environment
+policy expressions get the artifact’s name and fingerprint, nothing from inside an
+attestation. Evaluation copies an attestation’s own fields onto its status entry, so the
+summary sits under
+attestation_data
+:
+package
+policy
+import
+rego.v1
+sbom_attestation_name
+:=
+data
+.params.sbom_attestation_name
+default
+allow
+:=
+false
+sbom_lists_packages
+(artifact)
+if
+{
+sbom
+:=
+artifact.attestations_statuses[sbom_attestation_name]
+sbom.attestation_data.document.package_count
+>
+0
+}
+allow
+if
+{
+every
+artifact
+in
+input
+.trail.compliance_status.artifacts_statuses {
+sbom_lists_packages
+(artifact)
+}
+}
+Pass the attestation name in
+--params
+. Without it
+the alias is undefined and no rule using it runs. A trail-scoped SBOM sits at
+input.trail.compliance_status.attestations_statuses[sbom_attestation_name].attestation_data.document
+.
+See
+attest an SBOM to an artifact or a trail
+for usage details and examples.
+Jira issues
+You can use the Jira attestation to verify that a git commit or branch contains a reference to a Jira issue and that an issue with the same reference does exist in Jira.
+If Jira reference is found in a commit message, that reference will be reported as evidence. If the reference is not found in the commit message, Kosli CLI will check if it’s a part of a branch name.
+Kosli CLI will also verify and report if the detected issue reference is found and accessible on Jira (reported as compliant) or not (reported as non-compliant).
+See
+attest Jira issue to an artifact or a trail
+for usage details and examples.
+SonarQube scan results
+You can report the results of a SonarQube Server or SonarQube Cloud scan to Kosli. Kosli will use the status of the scan’s Quality Gate (passing or failing) to determine the compliance status.
+These scan results can be attested in two ways:
+Using Kosli’s
+webhook integration
+with Sonar
+Using
+Kosli’s CLI
+Custom
+The above attestations are all “fully typed” - each one knows how to interpret its own particular kind of input.
+For example,
+kosli attest snyk
+interprets the sarif file produced by a snyk container scan to determine the
+true/false
+value.
+If you’re using a tool that does not yet have a corresponding kosli attest command we recommend creating your own custom attestation type.
+A custom attestation type specifies one or more arbitrary evaluation rules.
+These rules can have an optional schema specifying the types of the names used in the rules, whether they are required, whether they have defaults, etc.
+When a custom attestation is made using this type its rules are applied to the provided custom attestation data to determine its
+true/false
+compliance status.
+For example, suppose you wish to attest coverage metrics captured as part of a unit-test run.
+The coverage metrics are being saved in a file called
+unit-test-coverage.json
+as follows:
+{
+"
+code
+"
+:
+{
+"
+lines
+"
+:
+{
+"
+missed
+"
+:
+32
+,
+"
+total
+"
+:
+1209
+}
+},
+...
+}
+You could create a custom attestation type called
+coverage-metrics
+using a
+jq expression
+rule defining a minimum line coverage of 95%:
+kosli
+create
+attestation-type
+coverage-metrics
+\
+--jq=
+"
+.code.lines.missed / .code.lines.total * 100 <= 5
+"
+You could then make your custom attestation with the json file:
+kosli
+attest
+custom
+\
+--type=coverage-metrics
+\
+--attestation-data=unit-test-coverage.json
+\
+...
+For this attestation, Kosli would:
+Evaluate the rule
+.code.lines.missed / .code.lines.total * 100 <= 5
+Using the values from the file
+unit-test-coverage.json
+.code.lines.missed
+is
+32
+.code.lines.total
+is
+1209
+So
+32 / 1209 * 100 <= 5
+evaluates to
+2.64 <= 5
+which is
+true
+A custom attestation type can also define a
+summary
+, so that attestations of the type show
+named values from their data instead of only raw JSON. See
+Summarizing custom attestations
+below.
+See:
+create custom attestation type
+and
+report custom attestation to an artifact or a trail
+for usage details and examples.
+Generic
+Generic attestations are an earlier, much less sophisticated version of custom attestations.
+We recommend using custom attestations instead of generic attestations.
+See
+report generic attestation to an artifact or a trail
+for usage details and examples.
+Summarizing custom attestations
+By default, the attestation detail page in Kosli shows a custom attestation type’s evaluation rules
+as a pass/fail checklist, plus the raw attestation data. Add a
+summary
+to the type to pull named
+values out of the attestation data and display them as labeled rows instead — the way the built-in
+Sonar, Snyk and JUnit attestations do.
+A summary is an ordered list of
+name
+/
+expression
+pairs, where each expression is a
+jq expression
+evaluated against the attestation data. Add one entry
+per
+--summary
+flag:
+kosli
+create
+attestation-type
+coverage-metrics
+\
+--jq=
+"
+.code.lines.missed / .code.lines.total * 100 <= 5
+"
+\
+--summary=
+"
+Lines missed=.code.lines.missed
+"
+\
+--summary=
+"
+Lines total=.code.lines.total
+"
+Attestations of the
+coverage-metrics
+type then show
+Lines missed
+and
+Lines total
+, in that
+order, with the values taken from each attestation’s own data. Re-running
+kosli create attestation-type
+for a name that already exists updates that type rather than
+creating a second one — see the note on versioning below.
+Each
+--summary
+value is split on its first
+=
+only, so
+==
+inside a jq expression is safe. Use
+--summary-json
+instead if the list is easier to
+express as JSON, or the
+summary
+attribute
+if you manage your
+types with Terraform:
+[
+{
+"
+name
+"
+:
+"
+Lines missed
+"
+,
+"
+expression
+"
+:
+"
+.code.lines.missed
+"
+},
+{
+"
+name
+"
+:
+"
+Lines total
+"
+,
+"
+expression
+"
+:
+"
+.code.lines.total
+"
+}
+]
+Worth knowing:
+The summary is part of the
+versioned
+type definition. Changing it creates a new version of the
+type, just like changing the schema or the evaluation rules. Each attestation is displayed using
+the version of the type it was reported against, so editing a summary does not change how existing
+attestations render.
+Expressions are evaluated when the attestation is
+displayed
+, against the stored attestation
+data. A summary never affects the compliance status of an attestation.
+Invalid jq is rejected when the type is created, so authoring mistakes surface immediately rather
+than as a broken detail page later.
+An expression that returns
+null
+, or that fails against a particular attestation’s data, renders
+as
+N/A
+. The rest of the summary still renders.
+A value renders as a clickable link only when it is a string beginning with
+http://
+or
+https://
+. Everything else — including URLs with another scheme — renders as text. This is
+stricter than the rule for
+annotation values
+.
+If the attestation data is a top-level array, Kosli renders one summary group per element,
+numbering them (
+Summary 1:
+,
+Summary 2:
+, and so on) when there is more than one. Write the
+expressions against a single element (
+.code.lines.missed
+) — each element is evaluated
+separately.
+Last modified on
+December 4, 2026
+Artifacts
+Environments
+Kosli Documentation
+home page
+website
+github
+linkedin
+Resources
+Privacy Policy
+Status
+Learn
+Labs
+Blog
+Company
+About Kosli
+Privacy
+website
+github
+linkedin
+Powered by
+This documentation is built and hosted on Mintlify, a developer documentation platform
+{"docsConfig":{"theme":"mint","$schema":"https://mintlify.com/docs.json","name":"Kosli Documentation","description":"Kosli records changes in software delivery and business processes as immutable audit trails and evaluates them against controls, so teams can prove compliance. These docs cover the Kosli CLI, API and Terraform provider, with tutorials, how-to guides and the policy reference.","colors":{"primary":"#1C4BC6","light":"#ABBDFF","dark":"#1C4BC6"},"logo":{"light":"https://mintcdn.com/kosli/Cee1LAu-Jhawp1Om/logo/kosli-logo-light-main.svg?fit=max\u0026auto=format\u0026n=Cee1LAu-Jhawp1Om\u0026q=85\u0026s=fb05fdbb0c9c9ae7da266a500eac2be6","dark":"https://mintcdn.com/kosli/Cee1LAu-Jhawp1Om/logo/kosli-logo-dark-main.svg?fit=max\u0026auto=format\u0026n=Cee1LAu-Jhawp1Om\u0026q=85\u0026s=c230555c5e1d57d0f9f9630117a1467d"},"favicon":"https://mintcdn.com/kosli/CktiOOFhqneQZXyH/favicon-32x32.png?fit=max\u0026auto=format\u0026n=CktiOOFhqneQZXyH\u0026q=85\u0026s=1b16e66cd5c7266604a6a683f334f672","api":{"playground":{"display":"interactive"}},"background":{"decoration":"windows","color":{"light":"#F6F8FC","dark":"#111A26"}},"navbar":{"links":[{"href":"mailto:support@kosli.com","label":"Support"}],"primary":{"type":"button","label":"Kosli App","href":"https://app.kosli.com"}},"footer":{"socials":{"website":"https://kosli.com","github":"https://github.com/kosli-dev","linkedin":"https://linkedin.com/company/kosli-dev"},"links":[{"header":"Resources","items":[{"label":"Privacy Policy","href":"https://www.kosli.com/privacy-policy"},{"label":"Status","href":"https://status.app.kosli.com/"}]},{"header":"Learn","items":[{"label":"Labs","href":"/labs"},{"label":"Blog","href":"https://kosli.com/blog"}]},{"header":"Company","items":[{"label":"About Kosli","href":"https://www.kosli.com/about"},{"label":"Privacy","href":"https://www.kosli.com/privacy-policy"}]}]},"seo":{"organization":{"name":"Kosli","url":"https://www.kosli.com","logo":"https://docs.kosli.com/logo/kosli-logo-light-main.svg"}},"fonts":{"family":"IBM Plex Sans"},"styling":{"eyebrows":"breadcrumbs","codeblocks":{"theme":"dracula","languages":{"custom":["/languages/rego.json"]}},"latex":false},"integrations":{"posthog":{"apiKey":"phc_vKbCGJq5rzV4apArUzYDRwh6azCmgCPcLz8jTa9CgmGR","apiHost":"https://eu.posthog.com","sessionRecording":false},"cookies":{"key":"kosli_consent","value":"accepted"}},"contextual":{"options":["copy","view","download-spec","assistant","chatgpt","claude","perplexity","mcp","add-mcp","cursor","vscode"]},"metadata":{"timestamp":true},"markdown":{"instructions":["Append `.md` to any page URL to get the page as Markdown, for example https://docs.kosli.com/getting_started/install.md.","To search these docs, use the Kosli docs MCP server at https://docs.kosli.com/mcp.","For step-by-step task workflows, read https://docs.kosli.com/skill.md.","For exact CLI commands, flags and defaults, start at https://docs.kosli.com/client_reference/overview.md instead of guessing. The command pages are generated from the CLI source."]},"navigation":{"pages":[]}},"deployment":{"deploymentMetadataValue":{"subdomain":"kosli","hasAudioNarration":false,"actualSubdomain":"kosli","customDomains":["docs.kosli.com"],"gitSource":{"type":"github","owner":"kosli-dev","repo":"docs","deployBranch":"main","contentDirectory":"","isPrivate":false,"mountPath":"","label":"","_id":"6b10ca9e9ffae5051c408c59"},"feedback":{"thumbs":true,"edits":false,"issues":false,"agentFeedback":true},"entitlements":{"AI_CHAT":{"status":"ENABLED"},"CONTEXTUAL_FEEDBACK":{"status":"DISABLED","enabled":"DISABLED"},"CODE_SNIPPET_FEEDBACK":{"status":"DISABLED","enabled":"DISABLED"},"WEB_MCP":{"status":"ENABLED"},"NARRATION":{"status":"ENABLED"}},"buildId":"6b25be20dd6668de305a0e27","clientVersion":"0.0.4602","searchFilterCounts":[{"language":"default","tag":"Reference","count":331},{"language":"default","tag":"API Reference","count":176},{"language":"default","tag":"CLI Reference","count":114},{"language":"default","tag":"Platform administration","count":30},{"language":"default","tag":"Discover Kosli","count":28},{"language":"default","tag":"Terraform Reference","count":28},{"language":"default","tag":"Environments","count":22},{"language":"default","tag":"Attestation","count":18},{"language":"default","tag":"kosli attest","count":15},{"language":"default","tag":"kosli get","count":15}]},"assistantConfig":{"enableAskAiButton":false,"enableStarterQuestions":true,"enableContextualStarterQuestions":true,"enableAskAiSearchBar":true,"deflection":{"enabled":false,"showHelpButton":false}},"basePath":"","hasChatPermissions":true,"hasWebMcpPermissions":true,"toggles":[{"name":"kill-isr","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-mintlify-slack","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-integrations-settings","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-pr-grouping","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"custom-prefix","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"analytics-v7","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"user-flows-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"no-publish-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving-live","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"stripTemperatureMiddleware","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"support-platform-pylon-zendesk","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"instant-rollback","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications-server","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-fable","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fixed-ai-action-pricing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automation-resolve-merge-conflict","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"scoped-publishing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"mintql","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"page-level-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-version-history-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"billing-page-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"full-page-search","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"workspace-projects","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fork-pr-previews","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"revalidation-jwt","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"hobby-abuse-scan","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"dashboard-inbox","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-dual-write","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"approve-review-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-metadata","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-serve","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"live-agents","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"screenshot-agent","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"starter-pricing","enabled":true,"variant":{"name":"treatment","enabled":true,"payload":{"type":"string","value":"treatment"},"feature_enabled":true},"impressionData":false},{"name":"llms-txt-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"dashboard-guests","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"docs-fs-sandbox-scan","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"azure-byok","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-shared-navigation","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"native-base-path-default","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"indexing-partners","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false}],"starterQuestions":[],"googleFontsInlined":true},"customCss":[{"filePath":"style.css","content":"[data-component-part=\"step-number\"]>div{background-color:#CFD8FF!important;color:#111A26!important}body:has(#product-updates-page) [data-component-part^=\"update-tag\"],body:has(#product-updates-page) [data-component-part=\"update-description\"],body:has(#product-updates-page) #changelog-filters{display:none!important}"}]}
+{"page":{"pagePath":"getting_started/attestations","slug":"/getting_started/attestations","pageMetadata":{"title":"Attestations","description":"Learn how to make attestations to Kosli to prove compliance in your software supply chain.","icon":"receipt","href":"/getting_started/attestations"},"description":{"compiledSource":"\"use strict\";\nconst {jsx: _jsx} = arguments[0];\nconst {useMDXComponents: _provideComponents} = arguments[0];\nfunction _createMdxContent(props) {\n  const _components = {\n    p: \"p\",\n    ..._provideComponents(),\n    ...props.components\n  };\n  return _jsx(_components.p, {\n    children: \"Learn how to make attestations to Kosli to prove compliance in your software supply chain.\"\n  });\n}\nfunction MDXContent(props = {}) {\n  const {wrapper: MDXLayout} = {\n    ..._provideComponents(),\n    ...props.components\n  };\n  return MDXLayout ? _jsx(MDXLayout, {\n    ...props,\n    children: _jsx(_createMdxContent, {\n      ...props\n    })\n  }) : _createMdxContent(props);\n}\nreturn {\n  default: MDXContent\n};\n","frontmatter":{},"scope":{}},"pageType":"default","mdx":{"mdxSource":{"compiledSource":"\"use strict\";const{Fragment:_Fragment,jsx:_jsx,jsxs:_jsxs}=arguments[0];const{useMDXComponents:_provideComponents}=arguments[0];function _createMdxContent(props){const _components={a:`a`,code:`code`,em:`em`,li:`li`,p:`p`,pre:`pre`,span:`span`,strong:`strong`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,ul:`ul`,..._provideComponents(),...props.components},{Accordion,AccordionGroup,CodeBlock,Heading,Info,Note,Step,Steps,Table,Tip,Warning}=_components;if(!Accordion)_missingMdxReference(`Accordion`,true);if(!AccordionGroup)_missingMdxReference(`AccordionGroup`,true);if(!CodeBlock)_missingMdxReference(`CodeBlock`,true);if(!Heading)_missingMdxReference(`Heading`,true);if(!Info)_missingMdxReference(`Info`,true);if(!Note)_missingMdxReference(`Note`,true);if(!Step)_missingMdxReference(`Step`,true);if(!Steps)_missingMdxReference(`Steps`,true);if(!Table)_missingMdxReference(`Table`,true);if(!Tip)_missingMdxReference(`Tip`,true);if(!Warning)_missingMdxReference(`Warning`,true);return _jsxs(_Fragment,{children:[_jsx(_components.p,{children:`Attestations are how you record the facts you care about in your software supply chain.\nThey are the evidence that you have performed certain activities, such as running tests, security scans, or ensuring that a certain requirement is met.`}),`\n`,_jsx(_components.p,{children:`Kosli allows you to report different types of attestations about artifacts and trails.\nKosli will process the evidence you provide and conclude whether the evidence proves compliance or otherwise.`}),`\n`,_jsx(_components.p,{children:`Let’s take a look at this example to understand how to make attestations to Kosli.`}),`\n`,_jsx(Heading,{level:`2`,id:`example-overview`,children:`Example overview`}),`\n`,_jsxs(_components.p,{children:[`The following compliance template is expecting 4 attestations, each with its own `,_jsx(_components.code,{children:`name`}),`.`]}),`\n`,_jsx(CodeBlock,{filename:``,numberOfLines:`13`,language:`yaml`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`yaml`,children:_jsxs(_components.code,{language:`yaml`,numberOfLines:`13`,children:[_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#6272A4`,\"--shiki-dark\":`#6272A4`},children:`# yaml-language-server: $schema=https://docs.kosli.com/schemas/flow-template/v1.json`})}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`version`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:` 1`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`trail`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`  attestations`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`  -`}),_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:` name`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` jira-ticket`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`    type`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` jira`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`  artifacts`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`  -`}),_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:` name`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`    attestations`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`    -`}),_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:` name`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` unit-tests`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`      type`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` junit`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`    -`}),_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:` name`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` security-scan`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`      type`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` snyk`})]}),`\n`]})})}),`\n`,_jsx(Tip,{children:_jsxs(_components.p,{children:[`See the `,_jsx(_components.a,{href:`/template-reference/flow_template`,children:`Flow Template reference`}),` for the full specification, available attestation types, and editor validation with JSON Schema.`]})}),`\n`,_jsxs(_components.p,{children:[`It expects `,_jsx(_components.code,{children:`jira-ticket`}),` on the trail, the `,_jsx(_components.code,{children:`backend`}),` artifact, with `,_jsx(_components.code,{children:`unit-tests`}),` and `,_jsx(_components.code,{children:`security-scan`}),` attached to it.\nWhen you make an attestation, you have the choice of what `,_jsx(_components.code,{children:`name`}),` to attach it to.`]}),`\n`,_jsx(Heading,{level:`3`,id:`steps`,children:`Steps`}),`\n`,_jsx(_components.p,{children:`The following sections show how to make each of the four attestations defined in the template above.`}),`\n`,_jsxs(Steps,{children:[_jsxs(Step,{title:`Attest a Jira ticket to the trail`,children:[_jsxs(_components.p,{children:[`The `,_jsx(_components.code,{children:`jira-ticket`}),` attestation belongs to a single trail and is not linked to a specific artifact. In this example, the id of the trail is the git commit.`]}),_jsx(CodeBlock,{filename:``,numberOfLines:`5`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`5`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` attest`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` jira`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --flow`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend-ci`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --trail`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` $(`}),_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`git`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` rev-parse`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` HEAD`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`) `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`\\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --name`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` jira-ticket`})]}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`    ...`})}),`\n`]})})})]}),_jsxs(Step,{title:`Attest unit tests to the backend artifact`,children:[_jsxs(_components.p,{children:[`Some attestations are attached to a specific artifact, like the unit tests for the `,_jsx(_components.code,{children:`backend`}),` artifact. Often, evidence like unit tests are created `,_jsx(_components.em,{children:`before`}),` the artifact is built. To attach the evidence to the artifact before its creation, use `,_jsx(_components.code,{children:`backend`}),` (the artifact’s `,_jsx(_components.code,{children:`name`}),` from the template), as well as `,_jsx(_components.code,{children:`unit-tests`}),` (the attestation’s `,_jsx(_components.code,{children:`name`}),` from the template).`]}),_jsx(CodeBlock,{filename:``,numberOfLines:`5`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`5`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` attest`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` junit`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --name`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend.unit-tests`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --flow`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend-ci`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --trail`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` $(`}),_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`git`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` rev-parse`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` HEAD`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`) `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`\\\\`})]}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:`    ...`})}),`\n`]})})}),_jsxs(_components.p,{children:[`This attestation belongs to any artifact attested with the matching `,_jsx(_components.code,{children:`name`}),` from the template (in this example `,_jsx(_components.code,{children:`backend`}),`) and a matching git commit.`]}),_jsxs(Info,{children:[_jsxs(_components.p,{children:[`Notice this command has `,_jsx(_components.strong,{children:`no fingerprint`}),`, no `,_jsx(_components.code,{children:`--artifact-type`}),`, and no positional artifact argument. When you pass `,_jsx(_components.code,{children:`--commit`}),` without a fingerprint, Kosli does not calculate or assume any fingerprint — it stores the attestation as `,_jsx(_components.em,{children:`pending`}),` against the artifact’s `,_jsx(_components.strong,{children:`template name + commit`}),` and binds it to the real fingerprint later, when an `,_jsx(_components.code,{children:`artifact`}),` attestation arrives for that same template name and commit.`]}),_jsxs(_components.p,{children:[`The match key is `,_jsx(_components.code,{children:`(template artifact name, git commit)`}),` — not the fingerprint. The fingerprint is only resolved retroactively once the artifact itself is reported. Order doesn’t matter: you can report `,_jsx(_components.code,{children:`backend.unit-tests`}),` before or after `,_jsx(_components.code,{children:`backend`}),` itself.`]}),_jsxs(_components.p,{children:[`See `,_jsx(_components.a,{href:`/tutorials/attest_custom#3-attest-before-the-artifact-exists`,children:`Reporting a custom attestation → Attest before the artifact exists`}),` for the full subtleties.`]})]})]}),_jsxs(Step,{title:`Attest the backend artifact`,children:[_jsx(_components.p,{children:`Once the artifact has been built, it can be attested with the following command.`}),_jsx(CodeBlock,{filename:``,numberOfLines:`6`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`6`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` attest`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` artifact`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` my_company/backend:latest`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`  --artifact-type`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` docker`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --flow`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend-ci`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --trail`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` $(`}),_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`git`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` rev-parse`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` HEAD`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`) `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`\\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --name`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend`})]}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`    ...`})}),`\n`]})})}),_jsxs(_components.p,{children:[`In this case the Kosli CLI will calculate the fingerprint of the docker image called `,_jsx(_components.code,{children:`my_company/backend:latest`}),` and attest it as the `,_jsx(_components.code,{children:`backend`}),` artifact `,_jsx(_components.code,{children:`name`}),` in the trail.`]}),_jsx(Info,{children:_jsxs(_components.p,{children:[`In all attestation commands the Kosli CLI automatically gathers the git commit and other information from the current git repository and the `,_jsx(_components.a,{href:`/integrations/ci_cd`,children:`CI environment`}),`. This is how the git commit is used to match attestations to artifacts. If the job that attests runs in a different repository from the trail’s, see `,_jsx(_components.a,{href:`/integrations/ci_cd#attest-to-a-trail-from-another-repository`,children:`Attest to a trail from another repository`}),`.`]})})]}),_jsxs(Step,{title:`Attest a security scan to the backend artifact`,children:[_jsxs(_components.p,{children:[`Often, evidence like snyk reports are created `,_jsx(_components.em,{children:`after`}),` the artifact is built. In this case, you can attach the evidence to the artifact after its creation. Use `,_jsx(_components.code,{children:`backend`}),` (the artifact’s `,_jsx(_components.code,{children:`name`}),` from the template), as well as `,_jsx(_components.code,{children:`security-scan`}),` (the attestation’s `,_jsx(_components.code,{children:`name`}),` from the template) to name the attestation.`]}),_jsxs(_components.p,{children:[`The following attestation will only belong to the artifact `,_jsx(_components.code,{children:`my_company/backend:latest`}),` attested above and its fingerprint, in this case calculated by the Kosli CLI.`]}),_jsx(CodeBlock,{filename:``,numberOfLines:`6`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`6`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` attest`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` snyk`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --artifact-type`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` docker`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` my_company/backend:latest`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --name`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend.security-scan`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --flow`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend-ci`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --trail`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` $(`}),_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`git`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` rev-parse`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` HEAD`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`)`})]}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`    ...`})}),`\n`]})})})]})]}),`\n`,_jsx(Heading,{level:`2`,id:`compliance`,children:`Compliance`}),`\n`,_jsx(Heading,{level:`3`,id:`attesting-with-a-template`,children:`Attesting with a template`}),`\n`,_jsxs(_components.p,{children:[`The four attestations above are all made against a Flow named `,_jsx(_components.code,{children:`backend-ci`}),` and a Trail named after the git commit.\nTypically, the Flow and Trail are explicitly set up before making the attestations (e.g. at the start of a CI workflow).`]}),`\n`,_jsxs(_components.p,{children:[`This is done with the `,_jsx(_components.code,{children:`create flow`}),` and `,_jsx(_components.code,{children:`begin trail`}),` commands, either of which can specify the name of the template yaml file above\n(e.g. `,_jsx(_components.code,{children:`.kosli.yml`}),`) whose contents define overall compliance. For example:`]}),`\n`,_jsx(CodeBlock,{filename:``,numberOfLines:`7`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`7`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` create`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` flow`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend-ci`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --template-file`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` .kosli.yml`})]}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`    ...`})}),`\n`,_jsx(_components.span,{className:`line`}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` begin`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` trail`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` $(`}),_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`git`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` rev-parse`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` HEAD`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`) `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`\\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --flow`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend-ci`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:`    ...`})}),`\n`]})})}),`\n`,_jsxs(_components.p,{children:[`An attested `,_jsx(_components.code,{children:`backend`}),` artifact is then compliant if and only if all the template attestations have been made\nagainst it and are themselves compliant:`]}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children:`jira-ticket`}),` on its Trail`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children:`backend.unit-tests`}),` for its junit evidence`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children:`backend.security-scan`}),` for its snyk evidence`]}),`\n`]}),`\n`,_jsxs(_components.p,{children:[`If any of these attestations are missing, or are individually non-compliant then the `,_jsx(_components.code,{children:`backend`}),` artifact is non-compliant.`]}),`\n`,_jsx(Heading,{level:`3`,id:`attesting-without-a-template`,children:`Attesting without a template`}),`\n`,_jsxs(_components.p,{children:[`An attestation can also be made against a Flow and Trail `,_jsx(_components.strong,{children:`not`}),` previously explicitly set up.\nIn this case a Flow and Trail will be automatically set up but there will be no template yaml file defining\noverall compliance. The compliance of any attested artifact will depend only on the compliance of the attestations actually made\nand never because a specific attestation is missing.`]}),`\n`,_jsx(Heading,{level:`3`,id:`attestation-immutability`,children:`Attestation immutability`}),`\n`,_jsx(_components.p,{children:`You can set/edit the template yml file for the Flow/Trail at any time.\nThis will affect compliance evaluations made after the edit.\nIt will not affect earlier records of compliance evaluations (e.g. in Environment Snapshots).`}),`\n`,_jsx(_components.p,{children:`Attestations are append-only immutable records. You can report the same attestation multiple times, and each report will be recorded.\nHowever, only the latest version of the attestation is considered when evaluating compliance.`}),`\n`,_jsx(Heading,{level:`3`,id:`overriding-an-attestation`,children:`Overriding an attestation`}),`\n`,_jsxs(_components.p,{children:[`Sometimes a reported attestation’s compliance status isn’t the decision your organization stands behind. For example, a security scan fails on a finding your security team has accepted.\nUse `,_jsx(_components.a,{href:`/client_reference/kosli_attest_override`,children:_jsx(_components.code,{children:`kosli attest override`})}),` to set a new compliance status on the attestation and record why.\nThe override becomes the newest attestation for that name, so Kosli uses its compliance status from then on.\nThe original attestation stays in the audit trail, and the override records your reason alongside it.`]}),`\n`,_jsx(CodeBlock,{filename:``,numberOfLines:`7`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`7`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` attest`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` override`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --flow`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend-ci`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --trail`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` $(`}),_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`git`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` rev-parse`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` HEAD`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`) `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`\\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --name`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` jira-ticket`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --original-attestation-type`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` jira`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --new-compliance-status=true`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --reason`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:` \"`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:`change approved out-of-band by the change advisory board`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`})]}),`\n`]})})}),`\n`,_jsxs(_components.p,{children:[`See `,_jsx(_components.a,{href:`/tutorials/override_attestation_compliance`,children:`Override an attestation’s compliance`}),` for overriding attestations on artifacts and control decisions, the API, and how overrides show up in the audit trail.`]}),`\n`,_jsx(Heading,{level:`2`,id:`evidence-vault`,children:`Evidence Vault`}),`\n`,_jsxs(_components.p,{children:[`Along with attestations data, you can attach additional supporting evidence files. These will be securely stored in Kosli’s `,_jsx(_components.strong,{children:`Evidence Vault`}),` and can easily be retrieved when needed. Alternatively, you can store the evidence files in your own preferred storage and only attach links to it in the Kosli attestation.`]}),`\n`,_jsx(Note,{children:_jsxs(_components.p,{children:[`For `,_jsx(_components.code,{children:`JUnit`}),` attestations (see below), Kosli automatically stores the JUnit XML results files in the Evidence Vault. You can disable this by setting `,_jsx(_components.code,{children:`--upload-results=false`})]})}),`\n`,_jsx(Heading,{level:`2`,id:`attaching-data-to-attestations`,children:`Attaching data to attestations`}),`\n`,_jsxs(_components.p,{children:[`All `,_jsx(_components.code,{children:`kosli attest`}),` commands support flags for attaching additional data. These flags accept file paths but serve different purposes:`]}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Flag`}),_jsx(_components.th,{children:`Available on`}),_jsx(_components.th,{children:`Purpose`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`--user-data`})}),_jsx(_components.td,{children:`All evidence attest commands`}),_jsx(_components.td,{children:`Attach structured JSON metadata that is stored and visible alongside the attestation in the Kosli UI`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`--attachments`})}),_jsx(_components.td,{children:`All evidence attest commands`}),_jsx(_components.td,{children:`Upload files or directories to the Evidence Vault as compressed archives for later download`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`--attestation-data`})}),_jsxs(_components.td,{children:[_jsx(_components.code,{children:`attest custom`}),` only`]}),_jsx(_components.td,{children:`Provide the JSON or YAML file that the custom type’s jq rules evaluate to determine compliance`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`--annotate`})}),_jsx(_components.td,{children:`All evidence attest commands`}),_jsxs(_components.td,{children:[`Attach `,_jsx(_components.code,{children:`key=value`}),` annotations that are displayed as a label/value pair on the attestation in the Kosli UI`]})]})]})]}),`\n`,_jsx(Heading,{level:`3`,id:`when-to-use-which`,children:`When to use which`}),`\n`,_jsxs(_components.p,{children:[`Use `,_jsx(_components.strong,{children:_jsx(_components.code,{children:`--user-data`})}),` when you want to store additional context — such as build metadata, environment\nvariables, or tool versions — that is visible alongside the attestation in the Kosli UI.`]}),`\n`,_jsx(CodeBlock,{filename:``,numberOfLines:`5`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`5`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` attest`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` generic`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --name`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` security-scan`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --flow`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend-ci`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --trail`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` $(`}),_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`git`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` rev-parse`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` HEAD`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`) `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`\\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --user-data`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` scan-metadata.json`})]}),`\n`]})})}),`\n`,_jsxs(_components.p,{children:[`Use `,_jsx(_components.strong,{children:_jsx(_components.code,{children:`--attachments`})}),` when you want to archive files for audit purposes — such as test reports,\nscan output, or policy files — in the Evidence Vault for later retrieval. Provide multiple paths\nas a comma-separated list. A single file is uploaded as it is; a directory, or several paths, are\npackaged into one tar archive first.`]}),`\n`,_jsx(_components.p,{children:`The upload can be up to 100 MB by default. The limit is per organization; contact Kosli support\nto raise it. The CLI sends the file to the Evidence Vault over the same Kosli hostname it uses\nfor everything else, so no further network access is needed.`}),`\n`,_jsx(CodeBlock,{filename:``,numberOfLines:`5`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`5`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` attest`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` generic`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --name`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` security-scan`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --flow`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend-ci`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --trail`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` $(`}),_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`git`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` rev-parse`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` HEAD`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`) `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`\\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --attachments`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` scan-report.html,scan-config.yml`})]}),`\n`]})})}),`\n`,_jsxs(_components.p,{children:[`Use `,_jsx(_components.strong,{children:_jsx(_components.code,{children:`--attestation-data`})}),` on `,_jsx(_components.code,{children:`kosli attest custom`}),` to provide the data that the custom\nattestation type’s jq expression evaluates. This is what determines the compliance status of the\nattestation. See the `,_jsx(_components.a,{href:`#custom`,children:`Custom`}),` attestation type below for details.`]}),`\n`,_jsxs(_components.p,{children:[`The file can be JSON or YAML. The CLI picks the format from the file extension: it converts a\n`,_jsx(_components.code,{children:`.yaml`}),` or `,_jsx(_components.code,{children:`.yml`}),` file to JSON before sending it, and reads any other file as JSON. YAML reads an\nunquoted number with a leading zero as octal (`,_jsx(_components.code,{children:`0644`}),` becomes `,_jsx(_components.code,{children:`420`}),`) and drops trailing zeros from\ndecimals (`,_jsx(_components.code,{children:`1.10`}),` becomes `,_jsx(_components.code,{children:`1.1`}),`), so quote version-like values and codes (`,_jsx(_components.code,{children:`\"1.10\"`}),`, `,_jsx(_components.code,{children:`\"0123\"`}),`)\nto keep them as written. A YAML file with several documents needs `,_jsx(_components.code,{children:`--attestation-data-as-list`}),`,\nwhich sends the documents as a JSON list. See\n`,_jsx(_components.a,{href:`/client_reference/kosli_attest_custom`,children:_jsx(_components.code,{children:`kosli attest custom`})}),` for the full conversion rules.`]}),`\n`,_jsxs(_components.p,{children:[`The `,_jsx(_components.code,{children:`--attestation-data`}),` JSON payload sent to Kosli is limited to 1 MB, measured after any YAML\nconversion; larger payloads fail with a 400 error. For larger reports, distill the data you need into a summary and attach the full document\nseparately — see `,_jsx(_components.a,{href:`/tutorials/attest_large_documents`,children:`Attesting large documents`}),`.`]}),`\n`,_jsx(CodeBlock,{filename:``,numberOfLines:`6`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`6`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` attest`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` custom`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --type`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` coverage-metrics`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --name`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` unit-tests`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --flow`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend-ci`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --trail`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` $(`}),_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`git`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` rev-parse`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` HEAD`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`) `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`\\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --attestation-data`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` coverage-results.json`})]}),`\n`]})})}),`\n`,_jsx(Tip,{children:_jsxs(_components.p,{children:[`These flags can be combined. For example, you can use `,_jsx(_components.code,{children:`--attestation-data`}),` for compliance evaluation,\n`,_jsx(_components.code,{children:`--user-data`}),` to store extra metadata, and `,_jsx(_components.code,{children:`--attachments`}),` to archive the full report — all on the\nsame attestation.`]})}),`\n`,_jsx(Heading,{level:`3`,id:`annotating-attestations`,children:`Annotating attestations`}),`\n`,_jsxs(_components.p,{children:[`Use `,_jsx(_components.strong,{children:_jsx(_components.code,{children:`--annotate`})}),` to attach lightweight `,_jsx(_components.code,{children:`key=value`}),` pairs to an attestation. Annotations are\nintended for short, human-readable context (links, ticket IDs, build numbers, environment names,\netc.) that should appear directly on the attestation in the Kosli UI. For larger structured\nmetadata, prefer `,_jsx(_components.code,{children:`--user-data`}),`.`]}),`\n`,_jsx(CodeBlock,{filename:``,numberOfLines:`6`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`6`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` attest`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` generic`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --name`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` security-scan`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --flow`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` backend-ci`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --trail`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` $(`}),_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`git`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` rev-parse`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` HEAD`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`) `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`\\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --annotate`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` scan_tool=trivy`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`    --annotate`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` report_url=https://ci.example.com/runs/42`})]}),`\n`]})})}),`\n`,_jsxs(_components.p,{children:[`Keys may only contain `,_jsx(_components.code,{children:`[A-Za-z0-9_]`}),` (letters, digits, and underscores). You can pass `,_jsx(_components.code,{children:`--annotate`}),`\nmultiple times to add several annotations to the same attestation.`]}),`\n`,_jsxs(Note,{children:[_jsx(_components.p,{children:_jsx(_components.strong,{children:`How annotations appear in the Kosli UI`})}),_jsxs(_components.p,{children:[`Annotation `,_jsx(_components.strong,{children:`keys`}),` are automatically humanized for display: underscores become spaces and the\nfirst letter is capitalized. For example, the key `,_jsx(_components.code,{children:`something_key`}),` is rendered as `,_jsx(_components.code,{children:`Something key`}),`.`]}),_jsxs(_components.p,{children:[`Annotation `,_jsx(_components.strong,{children:`values`}),` are displayed as-is, except that values that are valid URLs are\nautomatically rendered as clickable links.`]}),_jsxs(_components.p,{children:[`Choose your annotation keys with this transformation in mind — e.g. use `,_jsx(_components.code,{children:`report_url`}),`\n(displayed as `,_jsx(_components.code,{children:`Report url`}),`) rather than mixed-case or camelCase keys.`]})]}),`\n`,_jsx(Heading,{level:`2`,id:`attestation-types`,children:`Attestation types`}),`\n`,_jsx(_components.p,{children:`Currently, we support the following types of evidence:`}),`\n`,_jsxs(AccordionGroup,{children:[_jsxs(Accordion,{title:`Pull requests`,icon:`code-pull-request`,id:`pull-requests`,children:[_jsx(_components.p,{children:`If you use GitHub, Bitbucket, Gitlab or Azure DevOps you can use Kosli to verify if a given git commit comes from a pull/merge request.`}),_jsx(Warning,{children:_jsx(_components.p,{children:`Currently, the status of the PR does NOT impact the compliance status of the attestation.`})}),_jsxs(_components.p,{children:[`If there is no pull request for the commit, the attestation will be reported as `,_jsx(_components.code,{children:`non-compliant`}),`. You can choose to short-circuit execution in case pull request is missing by using the `,_jsx(_components.code,{children:`--assert`}),` flag.`]}),_jsx(_components.p,{children:`See the CLI reference for the following commands for more details and examples:`}),_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:_jsx(_components.a,{href:`/client_reference/kosli_attest_pullrequest_github/`,children:`attest Github PR `})}),`\n`,_jsx(_components.li,{children:_jsx(_components.a,{href:`/client_reference/kosli_attest_pullrequest_bitbucket/`,children:`attest Bitbucket PR `})}),`\n`,_jsx(_components.li,{children:_jsx(_components.a,{href:`/client_reference/kosli_attest_pullrequest_gitlab/`,children:`attest Gitlab PR `})}),`\n`,_jsx(_components.li,{children:_jsx(_components.a,{href:`/client_reference/kosli_attest_pullrequest_azure/`,children:`attest Azure Devops PR `})}),`\n`]})]}),_jsxs(Accordion,{title:`JUnit test results`,icon:`file-check`,id:`junit-test-results`,children:[_jsx(_components.p,{children:`If you produce your test results in JUnit format, you can attest the test results to Kosli. Kosli will analyze the JUnit results and determine the compliance status based on whether any tests have failed and/or errored or not.`}),_jsxs(_components.p,{children:[`See `,_jsx(_components.a,{href:`/client_reference/kosli_attest_junit/`,children:`attest JUnit results to an artifact or a trail`}),` for usage details and examples.`]})]}),_jsxs(Accordion,{title:`Snyk security scans`,icon:`barcode-read`,id:`snyk-security-scans`,children:[_jsx(_components.p,{children:`You can report results of a Snyk security scan to Kosli and it will analyze the Snyk scan results and determine the compliance status based on whether vulnerabilities were found or not.`}),_jsxs(_components.p,{children:[`See `,_jsx(_components.a,{href:`/client_reference/kosli_attest_snyk/`,children:`attest Snyk results to an artifact or a trail`}),` for usage details and examples.`]})]}),_jsxs(Accordion,{title:`SBOM`,icon:`list-tree`,id:`sbom`,children:[_jsxs(_components.p,{children:[`You can attest a software bill of materials in CycloneDX (JSON or XML) or SPDX (JSON or\ntag-value) format. Kosli reads the format, the creation time, the tools that produced it,\nthe subject it describes and how many packages it lists, and records those alongside the\nfile itself in the `,_jsx(_components.a,{href:`#evidence-vault`,children:`Evidence Vault`}),`.`]}),_jsxs(_components.p,{children:[`The file is uploaded as supplied, so the checksum Kosli records is the checksum of your\nfile and you can verify it by hand. Kosli sets the `,_jsx(_components.code,{children:`sbom_format`}),` and `,_jsx(_components.code,{children:`sbom_sha256`}),`\nannotations for you; you do not pass them with `,_jsx(_components.code,{children:`--annotate`}),`.`]}),_jsx(_components.p,{children:`A plain SBOM file is not checked against the artifact. It is recorded as reported, so the\nattestation says what the SBOM claims, not whether the claim is true.`}),_jsxs(_components.p,{children:[`The SBOM can also arrive inside a signed in-toto attestation, as a Sigstore bundle or a DSSE\nenvelope. Kosli then uploads and checksums the bundle or envelope, and reads the SPDX or\nCycloneDX document from inside it. When the artifact’s fingerprint is known, calculated or\ngiven with `,_jsx(_components.code,{children:`--fingerprint`}),`, the attestation must list that artifact as its subject. Attested\nto a trail alone, or bound by template name and commit, it has no fingerprint, so the subject\nis not checked. To verify who signed it, pass `,_jsx(_components.code,{children:`--certificate-identity`}),`\n(or `,_jsx(_components.code,{children:`--certificate-identity-regexp`}),`) with `,_jsx(_components.code,{children:`--certificate-oidc-issuer`}),`, or `,_jsx(_components.code,{children:`--key`}),`. Without\nthose flags the signature is not checked, and the record is annotated with `,_jsx(_components.code,{children:`verified`}),` set to\nfalse. To pick an SBOM or SLSA provenance from a file that holds several attestations, use\n`,_jsx(_components.a,{href:`/client_reference/kosli_attest_in-toto/`,children:_jsx(_components.code,{children:`kosli attest in-toto`})}),` (beta).`]}),_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`What you get depends on the tool, not just the format.`}),` Kosli records what the document\ndeclares, and tools fill the same fields differently. Three differences catch people out.`]}),_jsxs(_components.p,{children:[_jsx(_components.em,{children:`The subject’s digest is often absent from CycloneDX.`}),` Kosli fills `,_jsx(_components.code,{children:`subject.sha256`}),` from\nthe subject’s SHA-256 checksum. Each format spells that differently: `,_jsx(_components.code,{children:`hashes`}),` in\nCycloneDX, and `,_jsx(_components.code,{children:`checksums`}),` in SPDX, written `,_jsx(_components.code,{children:`PackageChecksum`}),` in the tag-value form. Syft’s\nSPDX output fills it. Snyk’s and Syft’s CycloneDX output does not: both leave `,_jsx(_components.code,{children:`hashes`}),`\nempty and put the digest in `,_jsx(_components.code,{children:`version`}),`, where it reads as a version string rather than a\nchecksum. Kosli does not infer a checksum from a version, so `,_jsx(_components.code,{children:`subject.sha256`}),` is empty for\nthose two, and the digest they wrote is in `,_jsx(_components.code,{children:`subject.version`}),`. That is the tool’s choice\nrather than a limit of CycloneDX, so check what yours writes instead of assuming either\nway.`]}),_jsxs(_components.p,{children:[_jsx(_components.em,{children:`A digest that is present is not automatically the artifact’s.`}),` The subject identifies what\nthe generator scanned. Point one at a tag and it records whatever that tag resolved to on\nthat machine. For a multi-architecture image that is a single architecture, and it can be a\nlocal image id rather than a registry digest. Kosli does not check a plain SBOM’s subject\nagainst the artifact, so a digest that is present can still belong to something else. Compare the two\nonly where your pipeline pointed the generator at the exact artifact it attests. Otherwise\ncheck it in the pipeline, where the build can fail, rather than in a policy.`]}),_jsxs(_components.p,{children:[_jsx(_components.em,{children:`Package counts are not comparable between formats.`}),` `,_jsx(_components.code,{children:`package_count`}),` counts what each\nformat calls a package. A CycloneDX component with `,_jsx(_components.code,{children:`type: file`}),` is skipped, while the SPDX\npackage describing that same file is counted. Syft reports one package for\n`,_jsx(_components.code,{children:`kosli_Linux_arm64.rpm`}),` in CycloneDX and two for the same file in SPDX.`]}),_jsxs(_components.p,{children:[`Only `,_jsx(_components.a,{href:`/policy-reference/rego_policy#input-data`,children:`Rego`}),` can read these fields. Environment\npolicy expressions get the artifact’s name and fingerprint, nothing from inside an\nattestation. Evaluation copies an attestation’s own fields onto its status entry, so the\nsummary sits under `,_jsx(_components.code,{children:`attestation_data`}),`:`]}),_jsx(CodeBlock,{filename:``,numberOfLines:`18`,language:`rego`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`rego`,children:_jsxs(_components.code,{language:`rego`,numberOfLines:`18`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`package`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` policy`})]}),`\n`,_jsx(_components.span,{className:`line`}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`import`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` rego.v1`})]}),`\n`,_jsx(_components.span,{className:`line`}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`sbom_attestation_name `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:=`}),_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-light-font-style\":`italic`,\"--shiki-dark\":`#BD93F9`,\"--shiki-dark-font-style\":`italic`},children:` data`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`.params.sbom_attestation_name`})]}),`\n`,_jsx(_components.span,{className:`line`}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`default`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` allow `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:=`}),_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:` false`})]}),`\n`,_jsx(_components.span,{className:`line`}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`sbom_lists_packages`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`(artifact)`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` if`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` {`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`    sbom `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:=`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` artifact.attestations_statuses[sbom_attestation_name]`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`    sbom.attestation_data.document.package_count `}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`>`}),_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:` 0`})]}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`}`})}),`\n`,_jsx(_components.span,{className:`line`}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`allow`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` if`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` {`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`    every`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` artifact`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` in`}),_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-light-font-style\":`italic`,\"--shiki-dark\":`#BD93F9`,\"--shiki-dark-font-style\":`italic`},children:` input`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`.trail.compliance_status.artifacts_statuses {`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`        sbom_lists_packages`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`(artifact)`})]}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`    }`})}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`}`})}),`\n`]})})}),_jsxs(_components.p,{children:[`Pass the attestation name in `,_jsx(_components.a,{href:`/policy-reference/rego_policy#params`,children:_jsx(_components.code,{children:`--params`})}),`. Without it\nthe alias is undefined and no rule using it runs. A trail-scoped SBOM sits at\n`,_jsx(_components.code,{children:`input.trail.compliance_status.attestations_statuses[sbom_attestation_name].attestation_data.document`}),`.`]}),_jsxs(_components.p,{children:[`See `,_jsx(_components.a,{href:`/client_reference/kosli_attest_sbom/`,children:`attest an SBOM to an artifact or a trail`}),` for usage details and examples.`]})]}),_jsxs(Accordion,{title:`Jira issues`,icon:`clipboard-list-check`,id:`jira-issues`,children:[_jsx(_components.p,{children:`You can use the Jira attestation to verify that a git commit or branch contains a reference to a Jira issue and that an issue with the same reference does exist in Jira.`}),_jsx(_components.p,{children:`If Jira reference is found in a commit message, that reference will be reported as evidence. If the reference is not found in the commit message, Kosli CLI will check if it’s a part of a branch name.`}),_jsx(_components.p,{children:`Kosli CLI will also verify and report if the detected issue reference is found and accessible on Jira (reported as compliant) or not (reported as non-compliant).`}),_jsxs(_components.p,{children:[`See `,_jsx(_components.a,{href:`/client_reference/kosli_attest_jira/`,children:`attest Jira issue to an artifact or a trail`}),` for usage details and examples.`]})]}),_jsxs(Accordion,{title:`SonarQube scan results`,icon:`bug`,id:`sonarqube-scan-results`,children:[_jsx(_components.p,{children:`You can report the results of a SonarQube Server or SonarQube Cloud scan to Kosli. Kosli will use the status of the scan’s Quality Gate (passing or failing) to determine the compliance status.`}),_jsx(_components.p,{children:`These scan results can be attested in two ways:`}),_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[`Using Kosli’s `,_jsx(_components.a,{href:`/integrations/sonar`,children:`webhook integration`}),` with Sonar`]}),`\n`,_jsxs(_components.li,{children:[`Using `,_jsx(_components.a,{href:`/client_reference/kosli_attest_sonar`,children:`Kosli’s CLI`})]}),`\n`]})]}),_jsxs(Accordion,{title:`Custom`,icon:`puzzle-piece`,id:`custom`,children:[_jsxs(_components.p,{children:[`The above attestations are all “fully typed” - each one knows how to interpret its own particular kind of input.\nFor example, `,_jsx(_components.code,{children:`kosli attest snyk`}),` interprets the sarif file produced by a snyk container scan to determine the `,_jsx(_components.code,{children:`true/false`}),` value.\nIf you’re using a tool that does not yet have a corresponding kosli attest command we recommend creating your own custom attestation type.`]}),_jsxs(_components.p,{children:[`A custom attestation type specifies one or more arbitrary evaluation rules.\nThese rules can have an optional schema specifying the types of the names used in the rules, whether they are required, whether they have defaults, etc.\nWhen a custom attestation is made using this type its rules are applied to the provided custom attestation data to determine its `,_jsx(_components.code,{children:`true/false`}),` compliance status.`]}),_jsxs(_components.p,{children:[`For example, suppose you wish to attest coverage metrics captured as part of a unit-test run.\nThe coverage metrics are being saved in a file called `,_jsx(_components.code,{children:`unit-test-coverage.json`}),` as follows:`]}),_jsx(CodeBlock,{filename:``,numberOfLines:`9`,language:`json`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`json`,children:_jsxs(_components.code,{language:`json`,numberOfLines:`9`,children:[_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`{`})}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`  \"`}),_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`code`}),_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`\"`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` {`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`    \"`}),_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`lines`}),_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`\"`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` {`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`      \"`}),_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`missed`}),_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`\"`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:` 32`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`,`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`      \"`}),_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`total`}),_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`\"`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:` 1209`})]}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`    }`})}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`  },`})}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#FF5555`,\"--shiki-light-font-style\":`italic`,\"--shiki-light-text-decoration\":`underline`,\"--shiki-dark\":`#FF5555`,\"--shiki-dark-font-style\":`italic`,\"--shiki-dark-text-decoration\":`underline`},children:`  ...`})}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`}`})}),`\n`]})})}),_jsxs(_components.p,{children:[`You could create a custom attestation type called `,_jsx(_components.code,{children:`coverage-metrics`}),` using a `,_jsx(_components.a,{href:`https://jqlang.org/manual/`,children:`jq expression`}),` rule defining a minimum line coverage of 95%:`]}),_jsx(CodeBlock,{filename:``,numberOfLines:`2`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`2`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` create`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` attestation-type`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` coverage-metrics`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`  --jq=`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:`.code.lines.missed / .code.lines.total * 100 \u003c= 5`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`})]}),`\n`]})})}),_jsx(_components.p,{children:`You could then make your custom attestation with the json file:`}),_jsx(CodeBlock,{filename:``,numberOfLines:`4`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`4`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` attest`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` custom`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`  --type=coverage-metrics`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`  --attestation-data=unit-test-coverage.json`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:`  ...`})}),`\n`]})})}),_jsx(_components.p,{children:`For this attestation, Kosli would:`}),_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[`Evaluate the rule `,_jsx(_components.code,{children:`.code.lines.missed / .code.lines.total * 100 \u003c= 5`})]}),`\n`,_jsxs(_components.li,{children:[`Using the values from the file `,_jsx(_components.code,{children:`unit-test-coverage.json`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children:`.code.lines.missed`}),` is `,_jsx(_components.code,{children:`32`})]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children:`.code.lines.total`}),` is `,_jsx(_components.code,{children:`1209`})]}),`\n`]}),`\n`]}),`\n`,_jsxs(_components.li,{children:[`So `,_jsx(_components.code,{children:`32 / 1209 * 100 \u003c= 5`}),` evaluates to `,_jsx(_components.code,{children:`2.64 \u003c= 5`}),` which is `,_jsx(_components.code,{children:`true`})]}),`\n`]}),_jsxs(_components.p,{children:[`A custom attestation type can also define a `,_jsx(_components.strong,{children:`summary`}),`, so that attestations of the type show\nnamed values from their data instead of only raw JSON. See\n`,_jsx(_components.a,{href:`#summarizing-custom-attestations`,children:`Summarizing custom attestations`}),` below.`]}),_jsx(_components.p,{children:`See:`}),_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.a,{href:`/client_reference/kosli_create_attestation-type`,children:`create custom attestation type`}),` and`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.a,{href:`/client_reference/kosli_attest_custom/`,children:`report custom attestation to an artifact or a trail`}),` for usage details and examples.`]}),`\n`]})]}),_jsxs(Accordion,{title:`Generic`,icon:`certificate`,id:`generic`,children:[_jsx(Warning,{children:_jsx(_components.p,{children:`Generic attestations are an earlier, much less sophisticated version of custom attestations.\nWe recommend using custom attestations instead of generic attestations.`})}),_jsxs(_components.p,{children:[`See `,_jsx(_components.a,{href:`/client_reference/kosli_attest_generic/`,children:`report generic attestation to an artifact or a trail`}),` for usage details and examples.`]})]})]}),`\n`,_jsx(Heading,{level:`2`,id:`summarizing-custom-attestations`,children:`Summarizing custom attestations`}),`\n`,_jsxs(_components.p,{children:[`By default, the attestation detail page in Kosli shows a custom attestation type’s evaluation rules\nas a pass/fail checklist, plus the raw attestation data. Add a `,_jsx(_components.strong,{children:`summary`}),` to the type to pull named\nvalues out of the attestation data and display them as labeled rows instead — the way the built-in\nSonar, Snyk and JUnit attestations do.`]}),`\n`,_jsxs(_components.p,{children:[`A summary is an ordered list of `,_jsx(_components.code,{children:`name`}),`/`,_jsx(_components.code,{children:`expression`}),` pairs, where each expression is a\n`,_jsx(_components.a,{href:`https://jqlang.org/manual/`,children:`jq expression`}),` evaluated against the attestation data. Add one entry\nper `,_jsx(_components.code,{children:`--summary`}),` flag:`]}),`\n`,_jsx(CodeBlock,{filename:``,numberOfLines:`4`,language:`shellscript`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`shellscript`,children:_jsxs(_components.code,{language:`shellscript`,numberOfLines:`4`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#50FA7B`,\"--shiki-dark\":`#50FA7B`},children:`kosli`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` create`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` attestation-type`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:` coverage-metrics`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`  --jq=`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:`.code.lines.missed / .code.lines.total * 100 \u003c= 5`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`  --summary=`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:`Lines missed=.code.lines.missed`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:` \\\\`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#BD93F9`,\"--shiki-dark\":`#BD93F9`},children:`  --summary=`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:`Lines total=.code.lines.total`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`})]}),`\n`]})})}),`\n`,_jsxs(_components.p,{children:[`Attestations of the `,_jsx(_components.code,{children:`coverage-metrics`}),` type then show `,_jsx(_components.code,{children:`Lines missed`}),` and `,_jsx(_components.code,{children:`Lines total`}),`, in that\norder, with the values taken from each attestation’s own data. Re-running\n`,_jsx(_components.code,{children:`kosli create attestation-type`}),` for a name that already exists updates that type rather than\ncreating a second one — see the note on versioning below.`]}),`\n`,_jsxs(_components.p,{children:[`Each `,_jsx(_components.code,{children:`--summary`}),` value is split on its first `,_jsx(_components.code,{children:`=`}),` only, so `,_jsx(_components.code,{children:`==`}),` inside a jq expression is safe. Use\n`,_jsx(_components.a,{href:`/client_reference/kosli_create_attestation-type`,children:_jsx(_components.code,{children:`--summary-json`})}),` instead if the list is easier to\nexpress as JSON, or the\n`,_jsxs(_components.a,{href:`/terraform-reference/resources/custom_attestation_type`,children:[_jsx(_components.code,{children:`summary`}),` attribute`]}),` if you manage your\ntypes with Terraform:`]}),`\n`,_jsx(CodeBlock,{filename:``,numberOfLines:`4`,language:`json`,children:_jsx(_components.pre,{className:`shiki shiki-themes dracula dracula`,style:{backgroundColor:`#282A36`,\"--shiki-dark-bg\":`#282A36`,color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},language:`json`,children:_jsxs(_components.code,{language:`json`,numberOfLines:`4`,children:[_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`[`})}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`  { `}),_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`\"`}),_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`name`}),_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`\"`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:` \"`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:`Lines missed`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`, `}),_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`\"`}),_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`expression`}),_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`\"`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:` \"`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:`.code.lines.missed`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` },`})]}),`\n`,_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`  { `}),_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`\"`}),_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`name`}),_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`\"`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:` \"`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:`Lines total`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`, `}),_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`\"`}),_jsx(_components.span,{style:{color:`#8BE9FD`,\"--shiki-dark\":`#8BE9FD`},children:`expression`}),_jsx(_components.span,{style:{color:`#8BE9FE`,\"--shiki-dark\":`#8BE9FE`},children:`\"`}),_jsx(_components.span,{style:{color:`#FF79C6`,\"--shiki-dark\":`#FF79C6`},children:`:`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:` \"`}),_jsx(_components.span,{style:{color:`#F1FA8C`,\"--shiki-dark\":`#F1FA8C`},children:`.code.lines.total`}),_jsx(_components.span,{style:{color:`#E9F284`,\"--shiki-dark\":`#E9F284`},children:`\"`}),_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:` }`})]}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{style:{color:`#F8F8F2`,\"--shiki-dark\":`#F8F8F2`},children:`]`})}),`\n`]})})}),`\n`,_jsx(_components.p,{children:`Worth knowing:`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[`The summary is part of the `,_jsx(_components.strong,{children:`versioned`}),` type definition. Changing it creates a new version of the\ntype, just like changing the schema or the evaluation rules. Each attestation is displayed using\nthe version of the type it was reported against, so editing a summary does not change how existing\nattestations render.`]}),`\n`,_jsxs(_components.li,{children:[`Expressions are evaluated when the attestation is `,_jsx(_components.strong,{children:`displayed`}),`, against the stored attestation\ndata. A summary never affects the compliance status of an attestation.`]}),`\n`,_jsx(_components.li,{children:`Invalid jq is rejected when the type is created, so authoring mistakes surface immediately rather\nthan as a broken detail page later.`}),`\n`,_jsxs(_components.li,{children:[`An expression that returns `,_jsx(_components.code,{children:`null`}),`, or that fails against a particular attestation’s data, renders\nas `,_jsx(_components.code,{children:`N/A`}),`. The rest of the summary still renders.`]}),`\n`,_jsxs(_components.li,{children:[`A value renders as a clickable link only when it is a string beginning with `,_jsx(_components.code,{children:`http://`}),` or\n`,_jsx(_components.code,{children:`https://`}),`. Everything else — including URLs with another scheme — renders as text. This is\nstricter than the rule for `,_jsx(_components.a,{href:`#annotating-attestations`,children:`annotation values`}),`.`]}),`\n`,_jsxs(_components.li,{children:[`If the attestation data is a top-level array, Kosli renders one summary group per element,\nnumbering them (`,_jsx(_components.code,{children:`Summary 1:`}),`, `,_jsx(_components.code,{children:`Summary 2:`}),`, and so on) when there is more than one. Write the\nexpressions against a single element (`,_jsx(_components.code,{children:`.code.lines.missed`}),`) — each element is evaluated\nseparately.`]}),`\n`]})]})}function MDXContent(props={}){const{wrapper:MDXLayout}={..._provideComponents(),...props.components};return MDXLayout?_jsx(MDXLayout,{...props,children:_jsx(_createMdxContent,{...props})}):_createMdxContent(props)}return{default:MDXContent};function _missingMdxReference(id,component){throw new Error(`Expected `+(component?`component`:`object`)+\" `\"+id+\"` to be defined: you likely forgot to import, pass, or provide it.\")}","frontmatter":{},"scope":{"codeStyling":{"theme":"dracula","languages":{"custom":["/languages/rego.json"]}},"config":{},"pageMetadata":{"title":"Attestations","description":"Learn how to make attestations to Kosli to prove compliance in your software supply chain.","icon":"receipt","href":"/getting_started/attestations"}}},"mdxSourceWithNoJs":null},"mdxExtracts":{"tableOfContents":[{"title":"Example overview","slug":"example-overview","depth":2,"children":[{"title":"Steps","slug":"steps","depth":3,"children":[]}]},{"title":"Compliance","slug":"compliance","depth":2,"children":[{"title":"Attesting with a template","slug":"attesting-with-a-template","depth":3,"children":[]},{"title":"Attesting without a template","slug":"attesting-without-a-template","depth":3,"children":[]},{"title":"Attestation immutability","slug":"attestation-immutability","depth":3,"children":[]},{"title":"Overriding an attestation","slug":"overriding-an-attestation","depth":3,"children":[]}]},{"title":"Evidence Vault","slug":"evidence-vault","depth":2,"children":[]},{"title":"Attaching data to attestations","slug":"attaching-data-to-attestations","depth":2,"children":[{"title":"When to use which","slug":"when-to-use-which","depth":3,"children":[]},{"title":"Annotating attestations","slug":"annotating-attestations","depth":3,"children":[]}]},{"title":"Attestation types","slug":"attestation-types","depth":2,"children":[]},{"title":"Summarizing custom attestations","slug":"summarizing-custom-attestations","depth":2,"children":[]}],"codeExamples":{}},"jsLinks":["/_mintlify/custom/kosli/a8952d14c382591c/termly.js"],"subdomain":"kosli","siteName":"Kosli Documentation","title":"Attestations - Kosli Documentation","contextualStarterQuestions":[{"_id":"6b126c097365c9cdc7dd9e83","deploymentId":"694a567a82866c4f503bbfbf","questionText":"What are attestations in Kosli?","status":"active","generatedBy":"contextual","path":"getting_started/attestations","createdAt":"2026-12-04T07:30:17.919Z","updatedAt":"2026-12-04T07:30:17.919Z","__v":0},{"_id":"6b126c097365c9cdc7dd9e85","deploymentId":"694a567a82866c4f503bbfbf","questionText":"How do I attest unit test results?","status":"active","generatedBy":"contextual","path":"getting_started/attestations","createdAt":"2026-12-04T07:30:17.919Z","updatedAt":"2026-12-04T07:30:17.919Z","__v":0},{"_id":"6b126c097365c9cdc7dd9e84","deploymentId":"694a567a82866c4f503bbfbf","questionText":"How do I attest a Jira ticket?","status":"active","generatedBy":"contextual","path":"getting_started/attestations","createdAt":"2026-12-04T07:30:17.919Z","updatedAt":"2026-12-04T07:30:17.919Z","__v":0}],"navMaps":{"firstHrefInVersion":{},"firstHrefInLanguage":{}},"lastModified":"2026-12-04T07:30:13.072Z","gitLastModified":"2026-12-04T07:29:57.000Z","originalFileLocation":"getting_started/attestations.md"},"headHtml":"\u003cscript data-mint-head>(function(){var d=document.documentElement,p=null;if(!p){try{p=localStorage.getItem(\"isDarkMode\")}catch(e){}if(p==='true')p='dark';else if(p==='false')p='light';if(p!=='light'\u0026\u0026p!=='dark'\u0026\u0026p!=='system')p=\"system\"}var r=p==='system'?(matchMedia(\"(prefers-color-scheme: dark)\").matches?'dark':'light'):p;d.classList.remove(r==='dark'?'light':'dark');d.classList.add(r);d.setAttribute(\"data-theme-preference\",p)})();\u003c/script>\u003cmeta data-mint-head name=\"description\" content=\"Learn how to make attestations to Kosli to prove compliance in your software supply chain.\">\u003cmeta data-mint-head name=\"application-name\" content=\"Kosli Documentation\">\u003cmeta data-mint-head name=\"generator\" content=\"Mintlify\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/mintlify-assets/_mintlify/favicons/kosli/7UeZPXzpjJmWmx3T/_generated/favicon/android-chrome-192x192.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"apple-touch-icon\" type=\"image/png\" sizes=\"180x180\" href=\"/mintlify-assets/_mintlify/favicons/kosli/7UeZPXzpjJmWmx3T/_generated/favicon/apple-touch-icon.png\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/mintlify-assets/_mintlify/favicons/kosli/7UeZPXzpjJmWmx3T/_generated/favicon/favicon-16x16.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/mintlify-assets/_mintlify/favicons/kosli/7UeZPXzpjJmWmx3T/_generated/favicon/favicon-32x32.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/mintlify-assets/_mintlify/favicons/kosli/7UeZPXzpjJmWmx3T/_generated/favicon/favicon.ico\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/mintlify-assets/_mintlify/favicons/kosli/7UeZPXzpjJmWmx3T/_generated/favicon-dark/android-chrome-192x192.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/mintlify-assets/_mintlify/favicons/kosli/7UeZPXzpjJmWmx3T/_generated/favicon-dark/favicon-16x16.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/mintlify-assets/_mintlify/favicons/kosli/7UeZPXzpjJmWmx3T/_generated/favicon-dark/favicon-32x32.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/mintlify-assets/_mintlify/favicons/kosli/7UeZPXzpjJmWmx3T/_generated/favicon-dark/favicon.ico\" media=\"(prefers-color-scheme: dark)\">\u003cmeta data-mint-head property=\"og:title\" content=\"Attestations - Kosli Documentation\">\u003cmeta data-mint-head property=\"og:description\" content=\"Learn how to make attestations to Kosli to prove compliance in your software supply chain.\">\u003cmeta data-mint-head property=\"og:site_name\" content=\"Kosli Documentation\">\u003cmeta data-mint-head property=\"og:url\" content=\"https://docs.kosli.com/getting_started/attestations\">\u003cmeta data-mint-head property=\"og:type\" content=\"website\">\u003cmeta data-mint-head property=\"og:image\" content=\"https://kosli.mintlify.site/_mintlify/api/og/v2?division=Core+concepts\u0026amp;title=Attestations\u0026amp;description=Learn+how+to+make+attestations+to+Kosli+to+prove+compliance+in+your+software+supply+chain.\u0026amp;theme=828d27beb4c07ecc4980a6d1\u0026amp;signature=ca0912941166cc60294ad5072da9de4458e44ea345e2f179e41e4f64dd7368e2\">\u003cmeta data-mint-head property=\"og:image:width\" content=\"1200\">\u003cmeta data-mint-head property=\"og:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"twitter:card\" content=\"summary_large_image\">\u003cmeta data-mint-head name=\"twitter:title\" content=\"Attestations - Kosli Documentation\">\u003cmeta data-mint-head name=\"twitter:description\" content=\"Learn how to make attestations to Kosli to prove compliance in your software supply chain.\">\u003cmeta data-mint-head name=\"twitter:image\" content=\"https://kosli.mintlify.site/_mintlify/api/og/v2?division=Core+concepts\u0026amp;title=Attestations\u0026amp;description=Learn+how+to+make+attestations+to+Kosli+to+prove+compliance+in+your+software+supply+chain.\u0026amp;theme=828d27beb4c07ecc4980a6d1\u0026amp;signature=ca0912941166cc60294ad5072da9de4458e44ea345e2f179e41e4f64dd7368e2\">\u003cmeta data-mint-head name=\"twitter:image:width\" content=\"1200\">\u003cmeta data-mint-head name=\"twitter:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"msapplication-config\" content=\"/mintlify-assets/_mintlify/favicons/kosli/7UeZPXzpjJmWmx3T/_generated/favicon/browserconfig.xml\">\u003cmeta data-mint-head name=\"apple-mobile-web-app-title\" content=\"Kosli Documentation\">\u003cmeta data-mint-head name=\"msapplication-TileColor\" content=\"#1C4BC6\">\u003cmeta data-mint-head name=\"agent:instructions\" content=\"Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\">\u003cmeta data-mint-head name=\"agent:endpoint\" content=\"https://docs.kosli.com/.well-known/search?q={query}\">\u003cmeta data-mint-head name=\"agent:method\" content=\"GET\">\u003cmeta data-mint-head name=\"agent:documentation\" content=\"https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\">\u003clink data-mint-head rel=\"canonical\" href=\"https://docs.kosli.com/getting_started/attestations\">\u003clink data-mint-head rel=\"alternate\" type=\"application/xml\" href=\"/sitemap.xml\">\u003clink data-mint-head rel=\"alternate\" type=\"text/markdown\" href=\"/getting_started/attestations.md\">\u003cscript data-mint-head type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://www.kosli.com/#organization\",\"name\":\"Kosli\",\"url\":\"https://www.kosli.com\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://docs.kosli.com/logo/kosli-logo-light-main.svg\"}},{\"@type\":\"WebSite\",\"@id\":\"https://docs.kosli.com#website\",\"name\":\"Kosli Documentation\",\"url\":\"https://docs.kosli.com\",\"publisher\":{\"@id\":\"https://www.kosli.com/#organization\"}},{\"@type\":\"WebPage\",\"@id\":\"https://docs.kosli.com/getting_started/attestations#webpage\",\"url\":\"https://docs.kosli.com/getting_started/attestations\",\"name\":\"Attestations\",\"description\":\"Learn how to make attestations to Kosli to prove compliance in your software supply chain.\",\"dateModified\":\"2026-12-04T07:29:57.000Z\",\"isPartOf\":{\"@id\":\"https://docs.kosli.com#website\"},\"breadcrumb\":{\"@id\":\"https://docs.kosli.com/getting_started/attestations#breadcrumb\"}},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://docs.kosli.com/getting_started/attestations#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Core concepts\",\"item\":\"https://docs.kosli.com/getting_started/flows\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Attestations\",\"item\":\"https://docs.kosli.com/getting_started/attestations\"}]},{\"@type\":[\"Article\",\"TechArticle\"],\"@id\":\"https://docs.kosli.com/getting_started/attestations#article\",\"headline\":\"Attestations\",\"name\":\"Attestations\",\"description\":\"Learn how to make attestations to Kosli to prove compliance in your software supply chain.\",\"url\":\"https://docs.kosli.com/getting_started/attestations\",\"mainEntityOfPage\":{\"@id\":\"https://docs.kosli.com/getting_started/attestations#webpage\"},\"dateModified\":\"2026-12-04T07:29:57.000Z\",\"publisher\":{\"@id\":\"https://www.kosli.com/#organization\"},\"isPartOf\":{\"@id\":\"https://docs.kosli.com#website\"}}]}\u003c/script>\u003cscript data-mint-head type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Kosli Documentation\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"Kosli\"},\"provider\":{\"@type\":\"Organization\",\"name\":\"Mintlify\",\"url\":\"https://mintlify.com\"}}\u003c/script>","agentPointerHref":"/getting_started/attestations.md","siteName":"Kosli Documentation","nav":{"global":null,"tabs":[{"tab":"Discover Kosli","groups":[{"group":"Understand Kosli","pages":[{"title":"What is Kosli?","icon":"lightbulb","href":"/understand_kosli/what_is_kosli"},{"title":"How Kosli works","icon":"gears","href":"/understand_kosli/how_kosli_works"},{"title":"Glossary","icon":"book","href":"/understand_kosli/glossary"}]},{"group":"Get started","pages":[{"title":"Install Kosli CLI","icon":"download","href":"/getting_started/install"},{"title":"Authenticating to Kosli","icon":"key","href":"/getting_started/authenticating_to_kosli"},{"title":"Using Kosli CLI with an HTTP proxy","icon":"network-wired","href":"/tutorials/cli_and_http_proxy"},{"title":"Try Kosli locally","icon":"laptop-code","href":"/tutorials/try_kosli_locally"}]},{"group":"Core concepts","pages":[{"title":"Flows","icon":"wave-sine","href":"/getting_started/flows"},{"title":"Trails","icon":"route","href":"/getting_started/trails"},{"title":"Artifacts","description":"Learn how to attest artifacts to Kosli and establish binary provenance.","icon":"box","href":"/getting_started/artifacts"},{"title":"Attestations","icon":"receipt","href":"/getting_started/attestations"},{"title":"Environments","description":"Learn how to create and manage Kosli environments to track your runtime artifacts.","icon":"layer-group","href":"/getting_started/environments"},{"title":"Environment Policies","icon":"scroll","href":"/getting_started/policies"}]},{"group":"Learning labs","pages":[{"title":"Kosli Learning Labs","icon":"flask","href":"/labs/index"},{"title":"Lab 1: Get Ready","icon":"rocket","href":"/labs/lab-01-get-ready"},{"title":"Lab 2: Flows and Trails","icon":"code-branch","href":"/labs/lab-02-flows-and-trails"},{"title":"Lab 3: Build Controls","icon":"shield-check","href":"/labs/lab-03-build-controls"},{"title":"Lab 4: Release Controls","icon":"lock","href":"/labs/lab-04-release-controls"},{"title":"Lab 5: Runtime Controls","icon":"server","href":"/labs/lab-05-runtime-controls"}]},{"group":"Help and troubleshooting","pages":[{"title":"FAQ","href":"/faq/faq"},{"title":"What do I do if Kosli is down?","href":"/troubleshooting/what_do_i_do_if_kosli_is_down"},{"title":"AI access to these docs","href":"/understand_kosli/ai_docs_access"},{"group":"Common CLI errors","pages":[{"title":"Docker API version error in GitHub Actions","href":"/troubleshooting/docker_api_version_error"},{"title":"Repo digest unavailable","href":"/troubleshooting/repo_digest_unavailable"},{"title":"GitHub can't see KOSLI_API_TOKEN secret","href":"/troubleshooting/github_kosli_api_token"},{"title":"CLI in subshell captures stderr","href":"/troubleshooting/subshell_stderr"},{"title":"zsh: no such user or named directory","href":"/troubleshooting/zsh_no_such_user"},{"title":"Path/Image name is a single whitespace character","href":"/troubleshooting/whitespace_path"}]}]}]},{"tab":"Platform administration","pages":[{"title":"Platform administration","href":"/user/default_organization"}]},{"tab":"Risks and controls","pages":[{"title":"Risks and controls","href":"/understand_kosli/risks"}]},{"tab":"Environments and runtime","pages":[{"title":"Environments and runtime","href":"/administration/managing_environments/overview"}]},{"tab":"Record evidence","pages":[{"title":"Record evidence","href":"/tutorials/organizing_with_spaces"}]},{"tab":"Reference","menu":[{"item":"CLI Reference","icon":"terminal","pages":[{"title":"CLI Reference","href":"/client_reference/overview"}]},{"item":"API Reference","icon":"code","pages":[{"title":"API Reference","href":"/api-reference/overview"}]},{"item":"GitHub Action Reference","icon":"github","pages":[{"title":"GitHub Action Reference","href":"/github-action-reference/setup_cli_action"}]},{"item":"Terraform Reference","icon":"cubes","pages":[{"title":"Terraform Reference","href":"/terraform-reference"}]},{"item":"Helm Reference","icon":"layer-group","pages":[{"title":"Helm Reference","href":"/helm/k8s_reporter/overview"}]},{"item":"Template Reference","icon":"file-code","pages":[{"title":"Template Reference","href":"/template-reference/flow_template"}]},{"item":"Policy Reference","icon":"scroll","pages":[{"title":"Policy Reference","href":"/policy-reference/environment_policy"}]}],"pages":[{"title":"Reference","href":"/client_reference/overview"}]},{"tab":"Product updates","icon":"clock","pages":[{"title":"Product updates","href":"/product-updates"}]}]},"basePath":"","title":"Attestations - Kosli Documentation","deploymentId":"dpl_88C54ekBEd6bJTbkirP7t7Z5JTub","buildId":"dpl_88C54ekBEd6bJTbkirP7t7Z5JTub","dynamics":[],"chunks":[]}

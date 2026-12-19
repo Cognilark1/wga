@@ -1,0 +1,10 @@
+{
+  "phase": "rule18_pdf",
+  "engineering_status": "FAIL",
+  "cause": "Edge launcher returned before the PDF child writer completed; PDF was absent during immediate verification.",
+  "observed_later_pdf_pages": 4,
+  "pdf_sha256": "f029ced2cc7a6d215fbc1a4d90231fd0fba58608cc474cc02ff667b6fa26b463",
+  "source_sha256": "0f8ad9778dbdcc402aa0e33d0021b4dcdf59548ffe0aa6e8ecdbdc3b1765f9fe",
+  "rule19": "NOT_RUN",
+  "action": "Stopped under Rule13; no corrective rerun or gate PASS."
+}

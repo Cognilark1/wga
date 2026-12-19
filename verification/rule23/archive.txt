@@ -1,0 +1,6 @@
+test_historical_failure_is_archived_without_rewriting_its_scope (tests.unit.test_archive.ArchiveTests.test_historical_failure_is_archived_without_rewriting_its_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

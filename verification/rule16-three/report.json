@@ -1,0 +1,29 @@
+{
+  "phase": "rule16-three",
+  "commands": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "src",
+        "tests",
+        "check_project.py",
+        "harness"
+      ],
+      "exit": 1
+    }
+  ],
+  "status": "FAIL",
+  "scope": "Local engineering checks; no L3 certification or global novelty claim."
+}
