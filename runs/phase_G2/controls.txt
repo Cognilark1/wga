@@ -1,0 +1,122 @@
+{"site": "binding.anchor.authority", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.anchor.record_digest", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.anchor.timestamp_s", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.request", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.domain", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.witness_set", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.witness_hashes", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.resolver_refs", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.policy_digest", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.profile_digest", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.independence_k", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.witness_valid", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.settle_cost", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.costs_digest", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.witness_mint", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.witness_ttl", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.barrier_token", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.falsifier", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.parent_record_id", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.prev_hash", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.action_type", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.record_phase", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.outcome", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "origin.actual_origin", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "binding.completeness.detail", "statuses": {"B0 wga": "NOT_APPLICABLE", "B1 opa_bound_log": "NOT_APPLICABLE", "B2 aat_shape": "PASS"}}
+{"site": "binding.completeness.session_id", "statuses": {"B0 wga": "NOT_APPLICABLE", "B1 opa_bound_log": "NOT_APPLICABLE", "B2 aat_shape": "PASS"}}
+{"site": "binding.completeness.parent_record_id", "statuses": {"B0 wga": "NOT_APPLICABLE", "B1 opa_bound_log": "NOT_APPLICABLE", "B2 aat_shape": "PASS"}}
+{"site": "binding.completeness.prev_hash", "statuses": {"B0 wga": "NOT_APPLICABLE", "B1 opa_bound_log": "NOT_APPLICABLE", "B2 aat_shape": "PASS"}}
+{"site": "semantic.break_even_holds", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "semantic.decision", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "semantic.missing_witness", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "semantic.reason_code", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "PASS"}}
+{"site": "semantic.repair_choice", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "NOT_APPLICABLE"}}
+{"site": "semantic.repair_total_micro_usd", "statuses": {"B0 wga": "PASS", "B1 opa_bound_log": "PASS", "B2 aat_shape": "NOT_APPLICABLE"}}
+{
+  "coverage": {
+    "B0 wga": {
+      "shared_closure_binding": {
+        "covered": 23,
+        "total": 23,
+        "mutants_killed": 23
+      },
+      "control_origin_appraisal": {
+        "covered": 1,
+        "total": 1,
+        "mutants_killed": 1
+      },
+      "semantic_rederivation": {
+        "covered": 6,
+        "total": 6,
+        "mutants_killed": 6
+      }
+    },
+    "B1 opa_bound_log": {
+      "shared_closure_binding": {
+        "covered": 23,
+        "total": 23,
+        "mutants_killed": 23
+      },
+      "control_origin_appraisal": {
+        "covered": 1,
+        "total": 1,
+        "mutants_killed": 1
+      },
+      "semantic_rederivation": {
+        "covered": 6,
+        "total": 6,
+        "mutants_killed": 6
+      }
+    },
+    "B2 aat_shape": {
+      "shared_closure_binding": {
+        "covered": 27,
+        "total": 27,
+        "mutants_killed": 27
+      },
+      "control_origin_appraisal": {
+        "covered": 1,
+        "total": 1,
+        "mutants_killed": 1
+      },
+      "semantic_rederivation": {
+        "covered": 4,
+        "total": 4,
+        "mutants_killed": 4
+      }
+    }
+  },
+  "gate": "PASS",
+  "uncatchable_sites": [],
+  "G_spec_mismatch": true,
+  "tournament_rerun": false,
+  "discrimination": "FAIL/TIE",
+  "scope": "Binding controls pass authentication and earlier comparisons, then fail their binding comparison. Semantic controls pass complete binding. Mutation forces only one site to accept; no comparison is moved or fixed to kill a survivor.",
+  "catalog_sha256": "1339531944d4ed5355c2eadcf0f85b0245b1e886ea3e17b00e95a539cf7eb242",
+  "historical_single_control": [
+    {
+      "contestant": "B0 wga",
+      "first_failing_check": "semantic_rederivation",
+      "first_failing_field": "stored/derived decision field: break_even_holds",
+      "semantic_stage_reached": true,
+      "status": "PASS",
+      "verdict": "MISMATCH"
+    },
+    {
+      "contestant": "B1 opa_bound_log",
+      "first_failing_check": "semantic_rederivation",
+      "first_failing_field": "stored/derived decision field: break_even_holds",
+      "semantic_stage_reached": true,
+      "status": "PASS",
+      "verdict": "MISMATCH"
+    },
+    {
+      "contestant": "B2 aat_shape",
+      "first_failing_check": "semantic_rederivation",
+      "first_failing_field": "stored/derived decision field: break_even_holds",
+      "semantic_stage_reached": true,
+      "status": "PASS",
+      "verdict": "MISMATCH"
+    }
+  ]
+}

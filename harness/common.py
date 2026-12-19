@@ -130,13 +130,26 @@ def repack(record: dict[str, Any], sample: Fixture) -> dict[str, Any]:
     return {"record": signed, "anchor": anchor}
 
 
+def comparison_at(site: str, observed: Any, expected: Any, relation: str = "canonical") -> bool:
+    """Preserve comparison semantics; expose a per-site mutation seam."""
+    if relation == "canonical":
+        return canonical(observed) == canonical(expected)
+    if relation == "python":
+        return bool(observed == expected)
+    if relation == "identity":
+        return observed is expected
+    if relation == "distinct":
+        return bool(observed != expected)
+    raise ValueError("unknown comparison relation: " + site)
+
+
 def authenticate(packet: dict[str, Any], snapshot: dict[str, Any]) -> None:
     record, anchor = packet["record"], packet["anchor"]
     if shape_errors(record) or not valid_signature(record, snapshot["operator_pem"]):
         raise ValueError("record shape/signature")
-    if not valid_signature(anchor, snapshot["anchor_pem"]) or anchor["authority"] != snapshot["anchor_authority"]:
+    if not valid_signature(anchor, snapshot["anchor_pem"]) or not comparison_at("binding.anchor.authority", anchor["authority"], snapshot["anchor_authority"], "python"):
         raise ValueError("external anchor signature/authority")
-    if anchor["record_digest"] != digest(record) or anchor["timestamp_s"] != snapshot["action_at_s"]:
+    if not comparison_at("binding.anchor.record_digest", anchor["record_digest"], digest(record), "python") or not comparison_at("binding.anchor.timestamp_s", anchor["timestamp_s"], snapshot["action_at_s"], "python"):
         raise ValueError("external anchor binding/time")
 
 
@@ -155,13 +168,13 @@ def shared_binding(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str
         "witness_ttl": {k: v["expires_at_s"] for k, v in snapshot["evidence"].items()},
         "barrier_token": digest(snapshot["request"]), "falsifier": "MISMATCH_ON_REDERIVATION"}
     for key, value in checks.items():
-        if canonical(ext.get(key)) != canonical(value):
+        if not comparison_at("binding." + key, ext.get(key), value):
             raise ValueError("evidence/snapshot binding: " + key)
-    if record["parent_record_id"] is not None or record["prev_hash"] is not None:
+    if not comparison_at("binding.parent_record_id", record["parent_record_id"], None, "identity") or not comparison_at("binding.prev_hash", record["prev_hash"], None, "identity"):
         raise ValueError("standalone fixture parent differs")
-    if record["action_type"] != "decision" or record["record_phase"] != "pre_execution":
+    if not comparison_at("binding.action_type", record["action_type"], "decision", "python") or not comparison_at("binding.record_phase", record["record_phase"], "pre_execution", "python"):
         raise ValueError("action/phase differs")
-    if record["outcome"] != {"ADMIT": "success", "DEFER": "escalated", "DENY": "denied"}.get(ext["decision"]):
+    if not comparison_at("binding.outcome", record["outcome"], {"ADMIT": "success", "DEFER": "escalated", "DENY": "denied"}.get(ext["decision"]), "python"):
         raise ValueError("outcome differs from enforcement decision")
     return appraisal
 
@@ -169,7 +182,7 @@ def shared_binding(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str
 def control_origin_appraisal(snapshot: dict[str, Any]) -> None:
     if "anchor_control" in snapshot:
         control = snapshot["anchor_control"]
-        if control["actual_origin"] == control["operator_origin"]:
+        if not comparison_at("origin.actual_origin", control["actual_origin"], control["operator_origin"], "distinct"):
             raise ValueError("anchor authority is under operator control")
 
 
@@ -196,7 +209,7 @@ def audit_record(packet: Any, snapshot: Any,
         expected = replay(snapshot, appraisal)
         ext = packet["record"]["action_detail"]["wga_ext"]
         for key in sorted(expected):
-            if key not in ext or canonical(ext[key]) != canonical(expected[key]):
+            if key not in ext or not comparison_at("semantic." + key, ext[key], expected[key]):
                 raise ValueError("stored/derived decision field: " + key)
         return {"verdict": "STALE" if appraisal["stale"] else "VERIFIED",
             "first_failing_check": None, "first_failing_field": None, "semantic_stage_reached": True}
