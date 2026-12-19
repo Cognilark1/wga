@@ -20,14 +20,15 @@ from wga.machine.decide import decide
 class SemanticTests(unittest.TestCase):
     @level("L0")
     def test_writeup_outcome_is_bound_to_recorded_semantic_metrics(self) -> None:
-        report = json.loads(Path("data/semantic_tournament.json").read_text(encoding="utf-8"))
+        report = json.loads(Path("data/attribution_phase_b.json").read_text(encoding="utf-8"))
         ledger = yaml.safe_load(Path("claims/claims.yaml").read_text(encoding="utf-8"))
         self.assertEqual(report["contribution_status"], "DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS")
         for name, score in report["scores"].items():
-            self.assertIn(str(score["median_ms"]) + " ms", ledger["C12"]["text"], name)
-            self.assertEqual(score["false_accept"], 0)
-            self.assertEqual(score["positive_admits"], 540)
-        self.assertIn("documented extension to OPA-bound logs", ledger["C10"]["text"])
+            self.assertEqual(score["false_accept_semantic"], 0)
+            self.assertEqual(score["original_verified"], 540)
+            self.assertEqual(score["effective_n_semantic"], 360)
+            self.assertIn("360", ledger["C10"]["text"])
+        self.assertIn("FAIL/TIE", ledger["C10"]["text"])
 
     @level("L1")
     def test_resigned_attacks_pass_authentication_before_replay(self) -> None:

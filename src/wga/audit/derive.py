@@ -5,23 +5,16 @@ import json
 from pathlib import Path
 from typing import Any
 
-from harness.common import closure, decision_input
+from harness.common import audit_record, decision_input
 from wga.machine.decide import decide
-from wga.witness.hash import canonical
 
 
 def derive(packet: Any, snapshot: Any) -> str:
-    try:
-        if not isinstance(packet, dict) or not isinstance(snapshot, dict):
-            return "MISMATCH"
-        appraisal = closure(packet, snapshot)
-        expected = decide(decision_input(snapshot, appraisal))
-        ext = packet["record"]["action_detail"]["wga_ext"]
-        if any(k not in ext or canonical(ext[k]) != canonical(v) for k, v in expected.items()):
-            return "MISMATCH"
-        return "STALE" if appraisal["stale"] else "VERIFIED"
-    except (ValueError, KeyError, TypeError, OverflowError, AttributeError, IndexError, RecursionError):
-        return "MISMATCH"
+    return str(audit_report(packet, snapshot)["verdict"])
+
+
+def audit_report(packet: Any, snapshot: Any) -> dict[str, Any]:
+    return audit_record(packet, snapshot, lambda snap, appraisal: decide(decision_input(snap, appraisal)))
 
 
 def load(raw: bytes) -> Any:

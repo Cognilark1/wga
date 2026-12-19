@@ -1,0 +1,32 @@
+{
+  "epoch": "O",
+  "status": "COMPLETED",
+  "runtime_commit": "b4c1164369074f2a4984a687fa94e938c63cb444",
+  "runtime_code_clean_before_launch": true,
+  "frozen_publication_commit": "209d537e241e335cbd050d83d18e01a063500392",
+  "parent_of_frozen_commit": "0e627481d8b57772acdea038237039d9ea638a51",
+  "comparison_logic_unchanged": false,
+  "post_hoc_original": true,
+  "frozen_files_untouched": true,
+  "reproduced_0_of_360": true,
+  "source_sha256": "4f04eb45451e32a2d3e660ab1c26b28422bae42c717f37f36366bfaa4089b74a",
+  "validated_site_logic_pins_sha256": "b6157d6ca4a7df9eace15aea1f61293dab4cef0624378ccb6e7e3036bd154743",
+  "report_before_metadata_sha256": "cd4721a029202ff9af0d78b21e4c38284c0a440c58650b98b50c9d5446dbcad3",
+  "runtime_sources_unchanged_through_completion": true,
+  "command_exit": 1,
+  "repeated_sha256": "80b65cd13ddbedba3cb1e804d0f57b6375d96ddc059b742c7614b201e64a8965",
+  "attribution_sha256": "a4ebcb81b02e5da7f938471fc07a525cc417fa9544842629f93090fc9dcf50e9",
+  "preserved_metrics_untouched": true,
+  "earlier_rejections": {
+    "B0 wga": 180,
+    "B1 opa_bound_log": 180,
+    "B2 aat_shape": 180
+  },
+  "original_controls_pass": true,
+  "failing_categories": [],
+  "discrimination": "FAIL/TIE",
+  "latency_verdict": "latency limb unstable",
+  "independent_trials": false,
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN"
+}

@@ -1,0 +1,79 @@
+{
+  "tournament_commit": "209d537e241e335cbd050d83d18e01a063500392",
+  "tournament_commit_role": "first publication commit inferred from Git, not recorded runtime commit",
+  "tournament_source_sha256": "4f04eb45451e32a2d3e660ab1c26b28422bae42c717f37f36366bfaa4089b74a",
+  "runtime_commit": null,
+  "runtime_provenance": "unrecorded",
+  "validation_base_commit": "fe4248758a6d40f2d3130aa1ab225f67840bdbfb",
+  "comparison_logic_unchanged": false,
+  "presence_guard_unchanged": "B0, B1 and B2 already rejected absent decision fields at the publication epoch, including expected None.",
+  "method": "function-source hash plus hunk classification",
+  "post_hoc": true,
+  "frozen_result_reproduced_with_validated_logic": false,
+  "tournament_rerun": false,
+  "limitation": "Validation is post-hoc; frozen results were not reproduced with validated logic. Function pins are source evidence, not runtime attestation or a transitive dependency proof.",
+  "catalog_sha256": "1339531944d4ed5355c2eadcf0f85b0245b1e886ea3e17b00e95a539cf7eb242",
+  "hunks": 5,
+  "epoch_o_runtime_commit": "b4c1164369074f2a4984a687fa94e938c63cb444",
+  "epoch_o_reproduced_0_of_360": true,
+  "epoch_o_provenance": "data/epoch_o_provenance.json",
+  "sites_in_changed_functions": [
+    "binding.anchor.authority",
+    "binding.anchor.record_digest",
+    "binding.anchor.timestamp_s",
+    "binding.request",
+    "binding.domain",
+    "binding.witness_set",
+    "binding.witness_hashes",
+    "binding.resolver_refs",
+    "binding.policy_digest",
+    "binding.profile_digest",
+    "binding.independence_k",
+    "binding.witness_valid",
+    "binding.settle_cost",
+    "binding.costs_digest",
+    "binding.witness_mint",
+    "binding.witness_ttl",
+    "binding.barrier_token",
+    "binding.falsifier",
+    "binding.parent_record_id",
+    "binding.prev_hash",
+    "binding.action_type",
+    "binding.record_phase",
+    "binding.outcome",
+    "origin.actual_origin",
+    "binding.completeness.detail",
+    "binding.completeness.session_id",
+    "binding.completeness.parent_record_id",
+    "binding.completeness.prev_hash",
+    "semantic.break_even_holds",
+    "semantic.decision",
+    "semantic.missing_witness",
+    "semantic.reason_code",
+    "semantic.repair_choice",
+    "semantic.repair_total_micro_usd"
+  ],
+  "demonstrated_behavior_change_details": [
+    {
+      "sites": [
+        "origin.actual_origin",
+        "binding.*"
+      ],
+      "effect": "Origin versus binding first-rejection ordering for multi-fault packets changed."
+    },
+    {
+      "sites": [
+        "binding.completeness.*",
+        "origin.actual_origin"
+      ],
+      "contestants": [
+        "B2 aat_shape"
+      ],
+      "effect": "Completeness binding now precedes origin; originally closure checked origin first."
+    }
+  ],
+  "demonstrated_behavior_changes": 2,
+  "hunks_logic": 3,
+  "hunks_additive": 2,
+  "site_list_granularity": "enclosing-function source changes, not field-level behavioral changes"
+}

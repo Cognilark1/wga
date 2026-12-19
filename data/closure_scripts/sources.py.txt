@@ -1,0 +1,15 @@
+import json
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path.cwd()))
+from harness.epoch_context import evidence_sources, repetition_pins, save
+from harness.epoch_o import PROVENANCE
+p=json.loads(Path(PROVENANCE).read_bytes()); sources=evidence_sources(Path.cwd())
+assert p['frozen_vector_source_sha256']==sources['frozen_vector_source']['sha256']
+assert p['attribution_source_sha256']==sources['attribution_source']['sha256']
+p.pop('frozen_vector_source_sha256'); p.pop('attribution_source_sha256'); p.update(sources)
+pins=repetition_pins(Path.cwd()); save(Path.cwd(),'data/repetition_pins_epoch_o.json',pins)
+import hashlib
+p['repetition_pins_sha256']=hashlib.sha256(Path(p['repetition_pins_path']).read_bytes()).hexdigest()
+save(Path.cwd(),PROVENANCE,p)
+print(json.dumps(sources,indent=2)); print(pins['record_count_explanation'])

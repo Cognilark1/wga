@@ -1,0 +1,2 @@
+harness\control_sites.py:86: error: Need type annotation for "rows" (hint: "rows: list[<type>] = ...")  [var-annotated]
+Found 1 error in 1 file (checked 59 source files)

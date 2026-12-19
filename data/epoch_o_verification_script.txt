@@ -1,0 +1,58 @@
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+from harness.epoch_o import validate_provenance
+from harness.instrumentation_link import validate
+from harness.phase_check import frozen_changes
+from wga.docs_gate import metric_lineage, page_claim_reports
+
+root = Path.cwd()
+def load(name):
+    return json.loads((root / name).read_bytes())
+provenance = load('data/epoch_o_provenance.json')
+repeated = load('data/semantic_repeat_epoch_o.json')
+manifest = load('data/frozen_evidence_phase_a.json')
+link = load('data/instrumentation_link.json')
+errors = validate_provenance(root) + validate(root) + metric_lineage(root) + page_claim_reports(root)
+changed = frozen_changes(root)
+diff = subprocess.check_output(['git', 'diff', '--stat', provenance['runtime_commit'], '--', *manifest, *provenance['preserved_metrics']], cwd=root).decode()
+assert not errors and not changed and not diff, (errors, changed, diff)
+assert provenance['reproduced_0_of_360'] and provenance['command_exit'] == 1
+assert provenance['runtime_sources_unchanged_through_completion'] and provenance['preserved_metrics_untouched']
+assert link['post_hoc'] and link['runtime_commit'] is None and link['comparison_logic_unchanged'] is False
+assert repeated['discrimination'] == 'FAIL/TIE' and repeated['latency_verdict'] == 'latency limb unstable'
+assert set(repeated['comparisons'].values()) == {'TIE'}
+for repetition in repeated['repetitions']:
+    for score in repetition['scores'].values():
+        assert score['effective_n_semantic'] == 360 and score['submitted_injections'] == 540
+        assert score['false_accept_semantic'] == 0 and score['false_accept'] == 0
+        assert score['original_verified'] == 540 and score['positive_admits'] == 540
+historical = load('data/final_gate_phase_f.json')
+assert historical['commands'][-1]['exit'] == 1 and historical['research_gate'] == 'FAIL'
+assert historical['X9'] == historical['L3'] == provenance['X9'] == provenance['L3'] == 'NOT_RUN'
+checks = load('runs/phase_R_checks/checks.json')
+assert checks['engineering_status'] == 'PASS' and all(c['exit'] == 0 for c in checks['commands'])
+novelty = load('data/novelty_phase_s.json')
+assert novelty['status'] == 'PASS' and novelty['unknown_bits'] == 0 and novelty['targets'] == 19
+assert load('data/xseries_phase_s.json')['X9']['status'] == 'NOT_RUN'
+raw_log = root / 'runs/phase_O/tournament.txt'
+assert 'discrimination: FAIL (all comparisons TIE;' in raw_log.read_text(encoding='utf-8')
+result = {'frozen_files_checked': len(manifest), 'frozen_changes': changed,
+    'git_diff_stat_frozen_and_preserved_metrics': diff,
+    'runtime_commit': provenance['runtime_commit'], 'reproduced_0_of_360': provenance['reproduced_0_of_360'],
+    'recorded_tournament_exit': provenance['command_exit'], 'epoch_o_run_count': 1, 'repeat': repeated['repeat'],
+    'raw_tournament_output_sha256': hashlib.sha256(raw_log.read_bytes()).hexdigest(),
+    'effective_n_semantic': 360, 'earlier_rejections': 180, 'submitted': 540,
+    'discrimination': repeated['discrimination'], 'latency_verdict': repeated['latency_verdict'],
+    'post_hoc_original': link['post_hoc'], 'original_runtime_commit': link['runtime_commit'],
+    'comparison_logic_unchanged': link['comparison_logic_unchanged'],
+    'sites_in_changed_functions': len(link['sites_in_changed_functions']),
+    'demonstrated_behavior_changes': link['demonstrated_behavior_changes'],
+    'X9': provenance['X9'], 'L3': provenance['L3'], 'engineering_checks': checks['commands'],
+    'scope': 'One epoch-O run at a recorded clean runtime commit; five repetitions reuse frozen vectors. Original evidence and failed discrimination gate remain intact.'}
+path = root / 'data/final_epoch_o_phase_s.json'
+if path.exists():
+    raise ValueError('final epoch-O proof already recorded')
+path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
+print(json.dumps(result, indent=2))

@@ -1,0 +1,36 @@
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()))
+from harness.final_link_check import verify
+from harness.epoch_context import validate_context
+from harness.page_budget import report
+from wga.docs_gate import metric_lineage
+root=Path.cwd()
+proof=verify(root)
+assert validate_context(root)==[] and metric_lineage(root)==[]
+p=json.loads(Path('data/epoch_o_provenance.json').read_bytes())
+proof['sources']={key:p[key] for key in ('frozen_vector_source','attribution_source','frozen_manifest')}
+proof['preserved_metric_hashes']={name:hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in p['preserved_metrics']}
+assert proof['preserved_metric_hashes']==p['preserved_metrics']
+protected=['data/semantic_repeat_epoch_o.json','data/attribution_epoch_o.json','data/semantic_metrics_epoch_o.json',*p['preserved_metrics']]
+proof['git_diff_stat_recorded_o_and_metrics']=subprocess.check_output(['git','diff','--stat','4994419','--',*protected],cwd=root).decode().strip()
+assert not proof['git_diff_stat_recorded_o_and_metrics']
+proof['comparison_source_diff']=subprocess.check_output(['git','diff','--stat','4994419','--','harness/common.py','harness/aat.py','src/wga/audit/derive.py','harness/b1.py','harness/b2.py'],cwd=root).decode().strip()
+assert not proof['comparison_source_diff']
+budget=report(root); current=json.loads(Path('data/page_claim_report_closure.json').read_bytes())
+proof['current_report_path']='data/page_claim_report_closure.json'
+proof['root_and_copy_sha256']={'root':hashlib.sha256(Path('WRITEUP.md').read_bytes()).hexdigest(),'copy':hashlib.sha256(Path(current['source_path']).read_bytes()).hexdigest()}
+assert len(set(proof['root_and_copy_sha256'].values()))==1
+proof['per_page']=budget['per_page']; proof['current_density_flags']=current['density_flags']; assert not current['density_flags']
+proof['historical_density_notes']=current['historical_density_notes']
+proof['claim_accounting']={key:budget[key] for key in ('claim_bodies_preserved','claim_bodies_exactly_preserved','presentation_only_revisions','claims_changed_or_lost','claim_bodies_accounted_for','unauthorized_or_lost_claims')}
+overlay=json.loads(Path('data/metric_lineage_epoch_o.json').read_bytes())
+proof['metric_states']={key:value['state'] for key,value in overlay['artifacts'].items()}
+proof['command_exit']=p['command_exit']; proof['exit_expected']=p['exit_expected']; assert p['command_exit']==p['exit_expected']==1
+proof['checks']=json.loads(Path('runs/closure_checks_corrected/checks.json').read_bytes()); assert proof['checks']['engineering_status']=='PASS'
+proof['scope']='Closure verification: frozen and epoch-O raw files unchanged; no tournament rerun. Four-page render, source-copy equality and density resolved. Raw numbers remain pinned; display-only rounding is separate from content revisions.'
+Path('data/closure_verification.json').write_text(json.dumps(proof,indent=2)+'\n',encoding='utf-8',newline='\n')
+print(json.dumps(proof,indent=2))

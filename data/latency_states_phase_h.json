@@ -1,0 +1,186 @@
+{
+  "per_repetition": [
+    {
+      "repetition": 1,
+      "state": "fast",
+      "median_ms": {
+        "B0 wga": 3.64375,
+        "B1 opa_bound_log": 7.274900000000001,
+        "B2 aat_shape": 4.6158
+      },
+      "adjacent_ratios": {},
+      "B1/B0": 1.9965420240137224,
+      "B2/B0": 1.2667718696397943
+    },
+    {
+      "repetition": 2,
+      "state": "fast",
+      "median_ms": {
+        "B0 wga": 3.689,
+        "B1 opa_bound_log": 7.3109,
+        "B2 aat_shape": 4.74475
+      },
+      "adjacent_ratios": {
+        "B0 wga": 1.012418524871355,
+        "B1 opa_bound_log": 1.0049485216291631,
+        "B2 aat_shape": 1.0279366523679534
+      },
+      "B1/B0": 1.9818107888316616,
+      "B2/B0": 1.2861886690159934
+    },
+    {
+      "repetition": 3,
+      "state": "fast",
+      "median_ms": {
+        "B0 wga": 3.69475,
+        "B1 opa_bound_log": 7.69985,
+        "B2 aat_shape": 4.6951
+      },
+      "adjacent_ratios": {
+        "B0 wga": 1.0015586879913256,
+        "B1 opa_bound_log": 1.0532013842344992,
+        "B2 aat_shape": 0.9895358027293325
+      },
+      "B1/B0": 2.0839975641112387,
+      "B2/B0": 1.270749035794032
+    },
+    {
+      "repetition": 4,
+      "state": "slow",
+      "median_ms": {
+        "B0 wga": 10.4489,
+        "B1 opa_bound_log": 15.6848,
+        "B2 aat_shape": 13.7149
+      },
+      "adjacent_ratios": {
+        "B0 wga": 2.8280397861830977,
+        "B1 opa_bound_log": 2.0370266953252334,
+        "B2 aat_shape": 2.9211092415497006
+      },
+      "B1/B0": 1.5010958091282336,
+      "B2/B0": 1.3125687871450584
+    },
+    {
+      "repetition": 5,
+      "state": "slow",
+      "median_ms": {
+        "B0 wga": 10.24535,
+        "B1 opa_bound_log": 15.027999999999999,
+        "B2 aat_shape": 13.167300000000001
+      },
+      "adjacent_ratios": {
+        "B0 wga": 0.9805194805194806,
+        "B1 opa_bound_log": 0.958125063755993,
+        "B2 aat_shape": 0.960072621747151
+      },
+      "B1/B0": 1.466811773145866,
+      "B2/B0": 1.2851976750428245
+    }
+  ],
+  "steps": [
+    {
+      "from": 3,
+      "to": 4,
+      "adjacent_ratios": {
+        "B0 wga": 2.8280397861830977,
+        "B1 opa_bound_log": 2.0370266953252334,
+        "B2 aat_shape": 2.9211092415497006
+      }
+    }
+  ],
+  "primary_by_state": {
+    "fast": {
+      "repetitions": [
+        1,
+        2,
+        3
+      ],
+      "B1/B0": [
+        1.9965420240137224,
+        1.9818107888316616,
+        2.0839975641112387
+      ],
+      "min": 1.9818107888316616,
+      "median": 1.9965420240137224,
+      "max": 2.0839975641112387
+    },
+    "slow": {
+      "repetitions": [
+        4,
+        5
+      ],
+      "B1/B0": [
+        1.5010958091282336,
+        1.466811773145866
+      ],
+      "min": 1.466811773145866,
+      "median": 1.4839537911370497,
+      "max": 1.5010958091282336
+    }
+  },
+  "secondary_across_states": {
+    "B0/B1": {
+      "crosses_2": false,
+      "limb": "stable inside 2x",
+      "max": 0.681750731966995,
+      "median": 0.5045890382853,
+      "min": 0.47984701000668845,
+      "values": [
+        0.5008659912851036,
+        0.5045890382853,
+        0.47984701000668845,
+        0.6661799959196165,
+        0.681750731966995
+      ]
+    },
+    "B0/B2": {
+      "crosses_2": false,
+      "limb": "stable inside 2x",
+      "max": 0.7894081199358723,
+      "median": 0.7780904209670927,
+      "min": 0.7618648331376824,
+      "values": [
+        0.7894081199358723,
+        0.7774909110069024,
+        0.7869374454218228,
+        0.7618648331376824,
+        0.7780904209670927
+      ]
+    },
+    "B1/B0": {
+      "crosses_2": true,
+      "limb": "latency limb unstable",
+      "max": 2.0839975641112387,
+      "median": 1.9818107888316616,
+      "min": 1.466811773145866,
+      "values": [
+        1.9965420240137224,
+        1.9818107888316616,
+        2.0839975641112387,
+        1.5010958091282336,
+        1.466811773145866
+      ]
+    },
+    "B2/B0": {
+      "crosses_2": false,
+      "limb": "stable inside 2x",
+      "max": 1.3125687871450584,
+      "median": 1.2851976750428245,
+      "min": 1.2667718696397943,
+      "values": [
+        1.2667718696397943,
+        1.2861886690159934,
+        1.270749035794032,
+        1.3125687871450584,
+        1.2851976750428245
+      ]
+    }
+  },
+  "latency_verdict": "latency limb unstable",
+  "state_verdict": "ratio \u22482.0 in fast state, \u22481.48 in slow state; verdict depends on machine state, not contestant",
+  "scope": "Strict adjacent ratio >1.5 in all three contestants; descriptive common regime labels, not telemetry proof of the hardware cause. No cross-state averaging or latency winner.",
+  "source": {
+    "path": "data/semantic_repeat_phase_f.json",
+    "sha256": "0b2f8b3823528b123cd3e1042296a75c97874e8e4a4d50d9e2227b899a9b79c8"
+  }
+}

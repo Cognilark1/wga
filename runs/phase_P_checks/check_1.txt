@@ -1,0 +1,2 @@
+harness\instrumentation_link.py:103: error: Argument 1 to "len" has incompatible type "int | list[dict[str, Sequence[str]]] | list[Any] | str | None"; expected "Sized"  [arg-type]
+Found 1 error in 1 file (checked 73 source files)

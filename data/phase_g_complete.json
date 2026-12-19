@@ -1,0 +1,22 @@
+{
+  "frozen_files": 86,
+  "frozen_changes": [],
+  "effective_n_semantic": {
+    "B0 wga": 360,
+    "B1 opa_bound_log": 360,
+    "B2 aat_shape": 360
+  },
+  "earlier_rejections": {
+    "B0 wga": 180,
+    "B1 opa_bound_log": 180,
+    "B2 aat_shape": 180
+  },
+  "G_spec_mismatch": true,
+  "control_gate": "PASS",
+  "tournament_rerun": false,
+  "discrimination": "FAIL/TIE",
+  "recorded_discrimination_exit": 1,
+  "latency_verdict": "latency limb unstable",
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN"
+}

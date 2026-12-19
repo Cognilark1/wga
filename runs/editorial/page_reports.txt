@@ -1,0 +1,110 @@
+{
+  "writeup_source_sha256": "46df5bbcbf41cdf1b0ab27dd1c554ede11937ce4ae8ee44c068fad4c48f37346",
+  "current_content_sha256": "63473fd8d61f8ee7274feb5f272eb3ccb1262a3a4038ada1b88c3ed7320e2d58",
+  "historical_density_notes": [
+    {
+      "epoch": "M",
+      "page": 4,
+      "source_word_count": 392,
+      "risk": "readability density exceeds 350 source words; table markup is included; content was not re-cut"
+    },
+    {
+      "epoch": "O",
+      "page": 4,
+      "source_word_count": 406,
+      "risk": "readability density exceeds 350 source words; table markup is included; content was not re-cut"
+    }
+  ],
+  "current_density_flags": [
+    {
+      "page": 4,
+      "source_word_count": 368,
+      "risk": "readability density exceeds 350 source words; table markup is included; content was not re-cut"
+    }
+  ],
+  "per_page": [
+    {
+      "page": 1,
+      "title": "1. The acceptance inversion",
+      "claim_ids": [
+        "F01",
+        "F03",
+        "C10",
+        "C01"
+      ],
+      "claim_count": 4,
+      "table_only_claims": [],
+      "source_word_count": 193
+    },
+    {
+      "page": 2,
+      "title": "2. Records and appraisal",
+      "claim_ids": [
+        "C03",
+        "C04",
+        "C19",
+        "C22"
+      ],
+      "claim_count": 4,
+      "table_only_claims": [],
+      "source_word_count": 190
+    },
+    {
+      "page": 3,
+      "title": "3. Repair and comparison",
+      "claim_ids": [
+        "C20",
+        "C21",
+        "C14",
+        "C02",
+        "C05",
+        "C06"
+      ],
+      "claim_count": 6,
+      "table_only_claims": [
+        "C21"
+      ],
+      "source_word_count": 315
+    },
+    {
+      "page": 4,
+      "title": "4. Bounded results and falsifiers",
+      "claim_ids": [
+        "C11",
+        "C12",
+        "C09",
+        "C07",
+        "C17"
+      ],
+      "claim_count": 5,
+      "table_only_claims": [
+        "C11"
+      ],
+      "source_word_count": 368
+    }
+  ],
+  "claims_changed_or_lost": [
+    {
+      "claim_id": "C03",
+      "status": "AUTHORIZED_REVISION",
+      "reason": "Move the single-control/schema scope sentence to record-level explanation on page 2."
+    },
+    {
+      "claim_id": "C04",
+      "status": "AUTHORIZED_REVISION",
+      "reason": "Move record-level attribution explanation beside freshness on page 2."
+    },
+    {
+      "claim_id": "C12",
+      "status": "AUTHORIZED_REVISION",
+      "reason": "Replace same-instrument reproduction language with two recorded epochs and revised-instrument re-derivation; retain a prose control-coverage fallback."
+    },
+    {
+      "claim_id": "C17",
+      "status": "AUTHORIZED_REVISION",
+      "reason": "Remove repeated endpoint/bound wording while retaining all measured interval endpoints and equivalence limitations."
+    }
+  ],
+  "actual_page_count": 4,
+  "content_re_cut": true
+}

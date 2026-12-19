@@ -1,0 +1,5 @@
+def control_origin_appraisal(snapshot: dict[str, Any]) -> None:
+    if "anchor_control" in snapshot:
+        control = snapshot["anchor_control"]
+        if not comparison_at("origin.actual_origin", control["actual_origin"], control["operator_origin"], "distinct"):
+            raise ValueError("anchor authority is under operator control")

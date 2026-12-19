@@ -1,0 +1,11 @@
+def comparison_at(site: str, observed: Any, expected: Any, relation: str = "canonical") -> bool:
+    """Preserve comparison semantics; expose a per-site mutation seam."""
+    if relation == "canonical":
+        return canonical(observed) == canonical(expected)
+    if relation == "python":
+        return bool(observed == expected)
+    if relation == "identity":
+        return observed is expected
+    if relation == "distinct":
+        return bool(observed != expected)
+    raise ValueError("unknown comparison relation: " + site)

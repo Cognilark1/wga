@@ -1,0 +1,26 @@
+{
+  "G_spec_mismatch": true,
+  "spec_mismatch": true,
+  "assumed": "six semantic fields",
+  "actual": "B0 wga: binding stage 23 sites; semantic stage 6 decision sites; B1 opa_bound_log: binding stage 23 sites; semantic stage 6 decision sites; B2 aat_shape: binding stage 27 sites; semantic stage 4 decision sites",
+  "corrected_denominators": {
+    "B0 wga": {
+      "shared_closure_binding": 23,
+      "control_origin_appraisal": 1,
+      "semantic_rederivation": 6
+    },
+    "B1 opa_bound_log": {
+      "shared_closure_binding": 23,
+      "control_origin_appraisal": 1,
+      "semantic_rederivation": 6
+    },
+    "B2 aat_shape": {
+      "shared_closure_binding": 27,
+      "control_origin_appraisal": 1,
+      "semantic_rederivation": 4
+    }
+  },
+  "resolution": "architecture kept; controls built on real sites",
+  "re_run_required": false,
+  "binding_granularity": "The five named bindings are five separate comparisons, not one composite digest; profile and policy are individually digested objects."
+}
