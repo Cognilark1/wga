@@ -1,5 +1,8 @@
 # Bounded tournament contract
 
+<!-- claim:C14 -->
+Admission, denial and deferral rates have an explicit record denominator and contestant capabilities. Binary B2 has no comparable deferral rate and no cost model: both its median USD and known-subset USD median are null with reason no_cost_model. Native fixture rates and the all-ADMIT semantic controls are reported separately.
+
 <!-- claim:C13 -->
 The semantic suite preserves valid operator signatures and renewed completeness statements. Offered repair paths are replayed by B0 and pinned OPA B1; the minimum known settlement plus rework cost is selected, with lexicographic path identity breaking equal-price ties. Unknown repair economics produces DENY.
 

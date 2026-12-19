@@ -22,6 +22,9 @@ Historical decision validity and current freshness are distinct. Later evidence 
 
 # 3. Repair and comparison
 
+<!-- claim:C14 -->
+Admission, denial and deferral rates have an explicit record denominator and contestant capabilities. Binary B2 has no comparable deferral rate and no cost model: both its median USD and known-subset USD median are null with reason no_cost_model. Native fixture rates and the all-ADMIT semantic controls are reported separately.
+
 <!-- claim:C02 -->
 Unknown repair prices produce DENY. DEFER requires named unmet evidence and comparable known expected repair cost strictly below both expected admission cost and expected denial cost; equality does not establish dominance.
 

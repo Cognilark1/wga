@@ -9,6 +9,7 @@ from typing import Any
 from harness.aat import attach_completeness, verify_completeness
 from harness.common import MINIMA, Barrier, Fixture, authenticate, closure, fixture, make_packet, repack
 from harness.schema import shape_errors
+from harness.metrics import project
 from wga.witness.hash import canonical, digest
 from wga.witness.resolver import appraise
 
@@ -168,10 +169,15 @@ def run(contestants: list[Any], compare: Any) -> dict[str, Any]:
                     "shared_closure_pass": sum(r["stages"]["shared_closure"] for r in selected),
                     "median_ms": statistics.median(r["ms"] for r in controls + selected)})
     comparisons = {name: compare(scores["B0 wga"], score) for name, score in scores.items() if name != "B0 wga"}
-    return {"scores": scores, "cells": cells, "comparisons": comparisons,
+    result = {"scores": scores, "cells": cells, "comparisons": comparisons,
         "contribution_status": demotion(scores), "seeds": list(SEEDS), "per_category_per_seed": 30,
         "raw": raw, "vectors": vectors,
         "scope": "Operator-key attacker; honest signed synthetic registration; pinned resolver/cost snapshots. No production or L3 claim.",
         "latency_definition": "W8 per-record audit replay, includes shared closure, excludes fixture minting/signing/barrier. Not the previous W1-W4+W8 median.",
         "snapshot_rule": "Identical snapshot per contestant per vector; S3/S5/S6 independently pin new resolutions/costs before post-attack appraisal.",
         "warning": "Shared strong baselines retain origin/cost/completeness replay; no checks removed to manufacture discrimination."}
+    metric_report = project(result)
+    result["scores"] = metric_report["scores"]
+    result["warning_rows"] = metric_report["warning_rows"]
+    result["rate_scope"] = metric_report["rate_scope"]
+    return result

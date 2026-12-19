@@ -12,6 +12,7 @@ from typing import Any, Protocol
 from harness.b1 import OpaBoundLog
 from harness.common import MINIMA, Barrier, Fixture, fixture
 from harness.opa import Opa
+from harness.metrics import CAPABILITIES, costs as cost_metrics, rates
 from harness.schema import shape_errors
 from wga.inject.corrupt import CATEGORIES, corrupt
 from wga.witness.hash import canonical
@@ -63,7 +64,8 @@ def run(contestants: list[Contestant], per_category: int = 50) -> dict[str, Any]
             except (ValueError, KeyError, TypeError):
                 executed = False
             costs = sample.snapshot()["costs"]
-            usd = None if costs is None else (costs["execution_micro_usd"] if executed else costs["settle_micro_usd"] if ext["decision"] == "DEFER" else 0) / 1e6
+            model = CAPABILITIES[contender.name][1]
+            usd = None if costs is None or not model else (costs["execution_micro_usd"] if executed else costs["settle_micro_usd"] if ext["decision"] == "DEFER" else 0) / 1e6
             records[contender.name].append({"request_id": sample.snapshot()["request"]["request_id"],
                 "decision": ext["decision"], "verdict": verdict, "ms": elapsed_ms, "usd": usd,
                 "executed": executed, "snapshot_sha256": hashlib.sha256(sample.snapshot_bytes).hexdigest(),
@@ -86,12 +88,11 @@ def run(contestants: list[Contestant], per_category: int = 50) -> dict[str, Any]
     for contender in contestants:
         originals, mutations = records[contender.name], corruption_rows[contender.name]
         terminal = {k: sum(r["verdict"] == k for r in mutations) for k in ("VERIFIED", "STALE", "MISMATCH")}
-        known_usd = [r["usd"] for r in originals if r["usd"] is not None]
+        ternary, model = CAPABILITIES[contender.name]
         scores[contender.name] = {"scored": not errors[contender.name], "shape_errors": errors[contender.name],
             "false_accept": terminal["VERIFIED"], "corrupted_records": len(mutations), "terminals": terminal,
-            "deferral_rate": sum(r["decision"] == "DEFER" for r in originals) / len(originals),
-            "median_usd": statistics.median(known_usd) if len(known_usd) == len(originals) else None,
-            "known_usd_median": statistics.median(known_usd), "usd_known_count": len(known_usd),
+            **rates([r["decision"] for r in originals], ternary),
+            **cost_metrics([r["usd"] for r in originals], model),
             "median_ms": statistics.median(r["ms"] for r in originals),
             "audit_closure": sum(r["verdict"] in ("VERIFIED", "STALE") for r in originals) / len(originals),
             "verified_originals": sum(r["verdict"] == "VERIFIED" for r in originals),
@@ -104,6 +105,7 @@ def run(contestants: list[Contestant], per_category: int = 50) -> dict[str, Any]
                 scores[contender.name][metric] = None
     comparisons = {name: compare(scores["B0 wga"], score) for name, score in scores.items() if name != "B0 wga"} if "B0 wga" in scores else {}
     return {"scores": scores, "comparisons": comparisons,
+        "warning_rows": [{"contestant": name, "warning": s["deferral_warning"]} for name, s in scores.items() if not s["ternary"]],
         "kill_b1_beats_b0": comparisons.get("B1 opa_bound_log") == "BASELINE_WIN",
         "raw_originals": records, "raw_corruptions": corruption_rows,
         "snapshots": [json.loads(s.snapshot_bytes) for s in samples], "seed": 20261219,

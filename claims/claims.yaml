@@ -131,3 +131,12 @@ C13:
   test_id: tests.unit.test_semantic.SemanticTests.test_pinned_opa_selects_cheapest_repair_like_candidate
   level: L1
   source_status: LOCAL_TESTED
+C14:
+  text: 'Admission, denial and deferral rates have an explicit record denominator
+    and contestant capabilities. Binary B2 has no comparable deferral rate and no
+    cost model: both its median USD and known-subset USD median are null with reason
+    no_cost_model. Native fixture rates and the all-ADMIT semantic controls are reported
+    separately.'
+  test_id: tests.unit.test_metrics.MetricTests.test_frozen_projection_preserves_timings_and_records_capabilities
+  level: L0
+  source_status: LOCAL_TESTED

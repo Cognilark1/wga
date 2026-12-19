@@ -2767,3 +2767,227 @@ exit: 0
 ```
 
 The focused checks passed. The semantic discrimination diagnostic remains FAIL/TIE; this is not a full project or L3 PASS.
+
+## Rule21 exact metric projection and checks
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.metrics --input data/tournament.json --out data/tournament_rules21.json
+{
+  "scores": {
+    "B0 wga": {
+      "audit_closure": 1,
+      "corrupted_records": 450,
+      "deferral_rate": 0.6666666666666666,
+      "false_accept": 0,
+      "known_usd_median": 0.001,
+      "median_ms": 3.69705,
+      "median_usd": null,
+      "originals": 36,
+      "positive_admits": 6,
+      "scored": true,
+      "shape_errors": [],
+      "stale_originals": 6,
+      "terminals": {
+        "MISMATCH": 450,
+        "STALE": 0,
+        "VERIFIED": 0
+      },
+      "usd_known_count": 30,
+      "verified_originals": 30,
+      "admit_rate": 0.16666666666666666,
+      "deny_rate": 0.16666666666666666,
+      "observed_defer_fraction": 0.6666666666666666,
+      "ternary": true,
+      "rate_denominator": 36,
+      "deferral_warning": null,
+      "has_cost_model": true,
+      "usd_reason": "unknown_prices"
+    },
+    "B1 opa_bound_log": {
+      "audit_closure": 1,
+      "corrupted_records": 450,
+      "deferral_rate": 0.6666666666666666,
+      "false_accept": 0,
+      "known_usd_median": 0.001,
+      "median_ms": 25.84525,
+      "median_usd": null,
+      "originals": 36,
+      "positive_admits": 6,
+      "scored": true,
+      "shape_errors": [],
+      "stale_originals": 6,
+      "terminals": {
+        "MISMATCH": 450,
+        "STALE": 0,
+        "VERIFIED": 0
+      },
+      "usd_known_count": 30,
+      "verified_originals": 30,
+      "admit_rate": 0.16666666666666666,
+      "deny_rate": 0.16666666666666666,
+      "observed_defer_fraction": 0.6666666666666666,
+      "ternary": true,
+      "rate_denominator": 36,
+      "deferral_warning": null,
+      "has_cost_model": true,
+      "usd_reason": "unknown_prices"
+    },
+    "B2 aat_shape": {
+      "audit_closure": 1,
+      "corrupted_records": 450,
+      "deferral_rate": null,
+      "false_accept": 0,
+      "known_usd_median": null,
+      "median_ms": 4.89185,
+      "median_usd": null,
+      "originals": 36,
+      "positive_admits": 6,
+      "scored": true,
+      "shape_errors": [],
+      "stale_originals": 6,
+      "terminals": {
+        "MISMATCH": 450,
+        "STALE": 0,
+        "VERIFIED": 0
+      },
+      "usd_known_count": 0,
+      "verified_originals": 30,
+      "admit_rate": 0.16666666666666666,
+      "deny_rate": 0.8333333333333334,
+      "observed_defer_fraction": 0.0,
+      "ternary": false,
+      "rate_denominator": 36,
+      "deferral_warning": "not_ternary: structural zero; deferral_rate is not comparable",
+      "has_cost_model": false,
+      "usd_reason": "no_cost_model"
+    }
+  },
+  "comparisons": {
+    "B1 opa_bound_log": "TIE",
+    "B2 aat_shape": "TIE"
+  },
+  "projection_source_digest": "f6521cfcfa2b65ec39395b453e94b4ae96f9855093b79be6aaa50a9c89713a78",
+  "scope": "Corrected metrics projected from frozen raw data; no timing rerun.",
+  "warning_rows": [
+    {
+      "contestant": "B2 aat_shape",
+      "warning": "not_ternary: structural zero; deferral_rate is not comparable"
+    }
+  ]
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.metrics --input data/semantic_tournament.json --out data/semantic_metrics_rules21.json
+{
+  "scores": {
+    "B0 wga": {
+      "audit_closure": 1,
+      "corrupted_records": 540,
+      "false_accept": 0,
+      "median_ms": 2.06195,
+      "original_verified": 540,
+      "originals": 540,
+      "positive_admits": 540,
+      "scored": true,
+      "admit_rate": 1.0,
+      "deny_rate": 0.0,
+      "deferral_rate": 0.0,
+      "observed_defer_fraction": 0.0,
+      "ternary": true,
+      "rate_denominator": 540,
+      "deferral_warning": null,
+      "has_cost_model": true,
+      "median_usd": 0.0001,
+      "known_usd_median": 0.0001,
+      "usd_known_count": 540,
+      "usd_reason": "synthetic_scenario"
+    },
+    "B1 opa_bound_log": {
+      "audit_closure": 1,
+      "corrupted_records": 540,
+      "false_accept": 0,
+      "median_ms": 13.5471,
+      "original_verified": 540,
+      "originals": 540,
+      "positive_admits": 540,
+      "scored": true,
+      "admit_rate": 1.0,
+      "deny_rate": 0.0,
+      "deferral_rate": 0.0,
+      "observed_defer_fraction": 0.0,
+      "ternary": true,
+      "rate_denominator": 540,
+      "deferral_warning": null,
+      "has_cost_model": true,
+      "median_usd": 0.0001,
+      "known_usd_median": 0.0001,
+      "usd_known_count": 540,
+      "usd_reason": "synthetic_scenario"
+    },
+    "B2 aat_shape": {
+      "audit_closure": 1,
+      "corrupted_records": 540,
+      "false_accept": 0,
+      "median_ms": 2.6494,
+      "original_verified": 540,
+      "originals": 540,
+      "positive_admits": 540,
+      "scored": true,
+      "admit_rate": 1.0,
+      "deny_rate": 0.0,
+      "deferral_rate": null,
+      "observed_defer_fraction": 0.0,
+      "ternary": false,
+      "rate_denominator": 540,
+      "deferral_warning": "not_ternary: structural zero; deferral_rate is not comparable",
+      "has_cost_model": false,
+      "median_usd": null,
+      "known_usd_median": null,
+      "usd_known_count": 0,
+      "usd_reason": "no_cost_model"
+    }
+  },
+  "comparisons": {
+    "B1 opa_bound_log": "TIE",
+    "B2 aat_shape": "TIE"
+  },
+  "projection_source_digest": "9a2f3feb55657ef5844ca0e6beb148f6b6a69fae1c02eea7f04550a87f097f68",
+  "scope": "Corrected metrics projected from frozen raw data; no timing rerun.",
+  "rate_scope": "Original semantic ADMIT controls only; native traffic rates are in tournament_rules21.json.",
+  "warning_rows": [
+    {
+      "contestant": "B2 aat_shape",
+      "warning": "not_ternary: structural zero; deferral_rate is not comparable"
+    }
+  ]
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m unittest tests.unit.test_metrics -v
+test_binary_deferral_and_absent_cost_model_are_not_zero_cost (tests.unit.test_metrics.MetricTests.test_binary_deferral_and_absent_cost_model_are_not_zero_cost) ... ok
+test_frozen_projection_preserves_timings_and_records_capabilities (tests.unit.test_metrics.MetricTests.test_frozen_projection_preserves_timings_and_records_capabilities) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.038s
+
+OK
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m mypy src tests harness check_project.py
+Success: no issues found in 40 source files
+exit: 0
+```
+
+The metric corrections are projections, not reruns. Frozen tournament timings, counts and published raw records remain unchanged. B2 has no cost model and no comparable ternary deferral rate.
