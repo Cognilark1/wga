@@ -39,3 +39,5 @@ The original single break-even control remains in data/attribution_phase_b.json 
 | semantic.reason_code | semantic_rederivation | PASS / FAIL (caught=true) | PASS / FAIL (caught=true) | PASS / FAIL (caught=true) |
 | semantic.repair_choice | semantic_rederivation | PASS / FAIL (caught=true) | PASS / FAIL (caught=true) | NOT_APPLICABLE |
 | semantic.repair_total_micro_usd | semantic_rederivation | PASS / FAIL (caught=true) | PASS / FAIL (caught=true) | NOT_APPLICABLE |
+
+34 comparison sites, 92 site-contestant applications, all killed. The 92 applications are repeated uses of 34 sites across applicable contestants, not 92 independent sites. The controls validate current logic post-hoc; instrumentation_link.json records changed comparison ordering and unrecorded runtime provenance.

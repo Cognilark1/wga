@@ -119,12 +119,12 @@ C12:
   text: 'The auditor records the first rejecting check. S1/S3/S5/S6 reached semantic replay;
     S2 failed binding and S4 failed control-origin appraisal, giving 360 effective and 180 earlier
     rejections among 540 submitted per contestant. Code-derived control coverage is binding:
-    B0 23/23, B1 23/23, B2 27/27; decision replay: B0 6/6, B1 6/6, B2 4/4. Every applicable
-    site has an isolated control and a killed always-accept comparison mutant. The original
-    single control is retained as historical evidence; signature and schema guards are outside
-    this comparison-site denominator. Coverage validation is post-hoc: comparison logic changed
-    since the first publication commit, the runtime commit was not recorded, and frozen results
-    were not reproduced with validated logic.'
+    B0 23/23, B1 23/23, B2 27/27; decision replay: B0 6/6, B1 6/6, B2 4/4. There are 34 comparison
+    sites, 92 site-contestant applications, all killed by isolated always-accept controls. The
+    original single control is retained as historical evidence; signature and schema guards
+    are outside this comparison-site denominator. Coverage validation is post-hoc: comparison
+    logic changed since the first publication commit, the runtime commit was not recorded, and
+    frozen results were not reproduced with validated logic.'
   test_id: tests.unit.test_site_controls.SiteControlTests.test_claim_coverage_fractions_are_derived_from_real_sites
   level: L0
   source_status: LOCAL_TESTED

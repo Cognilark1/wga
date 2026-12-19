@@ -6,3 +6,5 @@
 *.toml text eol=lf
 verification/** -text
 data/sources/** -text
+data/site_logic_sources/*.txt text eol=lf
+data/instrumentation_diffs/*.txt text eol=lf

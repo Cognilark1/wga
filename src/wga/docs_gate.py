@@ -90,6 +90,13 @@ def metric_lineage(root: Path) -> list[str]:
     return failures
 
 
+def mutation_count_claims(text: str, name: str) -> list[str]:
+    prose = re.sub(r"(?ms)^(`{3,}|~{3,})[^\n]*\n.*?^\1[ \t]*$", "", text)
+    return [name + ": mutation count must name applications" for block in prose.split("\n\n")
+        if re.search(r"\b92\s*/\s*92\b|\b92\s+mutants\b", block)
+        and not re.search(r"\bapplications\b", block)]
+
+
 def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]:
     if ledger is None:
         ledger = yaml.safe_load((root / "claims/claims.yaml").read_text(encoding="utf-8"))
@@ -100,6 +107,8 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
     failures.extend(stale_result_claims((root / "RESULTS.md").read_text(encoding="utf-8")))
     failures.extend(results_digit_adjacency((root / "RESULTS.md").read_text(encoding="utf-8")))
     failures.extend(metric_lineage(root))
+    for document in [*root.glob("*.md"), *(root / "AUDIT_PACK").rglob("*.md")]:
+        failures.extend(mutation_count_claims(document.read_text(encoding="utf-8"), document.name))
     used = set()
     if "<!-- claim:C12 -->" in (root / "WRITEUP.md").read_text(encoding="utf-8"):
         from harness.instrumentation_link import validate
