@@ -2,11 +2,23 @@ import json
 import unittest
 from pathlib import Path
 
+import yaml
+
 from harness.control_sites import instrumentation
 from tests.tag import level
 
 
 class SiteControlTests(unittest.TestCase):
+    @level("L0")
+    def test_claim_coverage_fractions_are_derived_from_real_sites(self) -> None:
+        report = json.loads(Path("data/site_controls_phase_g2.json").read_bytes())
+        claims = yaml.safe_load(Path("claims/claims.yaml").read_text(encoding="utf-8"))
+        for name, stages in report["coverage"].items():
+            for stage in ("shared_closure_binding", "semantic_rederivation"):
+                value = stages[stage]
+                self.assertIn(f"{name.split()[0]} {value['covered']}/{value['total']}", claims["C12"]["text"])
+        self.assertIn("historical", claims["C12"]["text"])
+
     @level("L0")
     def test_each_real_site_has_a_control_and_mutation_sensitivity(self) -> None:
         catalog = json.loads(Path("data/control_sites.json").read_bytes())

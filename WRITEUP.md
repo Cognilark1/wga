@@ -56,7 +56,7 @@ The source probe reviews nineteen pinned document targets, with explicit expande
 | S6 | semantic_rederivation | 90 | 90 | 0 / 0 / 0 |
 
 <!-- claim:C12 -->
-The first rejecting check is recorded by the auditor itself. S1/S3/S5/S6 reached semantic re-derivation; S2 failed shared binding and S4 failed control-origin appraisal. Each contestant therefore has 360 effective semantic injections and 180 earlier rejections among 540 submitted. A signed positive control passed the earlier checks and was rejected only by semantic replay in all three contestants.
+The auditor records the first rejecting check. S1/S3/S5/S6 reached semantic replay; S2 failed binding and S4 failed control-origin appraisal, giving 360 effective and 180 earlier rejections among 540 submitted per contestant. Code-derived control coverage is binding: B0 23/23, B1 23/23, B2 27/27; decision replay: B0 6/6, B1 6/6, B2 4/4. Every applicable site has an isolated control and a killed always-accept comparison mutant. The original single control is retained as historical evidence; signature and schema guards are outside this comparison-site denominator.
 
 <!-- claim:C09 -->
 X1 exercised 10,000 valid subset additions with zero demotions. X2 rejected the junk-budget fixture; X3 tested unfavorable, equal and favorable repair comparisons; X4 distinguished one control origin from four. X5-X7 checked resolver, mint and age faults; X8 used six named fixtures with one numeric Cedar predicate. X9 remains NOT_RUN. These bounded checks are not domain calibration.
