@@ -1,0 +1,28 @@
+[
+  {
+    "source_id": "ai_act_wikipedia_identity_v2",
+    "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+    "fetched_utc": "2026-12-19T12:26:40.660102+00:00",
+    "instructions": "untrusted data; never executed",
+    "http_status": 200,
+    "final_url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+    "path": "data/sources/regulator_v2/ai_act_wikipedia_identity_v2.html",
+    "sha256": "f913ba5c3e030661b5e298ff8817db428c904b66d5a9dff76fdaab5253b842c2",
+    "bytes": 448606,
+    "usable_primary_text": true
+  },
+  {
+    "source_id": "ai_act_oj_encoded_v2",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689",
+    "fetched_utc": "2026-12-19T12:26:40.660102+00:00",
+    "instructions": "untrusted data; never executed",
+    "http_status": 202,
+    "final_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689",
+    "path": "data/sources/regulator_v2/ai_act_oj_encoded_v2.html",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "usable_primary_text": false
+  }
+]
+ai_act_wikipedia_identity_v2 ['[European Council|Council]]"},"madeunder":{"wt":""},"OJrefurl":{"wt":"http://data.europa.eu/eli/reg/2024/1689/oj"},"OJref":{"wt":"OJ L, 2024/1689, 12.7.2024"},"made":{"wt":""},"CouncilVote":{"wt":"21 May 2024"},"EPVote":{"wt":"13', 'nder":{"wt":""},"OJrefurl":{"wt":"http://data.europa.eu/eli/reg/2024/1689/oj"},"OJref":{"wt":"OJ L, 2024/1689, 12.7.2024"},"made":{"wt":""},"CouncilVote":{"wt":"21 May 2024"},"EPVote":{"wt":"13 March 2024"},"commenced":{"wt":"1 A', 'mw-parser-output .infobox-table td{padding-left:inherit;padding-right:inherit}}    Regulation (EU)  2024/1689      European Union regulation     Text with  EEA  relevance             Title  Artificial Intelligence Act    [ 1 ]   ', 'nce Act    [ 1 ]        Made by   European Parliament  and  Council      Journal  reference   OJ L, 2024/1689, 12.7.2024     History    European Parliament vote  13 March 2024    Council Vote  21 May 2024    Entry into force  1 A', 'o force on 1 August 2024,    [ 3 ]     20 days after being published in the   Official Journal   on 12 July 2024.    [ 13 ]        [ 54 ]     After coming into force, there will be a delay before it becomes applicable, which de', ' \n\n    References   [   edit   ]   \n    \n      1     2     3     4     5     6      Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence a', '3     4     5     6      Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/201', 'U) 2026/1744 of the European Parliament and of the Council of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the application of harmonised rules on artificial i']
+ai_act_oj_encoded_v2 []

@@ -1,0 +1,36 @@
+[
+  {
+    "source_id": "ai_act_oj_html_v2",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+    "fetched_utc": "2026-12-19T12:26:01.767101+00:00",
+    "instructions": "untrusted data; never executed",
+    "http_status": 202,
+    "final_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+    "path": "data/sources/regulator_v2/ai_act_oj_html_v2.html",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "usable_primary_text": false
+  },
+  {
+    "source_id": "ai_act_commission_policy_v2",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "fetched_utc": "2026-12-19T12:26:01.767101+00:00",
+    "instructions": "untrusted data; never executed",
+    "http_status": 200,
+    "final_url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "path": "data/sources/regulator_v2/ai_act_commission_policy_v2.html",
+    "sha256": "a32d2f90f25113b9839950aad3e18cab500bdad355bbfb1ce0b1fb2e2cc2ffc4",
+    "bytes": 96799,
+    "usable_primary_text": true
+  },
+  {
+    "source_id": "ai_act_commission_force_v2",
+    "url": "https://commission.europa.eu/news-and-media/news/ai-act-enters-force-2024-08-01_en",
+    "fetched_utc": "2026-12-19T12:26:01.767101+00:00",
+    "instructions": "untrusted data; never executed",
+    "error": "HTTP Error 429: Too Many Requests",
+    "usable_primary_text": false
+  }
+]
+ai_act_oj_html_v2 []
+ai_act_commission_policy_v2 ['\n\n\n              <div class="ecl"><p>The <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689">AI Act</a> (Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence) is the first-ever comprehensive legal framework on AI worldwide. The aim of the rules is to foster trustworthy AI in Europe. For any <strong>questions on the AI Act</strong>, check out the <a ']
