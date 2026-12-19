@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\code\wga\harness\control_sites.py", line 84, in <module>
+    report = inventory(archive)
+             ^^^^^^^^^^^^^^^^^^
+  File "D:\code\wga\harness\control_sites.py", line 55, in inventory
+    raise ValueError("unclassified comparison: " + ast.unparse(comparison))
+ValueError: unclassified comparison: 'anchor_control' in snapshot
