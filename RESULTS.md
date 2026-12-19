@@ -10925,3 +10925,320 @@ exit: 0
   "L3": "NOT_RUN"
 }
 ```
+
+## Recorded command: phase_H / states
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.latency_states
+{
+  "per_repetition": [
+    {
+      "repetition": 1,
+      "state": "fast",
+      "median_ms": {
+        "B0 wga": 3.64375,
+        "B1 opa_bound_log": 7.274900000000001,
+        "B2 aat_shape": 4.6158
+      },
+      "adjacent_ratios": {},
+      "B1/B0": 1.9965420240137224,
+      "B2/B0": 1.2667718696397943
+    },
+    {
+      "repetition": 2,
+      "state": "fast",
+      "median_ms": {
+        "B0 wga": 3.689,
+        "B1 opa_bound_log": 7.3109,
+        "B2 aat_shape": 4.74475
+      },
+      "adjacent_ratios": {
+        "B0 wga": 1.012418524871355,
+        "B1 opa_bound_log": 1.0049485216291631,
+        "B2 aat_shape": 1.0279366523679534
+      },
+      "B1/B0": 1.9818107888316616,
+      "B2/B0": 1.2861886690159934
+    },
+    {
+      "repetition": 3,
+      "state": "fast",
+      "median_ms": {
+        "B0 wga": 3.69475,
+        "B1 opa_bound_log": 7.69985,
+        "B2 aat_shape": 4.6951
+      },
+      "adjacent_ratios": {
+        "B0 wga": 1.0015586879913256,
+        "B1 opa_bound_log": 1.0532013842344992,
+        "B2 aat_shape": 0.9895358027293325
+      },
+      "B1/B0": 2.0839975641112387,
+      "B2/B0": 1.270749035794032
+    },
+    {
+      "repetition": 4,
+      "state": "slow",
+      "median_ms": {
+        "B0 wga": 10.4489,
+        "B1 opa_bound_log": 15.6848,
+        "B2 aat_shape": 13.7149
+      },
+      "adjacent_ratios": {
+        "B0 wga": 2.8280397861830977,
+        "B1 opa_bound_log": 2.0370266953252334,
+        "B2 aat_shape": 2.9211092415497006
+      },
+      "B1/B0": 1.5010958091282336,
+      "B2/B0": 1.3125687871450584
+    },
+    {
+      "repetition": 5,
+      "state": "slow",
+      "median_ms": {
+        "B0 wga": 10.24535,
+        "B1 opa_bound_log": 15.027999999999999,
+        "B2 aat_shape": 13.167300000000001
+      },
+      "adjacent_ratios": {
+        "B0 wga": 0.9805194805194806,
+        "B1 opa_bound_log": 0.958125063755993,
+        "B2 aat_shape": 0.960072621747151
+      },
+      "B1/B0": 1.466811773145866,
+      "B2/B0": 1.2851976750428245
+    }
+  ],
+  "steps": [
+    {
+      "from": 3,
+      "to": 4,
+      "adjacent_ratios": {
+        "B0 wga": 2.8280397861830977,
+        "B1 opa_bound_log": 2.0370266953252334,
+        "B2 aat_shape": 2.9211092415497006
+      }
+    }
+  ],
+  "primary_by_state": {
+    "fast": {
+      "repetitions": [
+        1,
+        2,
+        3
+      ],
+      "B1/B0": [
+        1.9965420240137224,
+        1.9818107888316616,
+        2.0839975641112387
+      ],
+      "min": 1.9818107888316616,
+      "median": 1.9965420240137224,
+      "max": 2.0839975641112387
+    },
+    "slow": {
+      "repetitions": [
+        4,
+        5
+      ],
+      "B1/B0": [
+        1.5010958091282336,
+        1.466811773145866
+      ],
+      "min": 1.466811773145866,
+      "median": 1.4839537911370497,
+      "max": 1.5010958091282336
+    }
+  },
+  "secondary_across_states": {
+    "B0/B1": {
+      "crosses_2": false,
+      "limb": "stable inside 2x",
+      "max": 0.681750731966995,
+      "median": 0.5045890382853,
+      "min": 0.47984701000668845,
+      "values": [
+        0.5008659912851036,
+        0.5045890382853,
+        0.47984701000668845,
+        0.6661799959196165,
+        0.681750731966995
+      ]
+    },
+    "B0/B2": {
+      "crosses_2": false,
+      "limb": "stable inside 2x",
+      "max": 0.7894081199358723,
+      "median": 0.7780904209670927,
+      "min": 0.7618648331376824,
+      "values": [
+        0.7894081199358723,
+        0.7774909110069024,
+        0.7869374454218228,
+        0.7618648331376824,
+        0.7780904209670927
+      ]
+    },
+    "B1/B0": {
+      "crosses_2": true,
+      "limb": "latency limb unstable",
+      "max": 2.0839975641112387,
+      "median": 1.9818107888316616,
+      "min": 1.466811773145866,
+      "values": [
+        1.9965420240137224,
+        1.9818107888316616,
+        2.0839975641112387,
+        1.5010958091282336,
+        1.466811773145866
+      ]
+    },
+    "B2/B0": {
+      "crosses_2": false,
+      "limb": "stable inside 2x",
+      "max": 1.3125687871450584,
+      "median": 1.2851976750428245,
+      "min": 1.2667718696397943,
+      "values": [
+        1.2667718696397943,
+        1.2861886690159934,
+        1.270749035794032,
+        1.3125687871450584,
+        1.2851976750428245
+      ]
+    }
+  },
+  "latency_verdict": "latency limb unstable",
+  "state_verdict": "ratio \u22482.0 in fast state, \u22481.48 in slow state; verdict depends on machine state, not contestant",
+  "scope": "Strict adjacent ratio >1.5 in all three contestants; descriptive common regime labels, not telemetry proof of the hardware cause. No cross-state averaging or latency winner.",
+  "source": {
+    "path": "data/semantic_repeat_phase_f.json",
+    "sha256": "0b2f8b3823528b123cd3e1042296a75c97874e8e4a4d50d9e2227b899a9b79c8"
+  }
+}
+exit: 0
+```
+
+## Phase H: state-conditioned timing
+
+F-epoch repetition medians show a simultaneous step at 3?4 under the strict adjacent ratio >1.5 rule. Repetitions 1?3 form the fast state, 4?5 the slow state. B1/B0 is near 2.0 in the fast state and near 1.48 in the slow state: latency limb unstable. The ratio is not an estimator of a stable quantity, so the 2x limb cannot decide an outcome. State labels describe a shared latency regime; its hardware cause was not measured.
+
+| Repetition | State | B0 median ms | B1 median ms | B2 median ms | B1/B0 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | fast | 3.64375 | 7.274900000000001 | 4.6158 | 1.9965420240137224 |
+| 2 | fast | 3.689 | 7.3109 | 4.74475 | 1.9818107888316616 |
+| 3 | fast | 3.69475 | 7.69985 | 4.6951 | 2.0839975641112387 |
+| 4 | slow | 10.4489 | 15.6848 | 13.7149 | 1.5010958091282336 |
+| 5 | slow | 10.24535 | 15.027999999999999 | 13.167300000000001 | 1.466811773145866 |
+
+Across-state min/median/max remain secondary in README and the original metric artifacts.
+
+## Phase checks: phase_H
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m mypy --strict src tests harness check_project.py
+Success: no issues found in 61 source files
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.writeup
+{
+  "page_count": 4,
+  "source_sha256": "ad45e8a14f399b15733ef66b49fff1778881ee47c10022ed432c782ccbc378fd",
+  "pdf_sha256": "2c98f2057ceefd2b69d5132006aa53c477191ddbabf35e5480d04557b4cd459e",
+  "command": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--no-pdf-header-footer",
+    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-940a15e3-1012-4d8c-a381-0d0cf16d2a95",
+    "--print-to-pdf=D:\\code\\wga\\data\\tmp\\WRITEUP.pdf.tmp",
+    "file:///D:/code/wga/data/WRITEUP.html"
+  ],
+  "content_sha256": "c2f5cd5c25f6ec5ce6419da66038bd1d9f6daf52f0ee6d7ed4385a6cd5a0ecf9",
+  "byte_determinism": false,
+  "content_contract": "stable content, unstable bytes, source hash pinned",
+  "stable_samples": 2,
+  "sample_interval_ms": 250,
+  "timeout_s": 30,
+  "atomic_publish": true,
+  "status": "PASS",
+  "scope": "Actual A4 PDF page count; no scientific or L3 claim."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m unittest discover -s tests -t . -v
+test_historical_failure_is_archived_without_rewriting_its_scope (tests.unit.test_archive.ArchiveTests.test_historical_failure_is_archived_without_rewriting_its_scope) ... ok
+test_effective_denominator_and_actual_first_failures (tests.unit.test_attribution.AttributionTests.test_effective_denominator_and_actual_first_failures) ... ok
+test_semantic_positive_control_is_rejected_only_by_replay (tests.unit.test_attribution.AttributionTests.test_semantic_positive_control_is_rejected_only_by_replay) ... ok
+test_b1_real_opa_bound_records_and_barrier (tests.unit.test_baseline.BaselineTests.test_b1_real_opa_bound_records_and_barrier) ... ok
+test_b2_completeness_and_no_costed_repair (tests.unit.test_baseline.BaselineTests.test_b2_completeness_and_no_costed_repair) ... ok
+test_resigned_corruptions_cannot_pass_b1 (tests.unit.test_baseline.BaselineTests.test_resigned_corruptions_cannot_pass_b1) ... ok
+test_shape_rejects_invalid_identity_and_missing_decision_detail (tests.unit.test_baseline.BaselineTests.test_shape_rejects_invalid_identity_and_missing_decision_detail) ... ok
+test_bound_uses_unique_semantic_n_not_repeated_evaluations (tests.unit.test_bounded.BoundedTests.test_bound_uses_unique_semantic_n_not_repeated_evaluations) ... ok
+test_new_metrics_keep_attribution_capabilities_and_source_hashes (tests.unit.test_bounded.BoundedTests.test_new_metrics_keep_attribution_capabilities_and_source_hashes) ... ok
+test_portability_claim_is_scoped_to_parity_and_observed_latency (tests.unit.test_bounded.BoundedTests.test_portability_claim_is_scoped_to_parity_and_observed_latency) ... ok
+test_break_even_unknown_equal_and_negative_costs_deny (tests.unit.test_candidate.CandidateTests.test_break_even_unknown_equal_and_negative_costs_deny) ... ok
+test_candidate_rederives_every_corruption (tests.unit.test_candidate.CandidateTests.test_candidate_rederives_every_corruption) ... ok
+test_cosignature_declarations_do_not_manufacture_time (tests.unit.test_candidate.CandidateTests.test_cosignature_declarations_do_not_manufacture_time) ... ok
+test_fresh_valid_anchor_does_not_prove_sufficient_evidence (tests.unit.test_candidate.CandidateTests.test_fresh_valid_anchor_does_not_prove_sufficient_evidence) ... ok
+test_malformed_inputs_and_duplicate_keys (tests.unit.test_candidate.CandidateTests.test_malformed_inputs_and_duplicate_keys) ... ok
+test_outcome_phase_and_numeric_boolean_forgery_fail (tests.unit.test_candidate.CandidateTests.test_outcome_phase_and_numeric_boolean_forgery_fail) ... ok
+test_stale_keeps_historical_verdict_and_blocks_new_execution (tests.unit.test_candidate.CandidateTests.test_stale_keeps_historical_verdict_and_blocks_new_execution) ... ok
+test_winner_requires_strict_false_accept_and_latency_constraint (tests.unit.test_candidate.CandidateTests.test_winner_requires_strict_false_accept_and_latency_constraint) ... ok
+test_denominators_come_from_pinned_code_and_preserve_granularity (tests.unit.test_control_sites.ControlSiteTests.test_denominators_come_from_pinned_code_and_preserve_granularity) ... ok
+test_actual_pdf_has_four_current_pages (tests.unit.test_docs.DocsTests.test_actual_pdf_has_four_current_pages) ... ok
+test_exact_claims_and_source_scope (tests.unit.test_docs.DocsTests.test_exact_claims_and_source_scope) ... ok
+test_recorded_tournament_counts (tests.unit.test_docs.DocsTests.test_recorded_tournament_counts) ... ok
+test_stale_prebuild_claim_fails_even_across_wrapped_lines (tests.unit.test_docs.DocsTests.test_stale_prebuild_claim_fails_even_across_wrapped_lines) ... ok
+test_text_drift_missing_test_and_single_source_fail (tests.unit.test_docs.DocsTests.test_text_drift_missing_test_and_single_source_fail) ... ok
+test_final_repetition_claim_keeps_failed_gate_and_stage_denominators (tests.unit.test_final.FinalTests.test_final_repetition_claim_keeps_failed_gate_and_stage_denominators) ... ok
+test_five_fresh_processes_do_not_inflate_effective_n (tests.unit.test_latency.LatencyTests.test_five_fresh_processes_do_not_inflate_effective_n) ... ok
+test_two_x_crossing_is_unstable_and_boundary_is_not_relaxed (tests.unit.test_latency.LatencyTests.test_two_x_crossing_is_unstable_and_boundary_is_not_relaxed) ... ok
+test_step_requires_strict_simultaneous_change_and_reports_each_state (tests.unit.test_latency_states.LatencyStateTests.test_step_requires_strict_simultaneous_change_and_reports_each_state) ... ok
+test_binary_deferral_and_absent_cost_model_are_not_zero_cost (tests.unit.test_metrics.MetricTests.test_binary_deferral_and_absent_cost_model_are_not_zero_cost) ... ok
+test_frozen_projection_preserves_timings_and_records_capabilities (tests.unit.test_metrics.MetricTests.test_frozen_projection_preserves_timings_and_records_capabilities) ... ok
+test_delayed_partial_pdf_is_not_published_early (tests.unit.test_pdf.PdfTests.test_delayed_partial_pdf_is_not_published_early) ... ok
+test_metadata_variance_is_allowed_but_geometry_drift_is_detected (tests.unit.test_pdf.PdfTests.test_metadata_variance_is_allowed_but_geometry_drift_is_detected) ... ok
+test_two_real_renders_pin_source_and_extracted_content_not_bytes (tests.unit.test_pdf.PdfTests.test_two_real_renders_pin_source_and_extracted_content_not_bytes) ... ok
+test_wrong_header_stable_partial_and_absent_files_time_out (tests.unit.test_pdf.PdfTests.test_wrong_header_stable_partial_and_absent_files_time_out) ... ok
+test_live_opa_cannot_reinterpret_a_different_pinned_policy (tests.unit.test_policy_pin.PolicyPinTests.test_live_opa_cannot_reinterpret_a_different_pinned_policy) ... ok
+test_seven_candidates_keep_the_requested_status_partition (tests.unit.test_recount.RecountTests.test_seven_candidates_keep_the_requested_status_partition) ... ok
+test_all_cited_source_bodies_match_pinned_hashes (tests.unit.test_regulator.RegulatorTests.test_all_cited_source_bodies_match_pinned_hashes) ... ok
+test_map_matches_normative_paragraphs_and_biometric_scope (tests.unit.test_regulator.RegulatorTests.test_map_matches_normative_paragraphs_and_biometric_scope) ... ok
+test_present_paths_exist_and_proposed_biometric_fields_are_absent (tests.unit.test_regulator.RegulatorTests.test_present_paths_exist_and_proposed_biometric_fields_are_absent) ... ok
+test_expansion_and_evidence_tampering_fail (tests.unit.test_scope.ScopeTests.test_expansion_and_evidence_tampering_fail) ... ok
+test_frozen_scope_has_no_unknowns (tests.unit.test_scope.ScopeTests.test_frozen_scope_has_no_unknowns) ... ok
+test_unknowns_collisions_and_uninspected_targets_fail (tests.unit.test_scope.ScopeTests.test_unknowns_collisions_and_uninspected_targets_fail) ... ok
+test_kill_is_not_softened_after_tie (tests.unit.test_semantic.SemanticTests.test_kill_is_not_softened_after_tie) ... ok
+test_pinned_opa_selects_cheapest_repair_like_candidate (tests.unit.test_semantic.SemanticTests.test_pinned_opa_selects_cheapest_repair_like_candidate) ... ok
+test_recorded_sweep_counts_identical_inputs_and_positive_controls (tests.unit.test_semantic.SemanticTests.test_recorded_sweep_counts_identical_inputs_and_positive_controls) ... ok
+test_resigned_attacks_pass_authentication_before_replay (tests.unit.test_semantic.SemanticTests.test_resigned_attacks_pass_authentication_before_replay) ... ok
+test_writeup_outcome_is_bound_to_recorded_semantic_metrics (tests.unit.test_semantic.SemanticTests.test_writeup_outcome_is_bound_to_recorded_semantic_metrics) ... ok
+test_claim_coverage_fractions_are_derived_from_real_sites (tests.unit.test_site_controls.SiteControlTests.test_claim_coverage_fractions_are_derived_from_real_sites) ... ok
+test_each_real_site_has_a_control_and_mutation_sensitivity (tests.unit.test_site_controls.SiteControlTests.test_each_real_site_has_a_control_and_mutation_sensitivity) ... ok
+test_instrumentation_covers_pinned_denominator_without_moving_stages (tests.unit.test_site_controls.SiteControlTests.test_instrumentation_covers_pinned_denominator_without_moving_stages) ... ok
+test_mismatch_uses_real_denominators_and_preserves_frozen_attribution (tests.unit.test_spec_mismatch.SpecMismatchTests.test_mismatch_uses_real_denominators_and_preserves_frozen_attribution) ... ok
+test_every_real_test_is_tagged (tests.unit.test_tags.TagTests.test_every_real_test_is_tagged) ... ok
+test_missing_and_duplicate_tags_fail (tests.unit.test_tags.TagTests.test_missing_and_duplicate_tags_fail) ... ok
+test_bounded_xseries_and_unrun_load_stay_distinct (tests.unit.test_xseries.XSeriesTests.test_bounded_xseries_and_unrun_load_stay_distinct) ... ok
+test_xseries_cli_preserves_existing_evidence (tests.unit.test_xseries.XSeriesTests.test_xseries_cli_preserves_existing_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 18.499s
+
+OK
+exit: 0
+```
+

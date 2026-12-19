@@ -23,3 +23,13 @@ PDF publication promises stable content, unstable bytes, source hash pinned. Two
 
 <!-- claim:C17 -->
 Semantic appraisal is portable to OPA-bound logs and AAT-shaped records at measured false-accept parity: the OPA path pays observed latency cost, with no observed correctness cost on the tested synthetic endpoint. The five-repetition phase-C B1/B0 ratio crossed 2.0, so the latency limb is unstable. This result establishes transfer of the tested appraisal, not full feature equivalence or a WGA-exclusive advantage.
+
+# Secondary timing summary: C15
+
+<!-- claim:C15 -->
+Five W8 repetitions, each with a fresh OPA process, gave B1/B0 min 1.9034933567643846, median 1.9124562621683074, max 2.0419906900328586; B2/B0 min 1.2630032324419629, median 1.280001065047794, max 1.293727620525807. B1/B0 crosses 2.0: latency limb unstable. Archived native B0 medians were 3.83135, 3.69705 and 19.972 ms, also showing an unstable native limb. Discrimination remains FAIL/TIE; a single-run median cannot establish latency dominance.
+
+# Secondary timing summary: C18
+
+<!-- claim:C18 -->
+Five further W8 repetitions, each with a fresh OPA process, gave B1/B0 min 1.466811773145866, median 1.9818107888316616, max 2.0839975641112387; B2/B0 min 1.2667718696397943, median 1.2851976750428245, max 1.3125687871450584. The result is latency limb unstable, consistent with phase C. These are a separate measurement epoch. All three retained zero FA over 360 unique semantic injections and 540 verified original controls in every repetition; discrimination remains FAIL/TIE (exit 1).

@@ -25,11 +25,17 @@ Stage assignment follows the implementation. The phase-G prompt's six-semantic-f
 
 # 3. Repair and comparison
 
-<!-- claim:C15 -->
-Five W8 repetitions, each with a fresh OPA process, gave B1/B0 min 1.9034933567643846, median 1.9124562621683074, max 2.0419906900328586; B2/B0 min 1.2630032324419629, median 1.280001065047794, max 1.293727620525807. B1/B0 crosses 2.0: latency limb unstable. Archived native B0 medians were 3.83135, 3.69705 and 19.972 ms, also showing an unstable native limb. Discrimination remains FAIL/TIE; a single-run median cannot establish latency dominance.
+<!-- claim:C20 -->
+F-epoch repetition medians show a simultaneous step at 3?4 under the strict adjacent ratio >1.5 rule. Repetitions 1?3 form the fast state, 4?5 the slow state. B1/B0 is near 2.0 in the fast state and near 1.48 in the slow state: latency limb unstable. The ratio is not an estimator of a stable quantity, so the 2x limb cannot decide an outcome. State labels describe a shared latency regime; its hardware cause was not measured.
 
-<!-- claim:C18 -->
-Five further W8 repetitions, each with a fresh OPA process, gave B1/B0 min 1.466811773145866, median 1.9818107888316616, max 2.0839975641112387; B2/B0 min 1.2667718696397943, median 1.2851976750428245, max 1.3125687871450584. The result is latency limb unstable, consistent with phase C. These are a separate measurement epoch. All three retained zero FA over 360 unique semantic injections and 540 verified original controls in every repetition; discrimination remains FAIL/TIE (exit 1).
+<!-- claim:C21 -->
+| Repetition | State | B0 median ms | B1 median ms | B2 median ms | B1/B0 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | fast | 3.64375 | 7.274900000000001 | 4.6158 | 1.9965420240137224 |
+| 2 | fast | 3.689 | 7.3109 | 4.74475 | 1.9818107888316616 |
+| 3 | fast | 3.69475 | 7.69985 | 4.6951 | 2.0839975641112387 |
+| 4 | slow | 10.4489 | 15.6848 | 13.7149 | 1.5010958091282336 |
+| 5 | slow | 10.24535 | 15.027999999999999 | 13.167300000000001 | 1.466811773145866 |
 
 <!-- claim:C14 -->
 Admission, denial and deferral rates have an explicit record denominator and contestant capabilities. Binary B2 has no comparable deferral rate and no cost model: both its median USD and known-subset USD median are null with reason no_cost_model. Native fixture rates and the all-ADMIT semantic controls are reported separately.
