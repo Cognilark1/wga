@@ -6,11 +6,17 @@ from pathlib import Path
 import yaml
 
 from tests.tag import level
-from wga.docs_gate import evaluate
+from wga.docs_gate import evaluate, stale_result_claims
 from wga.writeup import pagination
 
 
 class DocsTests(unittest.TestCase):
+    @level("L0")
+    def test_stale_prebuild_claim_fails_even_across_wrapped_lines(self) -> None:
+        self.assertTrue(stale_result_claims("Code has not been written\nin this repository."))
+        self.assertTrue(stale_result_claims("Code has not been\nwritten."))
+        self.assertEqual(stale_result_claims(Path("RESULTS.md").read_text(encoding="utf-8")), [])
+
     @level("L0")
     def test_actual_pdf_has_four_current_pages(self) -> None:
         self.assertEqual(pagination(Path.cwd())["page_count"], 4)

@@ -1,7 +1,7 @@
 {
   "page_count": 4,
   "source_sha256": "8d0ce9d1c7325cf16005989df563873c20c5024dc36472dff669643d6b94c945",
-  "pdf_sha256": "d8d5f77fe74dfe8ef71300613eff232a289d4379d8f3321fa0d1fa32e105ec58",
+  "pdf_sha256": "de61104a85f0854b73a378139ecdde0e62de119cc349f48c5444614b8cf689e0",
   "command": [
     "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "--headless=new",
@@ -9,7 +9,7 @@
     "--no-first-run",
     "--no-default-browser-check",
     "--no-pdf-header-footer",
-    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-4aba2d25-7ae5-4a99-a062-f352195028dc",
+    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-15db8c85-9612-4f76-adca-cf9afdeb277f",
     "--print-to-pdf=D:\\code\\wga\\data\\tmp\\WRITEUP.pdf.tmp",
     "file:///D:/code/wga/data/WRITEUP.html"
   ],

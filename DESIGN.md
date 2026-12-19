@@ -1,6 +1,9 @@
 # D1–D10 — pre-build design decisions
 
-All listed tests are planned. This file fixes the contract before machine code.
+This is the Rules0-14 contract fixed before machine code. The listed identifiers
+are the original planned tests; current implemented tests and bounded outcomes
+are recorded separately in RESULTS/CONFORMANCE. Unimplemented obligations,
+including full L3 and X9, remain explicit.
 These changes alter invalid assumptions, not numerical acceptance thresholds.
 
 | id | retained design and rationale | kill condition | planned test |

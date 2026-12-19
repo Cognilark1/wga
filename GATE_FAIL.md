@@ -17,9 +17,10 @@ or the unrun remaining checks PASS.
 
 Required correction: wait for the owned PDF writer's completed output before
 reading it, then rerun all changed checks under a fresh verification phase.
-No correction or rerun follows this failure. Rule19 is NOT_RUN. The Rule18
-opening and retained historical interval are prepared; current acceptance is
-incomplete. No L3 or production compatibility result is claimed.
+At the Rule18 failure, implementation stopped and Rule19 was pending. Rules22-24
+subsequently repaired the race, completed the regulator map and recorded local
+engineering checks. The historical stop remains FAIL; full L3 and production
+compatibility are still unverified.
 
 # Historical pre-build source gate — FAIL
 
@@ -58,7 +59,7 @@ explicitly revise that opening requirement. Complete scoped operational reviews
 of matrix rows or explicitly narrow the comparison set. Resolve version-pinned
 adopted adapters and remaining fragile citations before claims about them.
 
-No implementation follows this failed gate in this turn, as requested.
-WGA machine/auditor, policy/anchor/ledger adapters, X1–X9, docs-gate and L0–L3 are
-NOT_RUN. The formal model has not been built or verified. No public release,
-push or second-machine conformance claim has been made.
+At Rules0-14, implementation stopped after the failed source gate. Rules15-24
+later added the bounded machine/auditor, synthetic trust adapters, X1-X8 fixtures
+and docs checks. X9, the formal model and full L3/second-machine verification
+remain NOT_RUN. No public release or push has been made.

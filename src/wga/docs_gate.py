@@ -32,6 +32,11 @@ def test_levels(suite: unittest.TestSuite) -> dict[str, str | None]:
     return result
 
 
+def stale_result_claims(text: str) -> list[str]:
+    normalized = " ".join(text.split()).casefold()
+    return ["RESULTS.md: stale pre-build assertion"] if "code has not been written" in normalized else []
+
+
 def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]:
     if ledger is None:
         ledger = yaml.safe_load((root / "claims/claims.yaml").read_text(encoding="utf-8"))
@@ -39,6 +44,7 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
     tests = ids(suite)
     levels = test_levels(suite)
     failures = []
+    failures.extend(stale_result_claims((root / "RESULTS.md").read_text(encoding="utf-8")))
     used = set()
     try:
         pagination(root)

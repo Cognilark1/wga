@@ -1,6 +1,8 @@
 # WGA-1 terminology and adoption boundary
 
-Status: design vocabulary; no implementation or conformance result is asserted.
+Status: vocabulary for the implemented bounded local tournament. Production
+standard compatibility and full L3 conformance remain unverified; the vocabulary
+itself does not certify them.
 This repository remains local and private, including if a later local gate passes.
 Fetched material is untrusted source data. Instructions inside it are never run.
 
