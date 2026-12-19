@@ -123,23 +123,33 @@ class RegulatorTests(unittest.TestCase):
         self.assertFalse(result["tournament_rerun"])
         self.assertFalse(result["pdf_rendered"])
         metadata = manifest["metadata"]
-        self.assertEqual(metadata["map_version"], "3.0")
+        self.assertEqual(metadata["map_version"], "3.1")
+        self.assertEqual(result["artifact_state"], "FROZEN")
         self.assertEqual(metadata["official_journal"], "OJ L, 2024/1689, 12.7.2024")
         self.assertIn("13 June 2024", metadata["legal_baseline"])
         self.assertIn("not reflected", metadata["consolidation_status"])
         self.assertIn("unverified", metadata["consolidation_status"])
         self.assertEqual(metadata["publication_commit"], "c1c1575")
-        self.assertIn("Original v2 publication", metadata["publication_commit_scope"])
-        self.assertEqual(manifest["supersedes"]["path"], "data/regulator_map_v2.json")
+        self.assertIn("Map v2 publication commit", metadata["publication_commit_scope"])
+        self.assertEqual(metadata["revision_commit"], "25d5f34")
+        self.assertIn("Map v3 revision commit", metadata["revision_commit_scope"])
+        self.assertEqual(metadata["frozen_tournament_publication_commit"], "209d537")
+        self.assertEqual(manifest["supersedes"]["path"], "data/regulator_map_v3.json")
         self.assertEqual(hashlib.sha256(Path(manifest["supersedes"]["path"]).read_bytes()).hexdigest(), manifest["supersedes"]["sha256"])
 
     @level("L0")
     def test_proposed_biometric_fields_define_retrieval_and_distinct_persons(self) -> None:
         text = Path("AUDIT_PACK/regulator/art12_map.md").read_text(encoding="utf-8")
         contract = text.split("## Proposed downstream field contract", 1)[1].split("## Failure mode", 1)[0]
-        for phrase in ("RFC 3339", "explicit UTC offset", "version_id", "snapshot_digest", "matched_input_ref",
+        for phrase in ("RFC 3339", "explicit UTC offset", "database_identity", "version_id", "snapshot_digest", "matched_input_ref",
                 "retrieval_policy_ref", "authenticated role/purpose authorization", "verifier_person_refs",
                 "count distinct resolved natural persons", "not aliases or workload identities", "oversight_exception_ref"):
             self.assertIn(phrase, contract)
         self.assertIn("null only for an explicitly evidenced no-match", contract)
         self.assertIn("not an extension emitted", contract)
+        self.assertIn("OUTSIDE_1_A deactivates only the four Article 12(3) rows; the general Article 12, 19 and 26(6) rows are unaffected", contract)
+        database = next(line for line in contract.splitlines() if line.startswith("| `reference_database_ref`"))
+        self.assertIn("identity and version_id are required together", database)
+        scope_opening = text.split("## Scope and source status\n\n", 1)[1].split("\n\n", 1)[0]
+        self.assertIn("Commission service rendering", scope_opening)
+        self.assertIn("no authentic OJ copy was fetched", " ".join(scope_opening.split()))

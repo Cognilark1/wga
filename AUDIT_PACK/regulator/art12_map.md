@@ -1,10 +1,14 @@
 ---
-map_version: "3.0"
+map_version: "3.1"
+artifact_state: "FROZEN"
 reviewed_on: "2026-12-19"
 review_base_commit: "bebef72196aba3c8572bb7a75d2ec5b624ec3f83"
 publication_commit: "c1c1575"
-publication_commit_scope: "Original v2 publication; this v3 revision is a later change, not content published at that commit"
-supersedes_manifest: "data/regulator_map_v2.json"
+publication_commit_scope: "Map v2 publication commit; separate from the frozen tournament publication commit"
+revision_commit: "25d5f34"
+revision_commit_scope: "Map v3 revision commit; this v3.1 closure is a later change, not content published at that commit"
+frozen_tournament_publication_commit: "209d537"
+supersedes_manifest: "data/regulator_map_v3.json"
 paragraph_pins: "data/regulator_paragraphs_v3.json"
 legal_baseline: "Regulation (EU) 2024/1689; act dated 13 June 2024"
 official_journal: "OJ L, 2024/1689, 12.7.2024"
@@ -20,6 +24,12 @@ service. PARTIAL means that a field can support a review, not that an obligation
 is satisfied. NOT_IMPLEMENTED marks required evidence absent from this artifact.
 
 ## Scope and source status
+
+The pinned legal text is the Commission service rendering, corroborated by an
+independent reproduction; it is not an authentic Official Journal copy. EUR-Lex
+returned HTTP 202 without legal text; no authentic OJ copy was fetched. Paragraph
+hashes establish the identity of those reproductions, not official authenticity
+or current consolidation.
 
 Article 12(1) concerns automatic logging over the lifetime of a **high-risk** AI
 system. Article 12(2)(a-c) identifies the purposes those logging capabilities must
@@ -102,17 +112,19 @@ Summaries and navigation text are not used as the requirements.
 F28-F30 corroborate these additional clauses with the separately fetched
 independent reproduction. F31 concerns citation/date metadata only: the act is
 dated 13 June 2024 and published in OJ L, 2024/1689 on 12 July 2024. That act
-date is not a claim about the Parliament or Council voting dates. EUR-Lex
-requests returned HTTP 202 without legal text; no authentic OJ copy was fetched.
+date is not a claim about the Parliament or Council voting dates.
 The FLI publication page and independent encyclopedia corroborate the metadata,
 not legal authenticity. The fetched Commission policy page and independent
 metadata also identify later amending legislation (F32). Later amendments and
 corrigenda are not reflected here; their effect on the mapped clauses has not
 been verified. This is a selected baseline evidence map, not consolidated
-current law. Metadata pins the original v2 publication to `c1c1575`; v3 retains
-`data/regulator_map_v2.json` as its historical predecessor and records its own
-map hash in `data/regulator_map_v3.json`. Neither commit metadata nor a text hash
-establishes legal authenticity or a runtime.
+current law. The map v2 publication commit is `c1c1575`; the map v3 revision commit
+is `25d5f34`; the frozen tournament publication commit is `209d537`. The
+`review_base_commit` (`bebef72`) identifies the WGA artifact baseline used for
+the map review, not the commit carrying this map. This v3.1 closure retains
+`data/regulator_map_v3.json` as its historical predecessor and freezes its own
+map hash in `data/regulator_map_v3_1.json`. Neither commit metadata nor a text
+hash establishes legal authenticity or a runtime.
 
 ## Field mapping
 
@@ -123,7 +135,7 @@ establishes legal authenticity or a runtime.
 | Article 12(2)(b) | Facilitate Article 72 post-market monitoring | `action_detail.wga_ext.domain`, `request`, `witness_hashes`, `resolver_refs` | Deployment/version linkage, longitudinal collection and the actual post-market monitoring process; signing-key provenance, custody/rotation and trust-root history are missing production assurance | PARTIAL |
 | Article 12(2)(c) | Monitor operation referred to in Article 26(5) | `outcome`, `record_phase`, `action_detail.wga_ext.decision`; VERIFIED/STALE/MISMATCH audit output | Operational monitoring, escalation ownership and deployer access; a local audit is not that operating process | PARTIAL |
 | Article 12(3)(a) | Conditional: only Annex III point 1(a) deployments; each use's start and end date/time | One DR `timestamp` and synthetic anchor time | Proposed `action_detail.biometric.use_unit`, `use_start` and `use_end`, with purpose-specific boundary assessment, absent here; an anchored decision time is not a complete use period | NOT_IMPLEMENTED |
-| Article 12(3)(b) | Conditional: only Annex III point 1(a) deployments; reference database against which input was checked | Resolver pointers are available as a general binding mechanism | Proposed `action_detail.biometric.reference_database_ref` plus immutable version, absent here; a numeric RAG fixture is not a biometric reference database | NOT_IMPLEMENTED |
+| Article 12(3)(b) | Conditional: only Annex III point 1(a) deployments; reference database against which input was checked | Resolver pointers are available as a general binding mechanism | Proposed `action_detail.biometric.reference_database_ref` with database identity and immutable version, absent here; a numeric RAG fixture is not a biometric reference database | NOT_IMPLEMENTED |
 | Article 12(3)(c) | Conditional: only Annex III point 1(a) deployments; input data whose search led to a match | Payload digests are available as a general binding mechanism | Proposed `action_detail.biometric.matched_input_ref` with authorized retrieval, absent here; an irrecoverable digest does not supply input data | NOT_IMPLEMENTED |
 | Article 12(3)(d) | Conditional: only Annex III point 1(a) deployments; identify natural persons verifying results under Article 14(5) | A synthetic `w_human_signoff` fixture | Proposed `action_detail.biometric.verifier_person_refs` and signed `distinctness_assertion`: at least two distinct natural persons with competence, training and authority before action/decision on an identification, unless the documented Article 14(5) exception applies; aliases do not establish distinctness. No such identities are present here | NOT_IMPLEMENTED |
 | Article 19(1) | Provider-controlled automatically generated Article 12(1) logs; appropriate-purpose retention of at least six months, unless applicable Union/national law provides otherwise, notably data-protection law | Signed records and immutable historical snapshots in the local experiment | Actual retention configuration, provider-control boundaries, legal overrides and durable retrieval; no retention period is enforced here | NOT_IMPLEMENTED |
@@ -146,11 +158,11 @@ must never stand in for a required but unresolved value.
 
 | Proposed field | Type / representation | Nullability and validation / access |
 | --- | --- | --- |
-| `applicability` | Enum `ANNEX_III_1_A`, `OUTSIDE_1_A`, `UNASSESSED`, plus opaque classification-assessment reference | Non-null; only an assessed `ANNEX_III_1_A` record activates the four biometric minimum rows. `UNASSESSED` does not establish exemption |
+| `applicability` | Enum `ANNEX_III_1_A`, `OUTSIDE_1_A`, `UNASSESSED`, plus opaque classification-assessment reference | Non-null; only an assessed `ANNEX_III_1_A` record activates the four biometric minimum rows. `UNASSESSED` does not establish exemption. OUTSIDE_1_A deactivates only the four Article 12(3) rows; the general Article 12, 19 and 26(6) rows are unaffected |
 | `classification_evidence` | Boolean `identification`, `sole_purpose_verification`, `active_involvement`; distance context enum `NEAR`, `DISTANT`; opaque `assessment_ref` URI | Missing/unknown facts prevent assessed screening. Identification and sole-purpose verification cannot both be asserted for the same comparison. Distance is required evidence, not a mandatory distant outcome; actual deployment/Article 6 assessment remains external |
 | `use_ref`, `use_unit`, `boundary_assessment_ref` | Opaque use URI; enum `DETECTION`, `SESSION`, `OPERATING_WINDOW`; opaque boundary/purpose assessment URI | Non-null for an applicable use. The units are proposed operational choices, not statutory enumerations; see selection rules below |
 | `use_start`, `use_end` | RFC 3339 date-time strings with explicit UTC offset | Non-null for an applicable recorded use; end must not precede start. Clock authority and lifecycle boundaries require separate evidence |
-| `reference_database_ref` | Object: `resolver_uri` (URI), `version_id` (non-empty string), `snapshot_digest` (64 lowercase hexadecimal SHA-256 characters) | Non-null for applicable use; binds an immutable database version and an authorized resolution pointer, not a digest alone |
+| `reference_database_ref` | Object: `database_identity` (non-empty string naming the database or managing authority), `resolver_uri` (URI), `version_id` (non-empty string), `snapshot_digest` (64 lowercase hexadecimal SHA-256 characters) | Non-null for applicable use; identity and version_id are required together, bound to the immutable snapshot and authorized resolution pointer. A digest alone does not name the reference database |
 | `matched_input_ref` | Object: opaque `resolver_uri`, `payload_digest` (SHA-256), `retrieval_policy_ref` (opaque URI) | Non-null when a search produced a match; null only for an explicitly evidenced no-match result, never an unavailable input. Resolver enforces authenticated role/purpose authorization, records access and applies lawful minimization/retention; public disclosure contains no raw biometric input |
 | `verifier_person_refs` | Array of objects: opaque `person_ref` and `verification_receipt_ref` URIs | No null; count distinct resolved natural persons, not aliases or workload identities. Before action/decision on an identification, require at least two competent, trained, authorized natural persons unless a documented exception applies. Empty only for an evidenced no-verification-required event, not missing signoff |
 | `distinctness_assertion` | Signed object: trusted `issuer_ref`, `use_ref`, `persons[]` of `person_ref` and scoped non-empty `subject_token`, `identity_resolution_method_ref`, RFC 3339 `issued_at`/`expires_at`, P-256 `signature` over RFC 8785 canonical body | Required when relying on two-person verification; binds exactly the verifier ref set and this use. Verify against an independently configured resolver key and valid time interval; require distinct refs AND distinct resolved subject tokens. A resolver maps aliases of one person to the same token within this assertion scope. No national ID or public hash of it is disclosed |

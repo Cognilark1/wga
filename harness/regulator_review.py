@@ -13,7 +13,7 @@ from harness.phase_check import FROZEN_MANIFEST, frozen_changes
 from harness.legal_paragraphs import MANIFEST as PARAGRAPHS, verify as verify_paragraphs
 
 MAP = "AUDIT_PACK/regulator/art12_map.md"
-MANIFEST = "data/regulator_map_v3.json"
+MANIFEST = "data/regulator_map_v3_1.json"
 SOURCE_IDS = ("ai_act_service", "ai_act_independent", "ai_act_service19", "ai_act_independent19",
     "ai_act_service6", "ai_act_independent6", "ai_act_service_annex3", "ai_act_independent_annex3",
     "ai_act_service3_v2", "ai_act_independent3_v2", "ai_act_service14_v2", "ai_act_independent14_v2",
@@ -43,7 +43,7 @@ def describe(root: Path) -> dict[str, Any]:
             "scope": "metadata/context only" if key in SOURCE_IDS[-3:] else "selected normative paragraphs in published reproductions"})
     rows = [line for line in text.splitlines() if line.startswith("| Article")]
     return {"map": pin(root, MAP), "metadata": metadata, "sources": sources,
-        "supersedes": pin(root, "data/regulator_map_v2.json"),
+        "supersedes": pin(root, "data/regulator_map_v3.json"),
         "paragraph_pins": pin(root, PARAGRAPHS), "paragraph_count": verify_paragraphs(root),
         "requirement_rows": len(rows), "status_counts": dict(Counter(row.split("|")[-2].strip() for row in rows)),
         "source_status": "Corroborated reproductions for selected clauses; citation metadata separately scoped. Authentic OJ fetch failed. Current consolidation is unverified.",
@@ -63,6 +63,7 @@ def verify(root: Path) -> dict[str, Any]:
     if frozen_changes(root) or changed:
         raise ValueError("frozen WGA artifact changed during legal-map review")
     return {"map": recorded["map"], "map_version": recorded["metadata"]["map_version"],
+        "artifact_state": recorded["metadata"]["artifact_state"],
         "requirement_rows": recorded["requirement_rows"], "status_counts": recorded["status_counts"],
         "source_count": len(recorded["sources"]), "frozen_changes": [], "unchanged_artifact_paths": paths,
         "frozen_manifest": pin(root, FROZEN_MANIFEST),
