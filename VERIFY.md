@@ -61,6 +61,12 @@ their corrected alternatives can enter later documents.
 5. Pin implementable, licensed upstream Cedar/OPA, TSA, COSE/SCITT and ledger
    adapters with positive/negative official vectors before compatibility claims.
 
+| F28 | Article 3(35) defines biometric identification; 3(36) defines one-to-one verification; 3(41) says identification without active involvement, typically at a distance. Physical distance alone is not a mandatory binary classification test. | ai_act_service3_v2, ai_act_independent3_v2 | CONFIRMED_2PLUS | AUDIT_PACK/regulator/art12_map.md |
+| F29 | Article 26(6) requires retention of automatically generated logs under deployer control for an appropriate-purpose period of at least six months, subject to applicable Union/national law, notably personal-data law; financial-institution deployers retain them within financial-services documentation. | ai_act_service26_v2, ai_act_independent26_v2 | CONFIRMED_2PLUS | AUDIT_PACK/regulator/art12_map.md |
+| F30 | Article 14(5) requires separate verification and confirmation by at least two natural persons with competence, training and authority before action/decision on an Annex III 1(a) identification. Its second subparagraph exempts the listed uses only where applicable Union/national law considers that requirement disproportionate. | ai_act_service14_v2, ai_act_independent14_v2 | CONFIRMED_2PLUS | AUDIT_PACK/regulator/art12_map.md |
+| F31 | Metadata corroboration only: Regulation (EU) 2024/1689 is dated 13 June 2024 and published as OJ L, 2024/1689, 12.7.2024. This is not an assertion of voting dates, authentic OJ retrieval or current consolidated law. | ai_act_full_independent_v2, ai_act_wikipedia_identity_v2; ai_act_commission_policy_v2 corroborates act identity only | CONFIRMED_2PLUS | AUDIT_PACK/regulator/art12_map.md |
+| F32 | Fetched Commission policy context and independent metadata identify subsequent AI Act amending legislation. The map does not consolidate later amendments/corrigenda or verify their effect on its selected provisions. | ai_act_commission_policy_v2, ai_act_wikipedia_identity_v2 | CONFIRMED_2PLUS | AUDIT_PACK/regulator/art12_map.md |
+
 ## Retrieval failures are retained
 
 HTTP200 from the guessed Sigsum GitLab raw path redirected to a sign-in page;

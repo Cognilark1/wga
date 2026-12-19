@@ -1,0 +1,89 @@
+{
+  "map": {
+    "path": "AUDIT_PACK/regulator/art12_map.md",
+    "sha256": "bfabd856f7c3c76f16bf83aace206dc67d59c2e69048dc9f3884c0da7c0a75b2"
+  },
+  "map_version": "3.2",
+  "artifact_state": "FROZEN",
+  "requirement_rows": 11,
+  "status_counts": {
+    "PARTIAL": 4,
+    "NOT_IMPLEMENTED": 7
+  },
+  "source_count": 17,
+  "frozen_changes": [],
+  "unchanged_artifact_paths": [
+    "WRITEUP.md",
+    "data/WRITEUP.pdf",
+    "data/writeup_pages.json",
+    "data/semantic_repeat_epoch_o.json",
+    "data/semantic_metrics_epoch_o.json",
+    "data/semantic_metrics_phase_f.json",
+    "data/semantic_metrics_v2.json",
+    "data/epoch_o_provenance.json",
+    "data/repetition_pins_epoch_o.json",
+    "data/page_claim_report_closure.json"
+  ],
+  "frozen_manifest": {
+    "path": "data/frozen_evidence_phase_a.json",
+    "sha256": "56079d95bd724c0f18a7bff5b330efc4c59fc24dc5b8be8a43182a30259c58ca"
+  },
+  "frozen_files_checked": 86,
+  "paragraph_count": 50,
+  "paragraph_pins": {
+    "path": "data/regulator_paragraphs_v3.json",
+    "sha256": "0349d6d4d72b2721a65ad17fa1209593324d9de8522eb06a9d73405d723ffcb0"
+  },
+  "artifact_hashes": [
+    {
+      "path": "WRITEUP.md",
+      "sha256": "a6d131e86e3e25f321c565ed16693b24f55620ef25babafb19311e0ea970300f"
+    },
+    {
+      "path": "data/WRITEUP.pdf",
+      "sha256": "289b7e74cdf7954c9a79d03ab9f8e90a6008213587b450eb170b8b01b42eae2c"
+    },
+    {
+      "path": "data/writeup_pages.json",
+      "sha256": "7a780824a159056353be3a4f75adfb89939e4402b370fe19ca929b9d40767102"
+    },
+    {
+      "path": "data/semantic_repeat_epoch_o.json",
+      "sha256": "80b65cd13ddbedba3cb1e804d0f57b6375d96ddc059b742c7614b201e64a8965"
+    },
+    {
+      "path": "data/semantic_metrics_epoch_o.json",
+      "sha256": "701c754e016da3e674b955676d28ae02219a8f1df90f01e1f7e2d05ff7009489"
+    },
+    {
+      "path": "data/semantic_metrics_phase_f.json",
+      "sha256": "8180271e0db76d04670667c8d1b15191e340315fbe77c2d178d06f94d5d085b0"
+    },
+    {
+      "path": "data/semantic_metrics_v2.json",
+      "sha256": "16932a2d7e6d27dd707c5053ede913082535db1f6df0e1101a654cfc38f28657"
+    },
+    {
+      "path": "data/epoch_o_provenance.json",
+      "sha256": "fb47a7a282610e324f947d33f540bfa2f1875ce26441286d64e1ba66144d4fab"
+    },
+    {
+      "path": "data/repetition_pins_epoch_o.json",
+      "sha256": "e3c42a1285b8f91a6943f12713f2919f9c5afb9a31eb9323ebbf0205a49eed17"
+    },
+    {
+      "path": "data/page_claim_report_closure.json",
+      "sha256": "4762a92aa3f44090ae237c5fff16b893032e2aaf1e26213470b5852c0d90af80"
+    }
+  ],
+  "tournament_rerun": false,
+  "pdf_rendered": false,
+  "discrimination": "FAIL/TIE",
+  "recorded_exit": 1,
+  "effective_n_semantic": 360,
+  "earlier_rejections": 180,
+  "latency_verdict": "latency limb unstable",
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN",
+  "legal_compliance_verified": false
+}

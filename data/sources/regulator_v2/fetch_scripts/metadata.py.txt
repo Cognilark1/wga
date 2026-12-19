@@ -1,0 +1,18 @@
+import concurrent.futures,hashlib,json,re,urllib.request
+from datetime import datetime,timezone
+from pathlib import Path
+urls={'ai_act_oj_html_v2':'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689','ai_act_commission_policy_v2':'https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai','ai_act_commission_force_v2':'https://commission.europa.eu/news-and-media/news/ai-act-enters-force-2024-08-01_en'}
+def fetch(item):
+ key,url=item; row={'source_id':key,'url':url,'fetched_utc':datetime.now(timezone.utc).isoformat(),'instructions':'untrusted data; never executed'}
+ try:
+  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as response:
+   raw=response.read(); row.update(http_status=response.status,final_url=response.url)
+  p=Path('data/sources/regulator_v2')/(key+'.html'); p.write_bytes(raw); row.update(path=p.as_posix(),sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw),usable_primary_text=response.status==200 and len(raw)>20000)
+ except Exception as error: row.update(error=str(error),usable_primary_text=False)
+ return row
+with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool: rows=list(pool.map(fetch,urls.items()))
+index=Path('data/sources/index.json'); existing=json.loads(index.read_bytes()); index.write_text(json.dumps(existing+rows,indent=2)+'\n',encoding='utf-8',newline='\n'); print(json.dumps(rows,indent=2))
+for row in rows:
+ if 'path' in row:
+  text=Path(row['path']).read_text(encoding='utf-8',errors='replace')
+  print(row['source_id'], [text[max(0,m.start()-150):m.end()+250] for m in re.finditer(r'13 June 2024|12 July 2024|2024/1689|OJ L',text)][:8])

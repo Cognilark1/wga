@@ -1,0 +1,12 @@
+test_all_cited_source_bodies_match_pinned_hashes (tests.unit.test_regulator.RegulatorTests.test_all_cited_source_bodies_match_pinned_hashes) ... ok
+test_deployer_retention_and_production_key_evidence_remain_missing (tests.unit.test_regulator.RegulatorTests.test_deployer_retention_and_production_key_evidence_remain_missing) ... ok
+test_map_matches_normative_paragraphs_and_biometric_scope (tests.unit.test_regulator.RegulatorTests.test_map_matches_normative_paragraphs_and_biometric_scope) ... ok
+test_present_paths_exist_and_proposed_biometric_fields_are_absent (tests.unit.test_regulator.RegulatorTests.test_present_paths_exist_and_proposed_biometric_fields_are_absent) ... ok
+test_proposed_biometric_fields_define_retrieval_and_distinct_persons (tests.unit.test_regulator.RegulatorTests.test_proposed_biometric_fields_define_retrieval_and_distinct_persons) ... ok
+test_remote_scope_and_two_person_exception_follow_both_sources (tests.unit.test_regulator.RegulatorTests.test_remote_scope_and_two_person_exception_follow_both_sources) ... ok
+test_versioned_map_pins_sources_without_changing_the_frozen_artifact (tests.unit.test_regulator.RegulatorTests.test_versioned_map_pins_sources_without_changing_the_frozen_artifact) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.182s
+
+OK
