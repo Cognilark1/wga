@@ -4,6 +4,7 @@ The original single break-even control remains in data/attribution_phase_b.json 
 
 | Site | Stage | B0 control / mutant | B1 control / mutant | B2 control / mutant |
 | --- | --- | --- | --- | --- |
+| historical single break_even_holds (outside denominator) | semantic_rederivation | PASS / not separately mutated | PASS / not separately mutated | PASS / not separately mutated |
 | binding.anchor.authority | shared_closure_binding | PASS / FAIL (caught=true) | PASS / FAIL (caught=true) | PASS / FAIL (caught=true) |
 | binding.anchor.record_digest | shared_closure_binding | PASS / FAIL (caught=true) | PASS / FAIL (caught=true) | PASS / FAIL (caught=true) |
 | binding.anchor.timestamp_s | shared_closure_binding | PASS / FAIL (caught=true) | PASS / FAIL (caught=true) | PASS / FAIL (caught=true) |
