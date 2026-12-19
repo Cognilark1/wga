@@ -30,7 +30,8 @@ engineering checks are recorded separately in RESULTS. This does not promote
 the old run to PASS or establish L3 conformance.
 
 Command: the exact PowerShell/Python here-string in RESULTS.md.
-Observed process exit:1. Machine-readable result: data/prebuild_gate.json.
+Observed process exit:1. Machine-readable historical result is now archived at
+data/archive/prebuild_gate_rules0_14.json (Rule23); its contents are unchanged.
 
 ## Causes
 

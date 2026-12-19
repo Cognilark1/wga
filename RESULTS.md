@@ -3410,3 +3410,31 @@ exit: 0
   "scope": "Local engineering checks; no L3 certification or global novelty claim."
 }
 ```
+
+## Rule23: archive superseded gate
+
+Command: native PowerShell Get-FileHash before/after Move-Item -LiteralPath data/prebuild_gate.json -Destination data/archive/prebuild_gate_rules0_14.json.
+
+```json
+{
+  "archived_path": "data/archive/prebuild_gate_rules0_14.json",
+  "previous_path": "data/prebuild_gate.json",
+  "sha256": "56853f633ee0cd7b4062c4113d91e3d9a6e9cf73d6f0cbb8759d7aa4c56fef7e",
+  "status": "SUPERSEDED",
+  "superseded_by": "data/novelty_rules15.json",
+  "scope": "Historical Rules0-14 prebuild source gate. Current novelty assesses nineteen in-scope document targets, not all sixty-seven grouped rows."
+}
+```
+
+Historical FAIL and 67 unknown rows are retained byte-for-byte; current scoped novelty has unknown_bits0 over nineteen document targets. This is not a claim that all catalog rows are inspected.
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m unittest tests.unit.test_archive -v
+test_historical_failure_is_archived_without_rewriting_its_scope (tests.unit.test_archive.ArchiveTests.test_historical_failure_is_archived_without_rewriting_its_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit: 0
+```
