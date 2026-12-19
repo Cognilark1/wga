@@ -1,0 +1,79 @@
+{
+  "frozen_files_checked": 86,
+  "frozen_changes": [],
+  "git_diff_stat_frozen_and_preserved_metrics": "",
+  "runtime_commit": "b4c1164369074f2a4984a687fa94e938c63cb444",
+  "reproduced_0_of_360": true,
+  "recorded_tournament_exit": 1,
+  "epoch_o_run_count": 1,
+  "repeat": 5,
+  "raw_tournament_output_sha256": "5aaf056d024821fffb03e9e73139c339d5bc71c38d601ee264d5f937825d9b82",
+  "effective_n_semantic": 360,
+  "earlier_rejections": 180,
+  "submitted": 540,
+  "discrimination": "FAIL/TIE",
+  "latency_verdict": "latency limb unstable",
+  "post_hoc_original": true,
+  "original_runtime_commit": null,
+  "comparison_logic_unchanged": false,
+  "sites_in_changed_functions": 34,
+  "demonstrated_behavior_changes": 2,
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN",
+  "engineering_checks": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "--strict",
+        "src",
+        "tests",
+        "harness",
+        "check_project.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.writeup"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.docs_gate"
+      ],
+      "exit": 0
+    }
+  ],
+  "scope": "One epoch-O run at a recorded clean runtime commit; five repetitions reuse frozen vectors. Original evidence and failed discrimination gate remain intact."
+}

@@ -1,0 +1,106 @@
+{
+  "actual_page_count": 4,
+  "page_budget": {
+    "limit": 4,
+    "external": true,
+    "authority": "User acceptance requirement: WRITEUP <= four pages; retained in the M3 revision"
+  },
+  "source_sha256": "a81768f32444f6e7a040f0e58b739793d72452324d9fbe9d794edad7714ead79",
+  "pdf_sha256": "c09dbdc1982d9f36a167f5d826de428587770082f90c44ce2d9c4d30f18a1782",
+  "content_sha256": "fa98f7f0def9dad155330ec69daa3d44dd15949fb4b3b0439230193c02ee14cd",
+  "per_page": [
+    {
+      "page": 1,
+      "title": "1. The acceptance inversion",
+      "claim_ids": [
+        "F01",
+        "F03",
+        "C10",
+        "C01"
+      ],
+      "claim_count": 4,
+      "table_only_claims": [],
+      "source_word_count": 193
+    },
+    {
+      "page": 2,
+      "title": "2. Records and appraisal",
+      "claim_ids": [
+        "C03",
+        "C04",
+        "C19",
+        "C22"
+      ],
+      "claim_count": 4,
+      "table_only_claims": [],
+      "source_word_count": 162
+    },
+    {
+      "page": 3,
+      "title": "3. Repair and comparison",
+      "claim_ids": [
+        "C20",
+        "C21",
+        "C14",
+        "C02",
+        "C05",
+        "C06"
+      ],
+      "claim_count": 6,
+      "table_only_claims": [
+        "C21"
+      ],
+      "source_word_count": 315
+    },
+    {
+      "page": 4,
+      "title": "4. Bounded results and falsifiers",
+      "claim_ids": [
+        "C11",
+        "C12",
+        "C09",
+        "C07",
+        "C17"
+      ],
+      "claim_count": 5,
+      "table_only_claims": [
+        "C11"
+      ],
+      "source_word_count": 406
+    }
+  ],
+  "writeup_claims": 19,
+  "table_only_claims": {
+    "C11": [
+      "C10",
+      "C12"
+    ],
+    "C21": [
+      "C20"
+    ]
+  },
+  "claim_bodies_preserved": 18,
+  "claims_changed_or_lost": [],
+  "authorized_revisions": [
+    "C12"
+  ],
+  "claim_bodies_accounted_for": 19,
+  "claims_sacrificed_in_phase_m": [],
+  "secondary_claims_already_in_readme": [
+    "C15",
+    "C18"
+  ],
+  "scope": "Source-assigned claims per forced section page; actual four-page PDF and all four headings checked by renderer. Pre-M claim bodies are accounted for: unchanged bodies plus the explicit C12 provenance revision authorized by O.6. Its historical scope sentence remains in INSTRUMENTATION_LINK.md. Table limitations remain in the named contextual prose claims.",
+  "state": "CURRENT",
+  "pdf_path": "data/page_claim_epoch_o/WRITEUP.pdf",
+  "source_path": "WRITEUP.md",
+  "density_flags": [
+    {
+      "page": 4,
+      "source_word_count": 406,
+      "risk": "readability density exceeds 350 source words; table markup is included; content was not re-cut"
+    }
+  ],
+  "density_threshold_source_words": 350,
+  "supersedes": "data/page_claim_report_phase_m.json"
+}

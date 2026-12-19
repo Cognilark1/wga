@@ -14,3 +14,5 @@ The user acceptance requirement sets an external four-page limit. No font size o
 Source-assigned claims per forced section page; actual four-page PDF and all four headings checked by renderer. Whole pre-M claim bodies are preserved, including limitation sentences. Table limitations remain in the named contextual prose claims.
 
 Epoch O explicitly revised C12 to state the recorded-provenance outcome. The phase-M measurements above remain historical; their source and PDF copies are in data/page_budget_phase_m/. The current report accounts for 18 unchanged bodies and that one authorized revision.
+
+Phase-M page 4 has 392 source words plus its table. It is flagged above the 350-source-word threshold as a readability risk. Source and normalized content hashes now identify the archived M report; PDF byte hashes identify the retained copy. No content was re-cut. The current O report is in PAGE_BUDGET_CURRENT.md.

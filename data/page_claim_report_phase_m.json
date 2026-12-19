@@ -85,5 +85,18 @@
     "C15",
     "C18"
   ],
-  "scope": "Source-assigned claims per forced section page; actual four-page PDF and all four headings checked by renderer. Whole pre-M claim bodies are preserved, including limitation sentences. Table limitations remain in the named contextual prose claims."
+  "scope": "Source-assigned claims per forced section page; actual four-page PDF and all four headings checked by renderer. Whole pre-M claim bodies are preserved, including limitation sentences. Table limitations remain in the named contextual prose claims.",
+  "content_sha256": "45814babcd162e542200c18c087958d8a5fd7a41bb9c97d31a546a92e1448fa1",
+  "state": "HISTORICAL",
+  "pdf_path": "data/page_budget_phase_m/WRITEUP.pdf",
+  "source_path": "data/page_budget_phase_m/WRITEUP.md",
+  "density_flags": [
+    {
+      "page": 4,
+      "source_word_count": 392,
+      "risk": "readability density exceeds 350 source words; table markup is included; content was not re-cut"
+    }
+  ],
+  "density_threshold_source_words": 350,
+  "superseded_by": "data/page_claim_report_epoch_o.json"
 }

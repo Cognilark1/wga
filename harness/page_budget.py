@@ -28,7 +28,7 @@ def report(root: Path) -> dict[str, Any]:
     if set(tables) != set(support) or any(key not in current for keys in support.values() for key in keys):
         raise ValueError("table-only claims lack declared contextual limitations")
     return {"actual_page_count": pages["page_count"], "page_budget": pages["page_budget"],
-        "source_sha256": pages["source_sha256"], "pdf_sha256": pages["pdf_sha256"],
+        "source_sha256": pages["source_sha256"], "pdf_sha256": pages["pdf_sha256"], "content_sha256": pages["content_sha256"],
         "per_page": pages["page_claim_density"], "writeup_claims": len(current),
         "table_only_claims": support, "claim_bodies_preserved": len(prior) - len(changed), "claims_changed_or_lost": lost,
         "authorized_revisions": authorized, "claim_bodies_accounted_for": len(prior),

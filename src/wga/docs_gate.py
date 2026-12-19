@@ -8,8 +8,9 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from pypdf.errors import PdfReadError
 
-from wga.writeup import document, pagination
+from wga.writeup import content_fingerprint, document, pagination
 
 
 def ids(suite: unittest.TestSuite) -> set[str]:
@@ -116,6 +117,26 @@ def function_granularity_claims(text: str, name: str) -> list[str]:
     return [name + ": function-granular sites cannot be stated as changed comparisons"] if re.search(r"\b34\s+changed\s+comparison\s+sites\b", prose, re.I) else []
 
 
+def page_claim_reports(root: Path) -> list[str]:
+    failures = []
+    for path in (root / "data").glob("page_claim_report*.json"):
+        try:
+            value = json.loads(path.read_bytes())
+            if not re.fullmatch(r"[0-9a-f]{64}", value.get("content_sha256", "")):
+                failures.append(path.name + ": content_sha256 required")
+                continue
+            pdf, source = root / value["pdf_path"], root / value["source_path"]
+            if hashlib.sha256(pdf.read_bytes()).hexdigest() != value["pdf_sha256"] or hashlib.sha256(source.read_bytes()).hexdigest() != value["source_sha256"]:
+                failures.append(path.name + ": page-report source/PDF hash drift")
+            if content_fingerprint(pdf) != value["content_sha256"]:
+                failures.append(path.name + ": page-report content hash drift")
+            if value.get("state") == "CURRENT" and value["content_sha256"] != content_fingerprint(root / "data/WRITEUP.pdf"):
+                failures.append(path.name + ": current report content differs from latest render")
+        except (OSError, ValueError, KeyError, TypeError, PdfReadError):
+            failures.append(path.name + ": incomplete or invalid page/claim report")
+    return failures
+
+
 def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]:
     if ledger is None:
         ledger = yaml.safe_load((root / "claims/claims.yaml").read_text(encoding="utf-8"))
@@ -126,6 +147,7 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
     failures.extend(stale_result_claims((root / "RESULTS.md").read_text(encoding="utf-8")))
     failures.extend(results_digit_adjacency((root / "RESULTS.md").read_text(encoding="utf-8")))
     failures.extend(metric_lineage(root))
+    failures.extend(page_claim_reports(root))
     for markdown_path in [*root.glob("*.md"), *(root / "AUDIT_PACK").rglob("*.md")]:
         failures.extend(mutation_count_claims(markdown_path.read_text(encoding="utf-8"), markdown_path.name))
         failures.extend(function_granularity_claims(markdown_path.read_text(encoding="utf-8"), markdown_path.name))

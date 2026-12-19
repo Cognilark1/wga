@@ -67,7 +67,7 @@
       "source_word_count": 406
     }
   ],
-  "pdf_sha256": "c09dbdc1982d9f36a167f5d826de428587770082f90c44ce2d9c4d30f18a1782",
+  "pdf_sha256": "c04abb93cac1299e8408f8c3fae59f96ed8e68b20a073452056148d901122e8b",
   "command": [
     "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "--headless=new",
@@ -75,7 +75,7 @@
     "--no-first-run",
     "--no-default-browser-check",
     "--no-pdf-header-footer",
-    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-af46558a-76bf-4bab-aa22-6d395af8e525",
+    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-ea42db12-a1ee-4414-a77f-10bf8dea6a55",
     "--print-to-pdf=D:\\code\\wga\\data\\tmp\\WRITEUP.pdf.tmp",
     "file:///D:/code/wga/data/WRITEUP.html"
   ],
