@@ -1,0 +1,82 @@
+{
+  "source": "data/semantic_tournament.json",
+  "source_sha256": "4f04eb45451e32a2d3e660ab1c26b28422bae42c717f37f36366bfaa4089b74a",
+  "sampled_injections": [
+    {
+      "category": "S2_SET_TRUNCATE_RESIGN",
+      "seed": 20261219,
+      "index": 0,
+      "packet_digest": "b66e65a5dad6b7daddc7fec07b5ac6ba66c994c6b3a1d7417bb229b68f6c4bf3",
+      "snapshot_digest": "9e9aa6a5c4d311240625cce3083bd255f20f3581af2dfd9c18ea4f914fcbb303",
+      "origin_first": {
+        "terminal": "MISMATCH",
+        "first_failing_check": "shared_closure_binding",
+        "visited": [
+          "authentication",
+          "control_origin_appraisal",
+          "shared_closure_binding"
+        ]
+      },
+      "completeness_first": {
+        "terminal": "MISMATCH",
+        "first_failing_check": "shared_closure_binding",
+        "visited": [
+          "authentication",
+          "shared_closure_binding"
+        ]
+      },
+      "current_b2_terminal": "MISMATCH",
+      "original_origin_first": "VERIFIED",
+      "original_completeness_first": "VERIFIED"
+    },
+    {
+      "category": "S4_ANCHOR_DECLARED_ONLY",
+      "seed": 20261219,
+      "index": 0,
+      "packet_digest": "e5d599dd866342933f24bdc3b6a01184c50cbc676fd67f03a33bcbc128ff7862",
+      "snapshot_digest": "fd35da6b311136777b199128b35346c312b4011abb7b92060cd7772d0bbf3588",
+      "origin_first": {
+        "terminal": "MISMATCH",
+        "first_failing_check": "control_origin_appraisal",
+        "visited": [
+          "authentication",
+          "control_origin_appraisal"
+        ]
+      },
+      "completeness_first": {
+        "terminal": "MISMATCH",
+        "first_failing_check": "control_origin_appraisal",
+        "visited": [
+          "authentication",
+          "shared_closure_binding",
+          "completeness_binding",
+          "control_origin_appraisal"
+        ]
+      },
+      "current_b2_terminal": "MISMATCH",
+      "original_origin_first": "VERIFIED",
+      "original_completeness_first": "VERIFIED"
+    }
+  ],
+  "multi_fault_diagnostic": {
+    "kind": "synthetic simultaneous binding and origin faults; outside tournament denominator",
+    "origin_first": {
+      "terminal": "MISMATCH",
+      "first_failing_check": "control_origin_appraisal",
+      "visited": [
+        "authentication",
+        "control_origin_appraisal"
+      ]
+    },
+    "completeness_first": {
+      "terminal": "MISMATCH",
+      "first_failing_check": "shared_closure_binding",
+      "visited": [
+        "authentication",
+        "shared_closure_binding"
+      ]
+    }
+  },
+  "gate": "PASS",
+  "scope": "Ordering-only comparison on one signed recorded S2 and one S4 packet, with valid original controls. Current comparison predicates are held fixed. The synthetic multi-fault diagnostic changes attribution, not the terminal; none of these checks changes a tournament score."
+}

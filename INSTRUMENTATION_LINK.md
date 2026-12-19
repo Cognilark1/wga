@@ -25,3 +25,7 @@ The original limitation above is retained. A new run at runtime commit `b4c11643
 ## Function-granular site list
 
 The 34 entries in sites_in_changed_functions identify comparisons inside changed enclosing functions. They are not a field-level behavioral diff. There are 2 demonstrated ordering changes, 3 comparison-code hunks and 2 additive import hunks. The detailed behavior list is separate from its count. Epoch O metadata and the original post-hoc status are preserved.
+
+## Terminal invariance under reordered checks
+
+Both origin-first and completeness-first orderings yield MISMATCH on the sampled recorded S2 and S4 packets, with VERIFIED originals under both orderings. Their false-accept contribution is therefore unchanged. Their single-fault first-rejecting stage is also unchanged; the ordering change moves attribution when binding and origin faults coexist. A separate simultaneous-fault diagnostic confirms different first checks and the same MISMATCH terminal. These ordering-only controls hold the current predicates fixed and do not claim equivalence of every historical code path. Evidence: data/terminal_invariance_phase_q.json.
