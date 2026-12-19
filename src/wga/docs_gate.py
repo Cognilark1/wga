@@ -189,6 +189,13 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
     failures.extend(metric_lineage(root))
     failures.extend(page_claim_reports(root))
     failures.extend(editorial_budget(root))
+    from harness.regulator_review import verify as verify_regulator_map
+    try:
+        regulator = verify_regulator_map(root)
+        if regulator["status_counts"] != {"PARTIAL": 4, "NOT_IMPLEMENTED": 7} or regulator["legal_compliance_verified"]:
+            failures.append("regulator map: unsupported implementation/compliance status")
+    except (OSError, ValueError, KeyError, TypeError):
+        failures.append("regulator map: source/paragraph/map manifest drift or frozen artifact changed")
     from harness.epoch_context import validate_context
     failures.extend(validate_context(root))
     for markdown_path in [*root.glob("*.md"), *(root / "AUDIT_PACK").rglob("*.md")]:

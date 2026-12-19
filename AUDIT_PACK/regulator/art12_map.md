@@ -1,8 +1,11 @@
 ---
-map_version: "2.0"
+map_version: "3.0"
 reviewed_on: "2026-12-19"
 review_base_commit: "bebef72196aba3c8572bb7a75d2ec5b624ec3f83"
-publication_commit: "Resolve with git log -1 --format=%H -- AUDIT_PACK/regulator/art12_map.md"
+publication_commit: "c1c1575"
+publication_commit_scope: "Original v2 publication; this v3 revision is a later change, not content published at that commit"
+supersedes_manifest: "data/regulator_map_v2.json"
+paragraph_pins: "data/regulator_paragraphs_v3.json"
 legal_baseline: "Regulation (EU) 2024/1689; act dated 13 June 2024"
 official_journal: "OJ L, 2024/1689, 12.7.2024"
 consolidation_status: "Later amendments and corrigenda are not reflected; their effect on mapped provisions is unverified"
@@ -43,7 +46,31 @@ neither classifies a deployment nor establishes that a biometric use is lawful.
 This map covers only evidence fields WGA can supply as a component. The legal
 obligations concern the high-risk AI system and its responsible provider or
 deployer, not WGA independently of that system. Their control over logs must be
-established separately for Article 19(1) and Article 26(6).
+established separately for Article 19(1) (provider retention) and Article 26(6)
+(deployer retention). Article 19(2) separately requires relevant financial-institution
+providers to maintain logs within financial-services documentation; Article 26(6)'s
+second subparagraph does so for relevant financial-institution deployers.
+
+### Active involvement and distance are separate evidence
+
+Article 3(41)'s **without active involvement** condition concerns how a person
+participates in the identification, not where the server runs. **Typically at a
+distance** describes the usual context; it is not an absolute distance threshold.
+The proposed review records both facts and their assessment evidence. Unknown or
+missing evidence for either blocks an assessed classification; a known near
+distance alone does not exclude remote identification. Article 3(35)'s identification
+purpose and Article 3(36)'s one-to-one, sole-purpose verification exclusion must
+also be assessed. These examples screen the described event, not every use of a
+mixed-purpose deployment, Article 6 status or the legality of biometric use.
+
+| Example | Active involvement | Distance context | Proposed assessment of the described use |
+| --- | --- | --- | --- |
+| Passive camera, reference-database identification | Absent, with evidence | Distant, typical | Remote biometric identification candidate; Annex III 1(a) and permitted-use assessment still required |
+| User uploads a KYC photo to a remote server | Present in that identification, with evidence | Distant server; not proof of capture distance | Active involvement prevents this event satisfying the remote definition. KYC may be identification or one-to-one verification: assess the actual comparison/purpose, not the label |
+| Actively used phone unlock, solely confirming a claimed identity | Present | Near | One-to-one sole-purpose verification; excluded from Annex III 1(a), not an exemption from every AI Act route |
+
+The offline `harness/biometric_contract.py` checks the proposed evidence structure
+and these screening rules. It does not decide a deployment's legal classification.
 
 Reference intended-purpose assumption: a synthetic host executes autonomous
 requests and retains decision evidence for later audit; it performs no biometric
@@ -64,6 +91,12 @@ normative paragraphs are at lines 408-417 of
 lines 223-224 of `data/sources/regulator_v2/ai_act_service14_v2.readable.txt`;
 Article 26(6), including its financial-institution paragraph, is at lines
 219-220 of `data/sources/regulator_v2/ai_act_service26_v2.readable.txt`.
+Each cited normative excerpt has its own path, normalized paragraph text and
+SHA-256 in `data/regulator_paragraphs_v3.json`, including separately pinned
+independent reproductions. Line numbers are auxiliary locators only; verification
+resolves the text pin and fails on changed or ambiguous text. Whitespace is
+collapsed for hashing; wording is unchanged. Independent-rendering inline
+definition expansions are identified as reproduction text, not new requirements.
 Summaries and navigation text are not used as the requirements.
 
 F28-F30 corroborate these additional clauses with the separately fetched
@@ -76,8 +109,10 @@ not legal authenticity. The fetched Commission policy page and independent
 metadata also identify later amending legislation (F32). Later amendments and
 corrigenda are not reflected here; their effect on the mapped clauses has not
 been verified. This is a selected baseline evidence map, not consolidated
-current law. Resolve its publication commit with the command in the metadata;
-the review base is explicitly the preceding commit, not a claimed runtime.
+current law. Metadata pins the original v2 publication to `c1c1575`; v3 retains
+`data/regulator_map_v2.json` as its historical predecessor and records its own
+map hash in `data/regulator_map_v3.json`. Neither commit metadata nor a text hash
+establishes legal authenticity or a runtime.
 
 ## Field mapping
 
@@ -87,10 +122,10 @@ the review base is explicitly the preceding commit, not a claimed runtime.
 | Article 12(2)(a) | Identify situations presenting Article 79(1) risk or substantial modification | `action_detail.wga_ext.reason_code`, `missing_witness`, `witness_valid`, `policy_digest` | Intended-purpose risk taxonomy and modification-event mapping; missing-witness reasons alone do not establish legal risk classification | PARTIAL |
 | Article 12(2)(b) | Facilitate Article 72 post-market monitoring | `action_detail.wga_ext.domain`, `request`, `witness_hashes`, `resolver_refs` | Deployment/version linkage, longitudinal collection and the actual post-market monitoring process; signing-key provenance, custody/rotation and trust-root history are missing production assurance | PARTIAL |
 | Article 12(2)(c) | Monitor operation referred to in Article 26(5) | `outcome`, `record_phase`, `action_detail.wga_ext.decision`; VERIFIED/STALE/MISMATCH audit output | Operational monitoring, escalation ownership and deployer access; a local audit is not that operating process | PARTIAL |
-| Article 12(3)(a) | Conditional: only Annex III point 1(a) deployments; each use's start and end date/time | One DR `timestamp` and synthetic anchor time | Proposed `action_detail.biometric.use_start` and `use_end`, absent here; an anchored decision time is not a complete use period | NOT_IMPLEMENTED |
+| Article 12(3)(a) | Conditional: only Annex III point 1(a) deployments; each use's start and end date/time | One DR `timestamp` and synthetic anchor time | Proposed `action_detail.biometric.use_unit`, `use_start` and `use_end`, with purpose-specific boundary assessment, absent here; an anchored decision time is not a complete use period | NOT_IMPLEMENTED |
 | Article 12(3)(b) | Conditional: only Annex III point 1(a) deployments; reference database against which input was checked | Resolver pointers are available as a general binding mechanism | Proposed `action_detail.biometric.reference_database_ref` plus immutable version, absent here; a numeric RAG fixture is not a biometric reference database | NOT_IMPLEMENTED |
 | Article 12(3)(c) | Conditional: only Annex III point 1(a) deployments; input data whose search led to a match | Payload digests are available as a general binding mechanism | Proposed `action_detail.biometric.matched_input_ref` with authorized retrieval, absent here; an irrecoverable digest does not supply input data | NOT_IMPLEMENTED |
-| Article 12(3)(d) | Conditional: only Annex III point 1(a) deployments; identify natural persons verifying results under Article 14(5) | A synthetic `w_human_signoff` fixture | Proposed `action_detail.biometric.verifier_person_refs`: at least two distinct natural persons with competence, training and authority before action/decision on an identification, unless the documented Article 14(5) exception applies; identity and distinct-person count must be verifiable. No such identities are present here | NOT_IMPLEMENTED |
+| Article 12(3)(d) | Conditional: only Annex III point 1(a) deployments; identify natural persons verifying results under Article 14(5) | A synthetic `w_human_signoff` fixture | Proposed `action_detail.biometric.verifier_person_refs` and signed `distinctness_assertion`: at least two distinct natural persons with competence, training and authority before action/decision on an identification, unless the documented Article 14(5) exception applies; aliases do not establish distinctness. No such identities are present here | NOT_IMPLEMENTED |
 | Article 19(1) | Provider-controlled automatically generated Article 12(1) logs; appropriate-purpose retention of at least six months, unless applicable Union/national law provides otherwise, notably data-protection law | Signed records and immutable historical snapshots in the local experiment | Actual retention configuration, provider-control boundaries, legal overrides and durable retrieval; no retention period is enforced here | NOT_IMPLEMENTED |
 | Article 26(6) | Deployer-controlled automatically generated logs; appropriate-purpose retention of at least six months, unless applicable Union/national law provides otherwise, notably data-protection law; relevant financial-institution deployers maintain them within required documentation | Local signed records can be exported | Deployer-control boundaries, applicable purpose, legal override, durable retention/retrieval and financial-services documentation integration; provider retention does not establish deployer retention | NOT_IMPLEMENTED |
 | Article 19(2) | Relevant financial-institution providers keep logs within documentation under Union financial services law | Exportable local experiment records | Integration into the institution's required governance/documentation process | NOT_IMPLEMENTED |
@@ -112,11 +147,36 @@ must never stand in for a required but unresolved value.
 | Proposed field | Type / representation | Nullability and validation / access |
 | --- | --- | --- |
 | `applicability` | Enum `ANNEX_III_1_A`, `OUTSIDE_1_A`, `UNASSESSED`, plus opaque classification-assessment reference | Non-null; only an assessed `ANNEX_III_1_A` record activates the four biometric minimum rows. `UNASSESSED` does not establish exemption |
+| `classification_evidence` | Boolean `identification`, `sole_purpose_verification`, `active_involvement`; distance context enum `NEAR`, `DISTANT`; opaque `assessment_ref` URI | Missing/unknown facts prevent assessed screening. Identification and sole-purpose verification cannot both be asserted for the same comparison. Distance is required evidence, not a mandatory distant outcome; actual deployment/Article 6 assessment remains external |
+| `use_ref`, `use_unit`, `boundary_assessment_ref` | Opaque use URI; enum `DETECTION`, `SESSION`, `OPERATING_WINDOW`; opaque boundary/purpose assessment URI | Non-null for an applicable use. The units are proposed operational choices, not statutory enumerations; see selection rules below |
 | `use_start`, `use_end` | RFC 3339 date-time strings with explicit UTC offset | Non-null for an applicable recorded use; end must not precede start. Clock authority and lifecycle boundaries require separate evidence |
 | `reference_database_ref` | Object: `resolver_uri` (URI), `version_id` (non-empty string), `snapshot_digest` (64 lowercase hexadecimal SHA-256 characters) | Non-null for applicable use; binds an immutable database version and an authorized resolution pointer, not a digest alone |
 | `matched_input_ref` | Object: opaque `resolver_uri`, `payload_digest` (SHA-256), `retrieval_policy_ref` (opaque URI) | Non-null when a search produced a match; null only for an explicitly evidenced no-match result, never an unavailable input. Resolver enforces authenticated role/purpose authorization, records access and applies lawful minimization/retention; public disclosure contains no raw biometric input |
 | `verifier_person_refs` | Array of objects: opaque `person_ref` and `verification_receipt_ref` URIs | No null; count distinct resolved natural persons, not aliases or workload identities. Before action/decision on an identification, require at least two competent, trained, authorized natural persons unless a documented exception applies. Empty only for an evidenced no-verification-required event, not missing signoff |
+| `distinctness_assertion` | Signed object: trusted `issuer_ref`, `use_ref`, `persons[]` of `person_ref` and scoped non-empty `subject_token`, `identity_resolution_method_ref`, RFC 3339 `issued_at`/`expires_at`, P-256 `signature` over RFC 8785 canonical body | Required when relying on two-person verification; binds exactly the verifier ref set and this use. Verify against an independently configured resolver key and valid time interval; require distinct refs AND distinct resolved subject tokens. A resolver maps aliases of one person to the same token within this assertion scope. No national ID or public hash of it is disclosed |
 | `oversight_exception_ref` | Nullable opaque URI to a legal applicability assessment | Required when relying on Article 14(5)'s second subparagraph; otherwise null. It must establish the listed purpose and applicable Union/national law's disproportionality determination, not operator self-declaration |
+
+For an individual bounded search/identification attempt, select `DETECTION` and
+record its actual start/end. For an explicitly bounded interaction containing
+multiple searches, select `SESSION` only when the purpose assessment explains
+that unit and links the searches to it. For continuous cameras, select
+`OPERATING_WINDOW` only with documented activation/deactivation or other
+purpose-justified boundaries, complete event linkage and coverage; an arbitrary
+calendar day is not sufficient. The offline checker pairs those units with
+`INDIVIDUAL_SEARCH`, `BOUNDED_SESSION`, `CONTINUOUS_OPERATION` lifecycle evidence
+and rejects reversed or timezone-free intervals. It cannot prove that the chosen
+boundaries satisfy the legal meaning of each use, that every event is linked or
+that a running window has been closed. Missing ends remain missing evidence.
+
+Opaque person URIs alone prove no distinctness. A resolver's signed assertion
+must be resolvable to its identity-resolution method and supporting evidence
+through authorized access, scoped to this use, and subject to issuer/key custody,
+rotation and revocation review. The offline checker rejects forged assertions,
+expired assertions, a different use/ref set and two aliases carrying the same
+subject token. Distinct tokens are an attestation, not independent proof of
+identity: a dishonest resolver can invent them. Qualification, independent
+verification and lawful identity processing remain additional evidence, not
+properties established by the signature or this prototype.
 
 Article 14(5)'s two-person requirement does not apply to the specified law
 enforcement, migration, border control or asylum uses **where Union or national
@@ -134,6 +194,7 @@ retrieved for the applicable period. Cryptographic binding and semantic replay
 can detect specified inconsistencies in supplied records; they do not prove
 payload truth, complete lifecycle capture, lawful biometric use or legal
 conformity. A reviewer must inspect the missing operational evidence in each row.
+This map fails if a reviewer treats the proposed contract as implemented.
 
 ## Pinned sources
 
@@ -148,5 +209,9 @@ conformity. A reviewer must inspect the missing operational evidence in each row
 - [Commission policy context](../../data/sources/regulator_v2/ai_act_commission_policy_v2.html): identifies later legislation; not a consolidated legal text.
 
 The offline tests verify the paragraph inventory, scope distinctions, present
-field paths, explicit implementation gaps and hashes of these source bodies.
+field paths, explicit implementation gaps and source/paragraph hashes. They also
+exercise UNASSESSED row activation, missing active-involvement/distance evidence,
+known near distance, unit/interval errors and signed distinctness assertions with
+alias, signature and context faults. These are proposed-contract semantics;
+they do not implement a biometric collector or certify a legal interpretation.
 Passing those tests establishes the integrity of this map, not legal compliance.

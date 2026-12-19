@@ -123,12 +123,15 @@ class RegulatorTests(unittest.TestCase):
         self.assertFalse(result["tournament_rerun"])
         self.assertFalse(result["pdf_rendered"])
         metadata = manifest["metadata"]
-        self.assertEqual(metadata["map_version"], "2.0")
+        self.assertEqual(metadata["map_version"], "3.0")
         self.assertEqual(metadata["official_journal"], "OJ L, 2024/1689, 12.7.2024")
         self.assertIn("13 June 2024", metadata["legal_baseline"])
         self.assertIn("not reflected", metadata["consolidation_status"])
         self.assertIn("unverified", metadata["consolidation_status"])
-        self.assertIn("git log", metadata["publication_commit"])
+        self.assertEqual(metadata["publication_commit"], "c1c1575")
+        self.assertIn("Original v2 publication", metadata["publication_commit_scope"])
+        self.assertEqual(manifest["supersedes"]["path"], "data/regulator_map_v2.json")
+        self.assertEqual(hashlib.sha256(Path(manifest["supersedes"]["path"]).read_bytes()).hexdigest(), manifest["supersedes"]["sha256"])
 
     @level("L0")
     def test_proposed_biometric_fields_define_retrieval_and_distinct_persons(self) -> None:

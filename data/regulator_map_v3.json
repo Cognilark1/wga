@@ -1,0 +1,253 @@
+{
+  "map": {
+    "path": "AUDIT_PACK/regulator/art12_map.md",
+    "sha256": "c4d77176ac1a8cd58612502d45f5269012b4ad324ad319996d121762badc732f"
+  },
+  "metadata": {
+    "map_version": "3.0",
+    "reviewed_on": "2026-12-19",
+    "review_base_commit": "bebef72196aba3c8572bb7a75d2ec5b624ec3f83",
+    "publication_commit": "c1c1575",
+    "publication_commit_scope": "Original v2 publication; this v3 revision is a later change, not content published at that commit",
+    "supersedes_manifest": "data/regulator_map_v2.json",
+    "paragraph_pins": "data/regulator_paragraphs_v3.json",
+    "legal_baseline": "Regulation (EU) 2024/1689; act dated 13 June 2024",
+    "official_journal": "OJ L, 2024/1689, 12.7.2024",
+    "consolidation_status": "Later amendments and corrigenda are not reflected; their effect on mapped provisions is unverified"
+  },
+  "sources": [
+    {
+      "source_id": "ai_act_service",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12",
+      "raw": {
+        "path": "data/sources/ai_act_service.txt",
+        "sha256": "e8b360165eda3c0fe87e5103544aef076643bddfafa6c2718a14781b9ba0309a"
+      },
+      "readable": {
+        "path": "data/sources/ai_act_service.readable.txt",
+        "sha256": "85a90cd7a212b090dcefb24dd53a0192d2f42dedbe02b0891eba30ce838da6b8"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_independent",
+      "url": "https://artificialintelligenceact.eu/article/12/",
+      "raw": {
+        "path": "data/sources/ai_act_independent.txt",
+        "sha256": "2cbfdfd409157c15a5929fa1965b9564bb7f66ff50cdea4662486baf7753763e"
+      },
+      "readable": {
+        "path": "data/sources/ai_act_independent.readable.txt",
+        "sha256": "11056f5d8f5106d5bf9a3ab5e8b79816ee070532693779a3e800d368eff91aba"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_service19",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-19",
+      "raw": {
+        "path": "data/sources/ai_act_service19.txt",
+        "sha256": "59c962685e4b132f66677e20440e8f50d7d2d605a552e676760b8d025c0855ba"
+      },
+      "readable": {
+        "path": "data/sources/ai_act_service19.readable.txt",
+        "sha256": "c7b2848512eb2bfbee7d4426d69d1edcb9f74ee882d29e03a0464bc2fb4d7a7b"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_independent19",
+      "url": "https://artificialintelligenceact.eu/article/19/",
+      "raw": {
+        "path": "data/sources/ai_act_independent19.txt",
+        "sha256": "0069168468f7189bc238555deb9ad296f1e1892872e4fa6f0e9f41a59b7f6c49"
+      },
+      "readable": {
+        "path": "data/sources/ai_act_independent19.readable.txt",
+        "sha256": "74fd5c8d30d9da7727556daa49718841379a3c56461762504e93fc8be005922b"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_service6",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6",
+      "raw": {
+        "path": "data/sources/ai_act_service6.txt",
+        "sha256": "f6b9706a8bc874f76321926467d5b723c4d6efa5feada673f4420507c728b350"
+      },
+      "readable": {
+        "path": "data/sources/ai_act_service6.readable.txt",
+        "sha256": "27dfa7c146584d56fb9d21a895a80a7626553c6bb93bc04c599469bb0d191778"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_independent6",
+      "url": "https://artificialintelligenceact.eu/article/6/",
+      "raw": {
+        "path": "data/sources/ai_act_independent6.txt",
+        "sha256": "4bb5282cb7b4837729d36f583a81fa132a7a91f877582a0d3f69280eac5702e8"
+      },
+      "readable": {
+        "path": "data/sources/ai_act_independent6.readable.txt",
+        "sha256": "3d2ed40cf8ae79719bb9990662a0a044617ea4fea457efa8a8d01df621951ac5"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_service_annex3",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3",
+      "raw": {
+        "path": "data/sources/ai_act_service_annex3.txt",
+        "sha256": "fefb4a04694c2731d75b2daec51d8da6164d758ef1f556b8a20eb1c6600708b7"
+      },
+      "readable": {
+        "path": "data/sources/ai_act_service_annex3.readable.txt",
+        "sha256": "91129337e08edb2bf08359cccba5e9c033ff91c961ed4372f40338492e12d4a7"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_independent_annex3",
+      "url": "https://artificialintelligenceact.eu/annex/3/",
+      "raw": {
+        "path": "data/sources/ai_act_independent_annex3.txt",
+        "sha256": "6ed7252f699b6ebf62beff60cad5b8dce5ea3e74f23cd47d3b96b6e03b0de799"
+      },
+      "readable": {
+        "path": "data/sources/ai_act_independent_annex3.readable.txt",
+        "sha256": "25c93697540452748a5f6a0e888f6eda5de5840da1f68d785bdbe586d150fca3"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_service3_v2",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3",
+      "raw": {
+        "path": "data/sources/regulator_v2/ai_act_service3_v2.html",
+        "sha256": "28ab604c1962446deb2a9457bac7a1aab6a41ab1e9560ba2ec4c80f113da8e67"
+      },
+      "readable": {
+        "path": "data/sources/regulator_v2/ai_act_service3_v2.readable.txt",
+        "sha256": "030bfa7c181a7095d2318b0b2368d09bde4ed14ee441dd97120a1563a265514c"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_independent3_v2",
+      "url": "https://artificialintelligenceact.eu/article/3/",
+      "raw": {
+        "path": "data/sources/regulator_v2/ai_act_independent3_v2.html",
+        "sha256": "71878fb3d284908ffa66d3c069d09df7d77988a936174bb1d1f4bfa20303f734"
+      },
+      "readable": {
+        "path": "data/sources/regulator_v2/ai_act_independent3_v2.readable.txt",
+        "sha256": "ce1e2ea564b04d79b8ccc25747ac27d788534c836bf57d91e240a50c1e20bb7b"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_service14_v2",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14",
+      "raw": {
+        "path": "data/sources/regulator_v2/ai_act_service14_v2.html",
+        "sha256": "a4c51435d62d8071ce7e53cc6f7f84fef993eb0b030080d5068c010dc0cc87f7"
+      },
+      "readable": {
+        "path": "data/sources/regulator_v2/ai_act_service14_v2.readable.txt",
+        "sha256": "e1010daad7928c0766ec224960430e751c83f116afcfb0129602dfeb9a74eb51"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_independent14_v2",
+      "url": "https://artificialintelligenceact.eu/article/14/",
+      "raw": {
+        "path": "data/sources/regulator_v2/ai_act_independent14_v2.html",
+        "sha256": "521b114dfa18a5dfd7ae786056c362526660edb865924ff86ab56811ee332b72"
+      },
+      "readable": {
+        "path": "data/sources/regulator_v2/ai_act_independent14_v2.readable.txt",
+        "sha256": "3ab08e8cc92317fa467e1187a50dff47a6636c78c40a9bbd5833d10f86a193ca"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_service26_v2",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26",
+      "raw": {
+        "path": "data/sources/regulator_v2/ai_act_service26_v2.html",
+        "sha256": "142108321a49d7c2f4ff31a52ab4975796d09bd1fe81875ca58de499101c4680"
+      },
+      "readable": {
+        "path": "data/sources/regulator_v2/ai_act_service26_v2.readable.txt",
+        "sha256": "46d068e5f2e0bc8565c7240d9d5f56afb8ee3de6dbcd3d9cf43fd2bc773a0a6b"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_independent26_v2",
+      "url": "https://artificialintelligenceact.eu/article/26/",
+      "raw": {
+        "path": "data/sources/regulator_v2/ai_act_independent26_v2.html",
+        "sha256": "bf54bbd2d7204bfb22d9f28f6eef6b0d460b35cfefc6b64de0216bfc2a2e8d37"
+      },
+      "readable": {
+        "path": "data/sources/regulator_v2/ai_act_independent26_v2.readable.txt",
+        "sha256": "1a754659505a02fcc3c56bece942aa5ef52f2a2e0901c936a427b63bdf20ee50"
+      },
+      "scope": "selected normative paragraphs in published reproductions"
+    },
+    {
+      "source_id": "ai_act_full_independent_v2",
+      "url": "https://artificialintelligenceact.eu/the-act/",
+      "raw": {
+        "path": "data/sources/regulator_v2/ai_act_full_independent_v2.html",
+        "sha256": "a88370efb2c57fbf40caf624dacbfa41c270cfecbf67843185b9f07f5d4235af"
+      },
+      "readable": {
+        "path": "data/sources/regulator_v2/ai_act_full_independent_v2.readable.txt",
+        "sha256": "9736e2c0cdb8ac6b68659b9984b0f75968ca10da77f276170f6ef1740235d7ef"
+      },
+      "scope": "metadata/context only"
+    },
+    {
+      "source_id": "ai_act_wikipedia_identity_v2",
+      "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+      "raw": {
+        "path": "data/sources/regulator_v2/ai_act_wikipedia_identity_v2.html",
+        "sha256": "f913ba5c3e030661b5e298ff8817db428c904b66d5a9dff76fdaab5253b842c2"
+      },
+      "readable": null,
+      "scope": "metadata/context only"
+    },
+    {
+      "source_id": "ai_act_commission_policy_v2",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "raw": {
+        "path": "data/sources/regulator_v2/ai_act_commission_policy_v2.html",
+        "sha256": "a32d2f90f25113b9839950aad3e18cab500bdad355bbfb1ce0b1fb2e2cc2ffc4"
+      },
+      "readable": null,
+      "scope": "metadata/context only"
+    }
+  ],
+  "supersedes": {
+    "path": "data/regulator_map_v2.json",
+    "sha256": "e9f06cc27e68a6c50f4246de3f3216f3ddf9464c2a6219388e132a3d89484893"
+  },
+  "paragraph_pins": {
+    "path": "data/regulator_paragraphs_v3.json",
+    "sha256": "0349d6d4d72b2721a65ad17fa1209593324d9de8522eb06a9d73405d723ffcb0"
+  },
+  "paragraph_count": 50,
+  "requirement_rows": 11,
+  "status_counts": {
+    "PARTIAL": 4,
+    "NOT_IMPLEMENTED": 7
+  },
+  "source_status": "Corroborated reproductions for selected clauses; citation metadata separately scoped. Authentic OJ fetch failed. Current consolidation is unverified.",
+  "proposed_fields_implemented": false,
+  "legal_compliance_verified": false,
+  "offline_validator_scope": "Proposed-contract evidence screening only; no legal classification, biometric collector or production retention"
+}
