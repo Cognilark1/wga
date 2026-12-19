@@ -37,7 +37,7 @@ def compare(candidate: dict[str, Any], baseline: dict[str, Any]) -> str:
     return "NO_DOMINANCE"
 
 
-def run(contestants: list[Contestant], per_category: int = 50) -> dict[str, Any]:
+def run(contestants: list[Contestant], per_category: int = 50, seed: int = 20261219) -> dict[str, Any]:
     if per_category < 50:
         raise ValueError("below frozen below-L3 corruption threshold")
     samples = [fixture(domain, condition) for domain in MINIMA
@@ -45,7 +45,7 @@ def run(contestants: list[Contestant], per_category: int = 50) -> dict[str, Any]
     records: dict[str, list[dict[str, Any]]] = {c.name: [] for c in contestants}
     corruption_rows: dict[str, list[dict[str, Any]]] = {c.name: [] for c in contestants}
     barriers = {c.name: Barrier() for c in contestants}
-    rng = random.Random(20261219)
+    rng = random.Random(seed)
     errors: dict[str, list[str]] = {c.name: [] for c in contestants}
     packets: dict[tuple[str, str], dict[str, Any]] = {}
     for sample in samples:
@@ -109,7 +109,7 @@ def run(contestants: list[Contestant], per_category: int = 50) -> dict[str, Any]
         "warning_rows": [{"contestant": name, "warning": s["deferral_warning"]} for name, s in scores.items() if not s["ternary"]],
         "kill_b1_beats_b0": comparisons.get("B1 opa_bound_log") == "BASELINE_WIN",
         "raw_originals": records, "raw_corruptions": corruption_rows,
-        "snapshots": [json.loads(s.snapshot_bytes) for s in samples], "seed": 20261219,
+        "snapshots": [json.loads(s.snapshot_bytes) for s in samples], "seed": seed,
         "per_category": per_category,
         "scope": "Signed synthetic trust snapshots; real OPA/Cedar; AAT-11 shape only. No live SPIFFE, RFC3161, SCITT/Tessera, L3 or production cost claim.",
         "latency_definition": "W1-W4 record creation plus W8 audit; warm long-lived OPA; excludes binary startup and snapshot fixture creation.",
@@ -124,24 +124,45 @@ def main() -> None:
     parser.add_argument("--baselines-only", action="store_true")
     parser.add_argument("--semantic", action="store_true")
     parser.add_argument("--require-discrimination", action="store_true")
+    parser.add_argument("--repeat", type=int, default=5)
+    parser.add_argument("--source", type=Path, default=Path("data/semantic_tournament.json"))
     args = parser.parse_args()
-    with Opa(Path.cwd()) as engine:
-        contestants: list[Contestant] = [OpaBoundLog(engine)]
-        if args.baselines_only:
-            from harness.b2 import AatShape
-            contestants.append(AatShape())
-        elif not args.b1_only:
-            from harness.b0 import WgaCandidate
-            from harness.b2 import AatShape
-            contestants = [WgaCandidate(), OpaBoundLog(engine), AatShape()]
-        if args.semantic:
-            from harness.semantic import run as semantic_run
-            report = semantic_run(contestants, compare)
-        else:
-            report = run(contestants)
+    if args.repeat < 1 or args.out.exists():
+        raise ValueError("repeat must be positive and output must be a new file")
+    if args.semantic and (args.b1_only or args.baselines_only):
+        raise ValueError("semantic comparison requires all three contestants")
+    from harness.repeated import combine, replay
+    source: dict[str, Any] = json.loads(args.source.read_bytes()) if args.semantic else {}
+    repetitions = []
+    for repetition in range(1, args.repeat + 1):
+        with Opa(Path.cwd()) as engine:
+            contestants: list[Contestant] = [OpaBoundLog(engine)]
+            if args.baselines_only:
+                from harness.b2 import AatShape
+                contestants.append(AatShape())
+            elif not args.b1_only:
+                from harness.b0 import WgaCandidate
+                from harness.b2 import AatShape
+                contestants = [WgaCandidate(), OpaBoundLog(engine), AatShape()]
+            if args.semantic:
+                current = replay(source, contestants, compare, repetition)
+            else:
+                current = run(contestants, seed=20261219 + repetition)
+            current["opa_pid"] = engine.process.pid if engine.process is not None else None
+            repetitions.append(current)
+            print(json.dumps({"repetition": repetition, "opa_pid": current["opa_pid"],
+                "medians": {k: v["median_ms"] for k, v in current["scores"].items()}}), flush=True)
+    report = combine(repetitions, compare, Path.cwd())
+    if args.semantic:
+        report["source_path"] = args.source.as_posix()
+        report["source_sha256"] = hashlib.sha256(args.source.read_bytes()).hexdigest()
     args.out.write_bytes(canonical(report) + b"\n")
-    summary = {k: v for k, v in report.items() if not k.startswith("raw") and k not in ("snapshots", "vectors")}
+    summary = {k: v for k, v in report.items() if not k.startswith("raw") and k not in ("snapshots", "vectors", "repetitions")}
     print(json.dumps(summary, indent=2))
+    if args.semantic and not all(s["scored"] and s["original_verified"] == 540
+            and s["positive_admits"] == 540 for r in repetitions for s in r["scores"].values()):
+        print("engineering controls: FAIL")
+        raise SystemExit(2)
     if args.require_discrimination and report["comparisons"] and all(v == "TIE" for v in report["comparisons"].values()):
         print("discrimination: FAIL (all comparisons TIE; pre-registered demotion applies)")
         raise SystemExit(1)
