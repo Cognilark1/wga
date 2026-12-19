@@ -46,7 +46,7 @@ C05:
     median latency. Equal false-accept counts are reported as ties; an invalid-shaped
     contestant is unscored.
   test_id: tests.unit.test_candidate.CandidateTests.test_winner_requires_strict_false_accept_and_latency_constraint
-  level: L1
+  level: L0
   source_status: LOCAL_TESTED
 C06:
   text: The source probe reviews nineteen pinned document targets, with explicit expanded

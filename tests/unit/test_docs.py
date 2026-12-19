@@ -35,7 +35,7 @@ class DocsTests(unittest.TestCase):
     @level("L0")
     def test_text_drift_missing_test_and_single_source_fail(self) -> None:
         ledger = yaml.safe_load(Path("claims/claims.yaml").read_text(encoding="utf-8"))
-        for field, value in (("text", "drift"), ("test_id", "tests.missing"), ("source_status", "SINGLE_SOURCE")):
+        for field, value in (("text", "drift"), ("test_id", "tests.missing"), ("source_status", "SINGLE_SOURCE"), ("level", "L3")):
             altered = copy.deepcopy(ledger)
             altered["F01"][field] = value
             self.assertEqual(evaluate(Path.cwd(), altered)["status"], "FAIL")

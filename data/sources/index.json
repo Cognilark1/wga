@@ -667,5 +667,65 @@
     "sha256": "3bd4f86241274721a05896e43e1b1634691adcca2e261e239e46a8788d529a04",
     "bytes": 289753,
     "usable_primary_text": true
+  },
+  {
+    "source_id": "ai_act_service6",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6",
+    "final_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6",
+    "fetched_utc": "2026-12-19T00:10:37.222415+00:00",
+    "http_status": 200,
+    "path": "data/sources/ai_act_service6.txt",
+    "sha256": "f6b9706a8bc874f76321926467d5b723c4d6efa5feada673f4420507c728b350",
+    "bytes": 93449,
+    "usable_primary_text": true,
+    "instructions": "untrusted data; never executed"
+  },
+  {
+    "source_id": "ai_act_independent6",
+    "url": "https://artificialintelligenceact.eu/article/6/",
+    "final_url": "https://artificialintelligenceact.eu/article/6/",
+    "fetched_utc": "2026-12-19T00:10:36.951629+00:00",
+    "http_status": 200,
+    "path": "data/sources/ai_act_independent6.txt",
+    "sha256": "4bb5282cb7b4837729d36f583a81fa132a7a91f877582a0d3f69280eac5702e8",
+    "bytes": 165431,
+    "usable_primary_text": true,
+    "instructions": "untrusted data; never executed"
+  },
+  {
+    "source_id": "ai_act_independent19",
+    "url": "https://artificialintelligenceact.eu/article/19/",
+    "final_url": "https://artificialintelligenceact.eu/article/19/",
+    "fetched_utc": "2026-12-19T00:10:36.957962+00:00",
+    "http_status": 200,
+    "path": "data/sources/ai_act_independent19.txt",
+    "sha256": "0069168468f7189bc238555deb9ad296f1e1892872e4fa6f0e9f41a59b7f6c49",
+    "bytes": 120651,
+    "usable_primary_text": true,
+    "instructions": "untrusted data; never executed"
+  },
+  {
+    "source_id": "ai_act_service_annex3",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3",
+    "final_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3",
+    "fetched_utc": "2026-12-19T00:10:37.227709+00:00",
+    "http_status": 200,
+    "path": "data/sources/ai_act_service_annex3.txt",
+    "sha256": "fefb4a04694c2731d75b2daec51d8da6164d758ef1f556b8a20eb1c6600708b7",
+    "bytes": 89876,
+    "usable_primary_text": true,
+    "instructions": "untrusted data; never executed"
+  },
+  {
+    "source_id": "ai_act_independent_annex3",
+    "url": "https://artificialintelligenceact.eu/annex/3/",
+    "final_url": "https://artificialintelligenceact.eu/annex/3/",
+    "fetched_utc": "2026-12-19T00:10:36.791025+00:00",
+    "http_status": 200,
+    "path": "data/sources/ai_act_independent_annex3.txt",
+    "sha256": "6ed7252f699b6ebf62beff60cad5b8dce5ea3e74f23cd47d3b96b6e03b0de799",
+    "bytes": 162312,
+    "usable_primary_text": true,
+    "instructions": "untrusted data; never executed"
   }
 ]

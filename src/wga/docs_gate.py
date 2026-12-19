@@ -21,10 +21,23 @@ def ids(suite: unittest.TestSuite) -> set[str]:
     return result
 
 
+def test_levels(suite: unittest.TestSuite) -> dict[str, str | None]:
+    result: dict[str, str | None] = {}
+    for item in suite:
+        if isinstance(item, unittest.TestSuite):
+            result.update(test_levels(item))
+        elif isinstance(item, unittest.TestCase):
+            method = getattr(item, item.id().rsplit(".", 1)[1])
+            result[item.id()] = getattr(method, "wga_level", None)
+    return result
+
+
 def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]:
     if ledger is None:
         ledger = yaml.safe_load((root / "claims/claims.yaml").read_text(encoding="utf-8"))
-    tests = ids(unittest.defaultTestLoader.discover(str(root / "tests"), top_level_dir=str(root)))
+    suite = unittest.defaultTestLoader.discover(str(root / "tests"), top_level_dir=str(root))
+    tests = ids(suite)
+    levels = test_levels(suite)
     failures = []
     used = set()
     try:
@@ -50,6 +63,8 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
                 failures.append(name + ": text drift " + key)
             if claim["test_id"] not in tests:
                 failures.append(name + ": missing test " + key)
+            elif levels.get(claim["test_id"]) != claim["level"]:
+                failures.append(name + ": claim/test level drift " + key)
             if key in ("F01", "F03"):
                 register = (root / "VERIFY.md").read_text(encoding="utf-8")
                 row = next((s for s in register.splitlines() if s.startswith("| " + key + " |")), "")
@@ -57,7 +72,11 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
                     failures.append(name + ": source register does not corroborate " + key)
             if name == "WRITEUP.md" and claim["source_status"] in ("SINGLE_SOURCE", "RECALL_ONLY", "CONTRADICTED"):
                 failures.append(name + ": banned source status " + key)
+    untagged = [key for key, value in levels.items() if value not in ("L0", "L1", "L2", "L3")]
+    if untagged:
+        failures.append("untagged tests: " + str(untagged))
     return {"status": "FAIL" if failures else "PASS", "claims_used": len(used),
+        "tagged_tests_percent": 100 * (len(levels) - len(untagged)) / len(levels) if levels else 0,
         "tests_available": len(tests), "failures": failures,
         "scope": "Text-to-test binding; local full test execution is separately recorded in RESULTS."}
 

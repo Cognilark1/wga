@@ -1,4 +1,4 @@
-# Contribution recount: two strong candidates, three contested, two covered
+# Documented extension to OPA-bound logs
 
 ## Rule20 pre-registration (before semantic results)
 
@@ -27,6 +27,8 @@ is reported as technically correct, practically expensive, not a win.
 comparison is TIE. The user's Rules20-24 explicitly require writing a TIE and
 then completing PDF, archive and Art12 work; that diagnostic does not stop those
 authorized steps or become a conformance PASS.
+
+## Historical candidate recount: two strong, three contested, two covered
 
 These labels rank investigation priority. STRONG does not mean demonstrated
 novelty or superiority. The current bounded tournament gives B0-B1 and B0-B2

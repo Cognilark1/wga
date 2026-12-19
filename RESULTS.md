@@ -3438,3 +3438,1067 @@ Ran 1 test in 0.001s
 OK
 exit: 0
 ```
+
+## Exact checks: rule24_final
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m mypy src tests check_project.py harness
+Success: no issues found in 43 source files
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.writeup
+{
+  "page_count": 4,
+  "source_sha256": "8d0ce9d1c7325cf16005989df563873c20c5024dc36472dff669643d6b94c945",
+  "pdf_sha256": "86528984934bad6d8cdd9680d75175b894a8120a20bc2d77633577b94ad6241b",
+  "command": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--no-pdf-header-footer",
+    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-4a72ebef-7469-4b03-9fcb-b8f474063e53",
+    "--print-to-pdf=D:\\code\\wga\\data\\tmp\\WRITEUP.pdf.tmp",
+    "file:///D:/code/wga/data/WRITEUP.html"
+  ],
+  "stable_samples": 2,
+  "sample_interval_ms": 250,
+  "timeout_s": 30,
+  "atomic_publish": true,
+  "status": "PASS",
+  "scope": "Actual A4 PDF page count; no scientific or L3 claim."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m unittest discover -s tests -t . -v
+test_historical_failure_is_archived_without_rewriting_its_scope (tests.unit.test_archive.ArchiveTests.test_historical_failure_is_archived_without_rewriting_its_scope) ... ok
+test_b1_real_opa_bound_records_and_barrier (tests.unit.test_baseline.BaselineTests.test_b1_real_opa_bound_records_and_barrier) ... ok
+test_b2_completeness_and_no_costed_repair (tests.unit.test_baseline.BaselineTests.test_b2_completeness_and_no_costed_repair) ... ok
+test_resigned_corruptions_cannot_pass_b1 (tests.unit.test_baseline.BaselineTests.test_resigned_corruptions_cannot_pass_b1) ... ok
+test_shape_rejects_invalid_identity_and_missing_decision_detail (tests.unit.test_baseline.BaselineTests.test_shape_rejects_invalid_identity_and_missing_decision_detail) ... ok
+test_break_even_unknown_equal_and_negative_costs_deny (tests.unit.test_candidate.CandidateTests.test_break_even_unknown_equal_and_negative_costs_deny) ... ok
+test_candidate_rederives_every_corruption (tests.unit.test_candidate.CandidateTests.test_candidate_rederives_every_corruption) ... ok
+test_cosignature_declarations_do_not_manufacture_time (tests.unit.test_candidate.CandidateTests.test_cosignature_declarations_do_not_manufacture_time) ... ok
+test_fresh_valid_anchor_does_not_prove_sufficient_evidence (tests.unit.test_candidate.CandidateTests.test_fresh_valid_anchor_does_not_prove_sufficient_evidence) ... ok
+test_malformed_inputs_and_duplicate_keys (tests.unit.test_candidate.CandidateTests.test_malformed_inputs_and_duplicate_keys) ... ok
+test_outcome_phase_and_numeric_boolean_forgery_fail (tests.unit.test_candidate.CandidateTests.test_outcome_phase_and_numeric_boolean_forgery_fail) ... ok
+test_stale_keeps_historical_verdict_and_blocks_new_execution (tests.unit.test_candidate.CandidateTests.test_stale_keeps_historical_verdict_and_blocks_new_execution) ... ok
+test_winner_requires_strict_false_accept_and_latency_constraint (tests.unit.test_candidate.CandidateTests.test_winner_requires_strict_false_accept_and_latency_constraint) ... ok
+test_actual_pdf_has_four_current_pages (tests.unit.test_docs.DocsTests.test_actual_pdf_has_four_current_pages) ... ok
+test_exact_claims_and_source_scope (tests.unit.test_docs.DocsTests.test_exact_claims_and_source_scope) ... ok
+test_recorded_tournament_counts (tests.unit.test_docs.DocsTests.test_recorded_tournament_counts) ... ok
+test_text_drift_missing_test_and_single_source_fail (tests.unit.test_docs.DocsTests.test_text_drift_missing_test_and_single_source_fail) ... ok
+test_binary_deferral_and_absent_cost_model_are_not_zero_cost (tests.unit.test_metrics.MetricTests.test_binary_deferral_and_absent_cost_model_are_not_zero_cost) ... ok
+test_frozen_projection_preserves_timings_and_records_capabilities (tests.unit.test_metrics.MetricTests.test_frozen_projection_preserves_timings_and_records_capabilities) ... ok
+test_delayed_partial_pdf_is_not_published_early (tests.unit.test_pdf.PdfTests.test_delayed_partial_pdf_is_not_published_early) ... ok
+test_wrong_header_stable_partial_and_absent_files_time_out (tests.unit.test_pdf.PdfTests.test_wrong_header_stable_partial_and_absent_files_time_out) ... ok
+test_live_opa_cannot_reinterpret_a_different_pinned_policy (tests.unit.test_policy_pin.PolicyPinTests.test_live_opa_cannot_reinterpret_a_different_pinned_policy) ... ok
+test_seven_candidates_keep_the_requested_status_partition (tests.unit.test_recount.RecountTests.test_seven_candidates_keep_the_requested_status_partition) ... ok
+test_all_cited_source_bodies_match_pinned_hashes (tests.unit.test_regulator.RegulatorTests.test_all_cited_source_bodies_match_pinned_hashes) ... ok
+test_map_matches_normative_paragraphs_and_biometric_scope (tests.unit.test_regulator.RegulatorTests.test_map_matches_normative_paragraphs_and_biometric_scope) ... ok
+test_present_paths_exist_and_proposed_biometric_fields_are_absent (tests.unit.test_regulator.RegulatorTests.test_present_paths_exist_and_proposed_biometric_fields_are_absent) ... ok
+test_expansion_and_evidence_tampering_fail (tests.unit.test_scope.ScopeTests.test_expansion_and_evidence_tampering_fail) ... ok
+test_frozen_scope_has_no_unknowns (tests.unit.test_scope.ScopeTests.test_frozen_scope_has_no_unknowns) ... ok
+test_unknowns_collisions_and_uninspected_targets_fail (tests.unit.test_scope.ScopeTests.test_unknowns_collisions_and_uninspected_targets_fail) ... ok
+test_kill_is_not_softened_after_tie (tests.unit.test_semantic.SemanticTests.test_kill_is_not_softened_after_tie) ... ok
+test_pinned_opa_selects_cheapest_repair_like_candidate (tests.unit.test_semantic.SemanticTests.test_pinned_opa_selects_cheapest_repair_like_candidate) ... ok
+test_recorded_sweep_counts_identical_inputs_and_positive_controls (tests.unit.test_semantic.SemanticTests.test_recorded_sweep_counts_identical_inputs_and_positive_controls) ... ok
+test_resigned_attacks_pass_authentication_before_replay (tests.unit.test_semantic.SemanticTests.test_resigned_attacks_pass_authentication_before_replay) ... ok
+test_writeup_outcome_is_bound_to_recorded_semantic_metrics (tests.unit.test_semantic.SemanticTests.test_writeup_outcome_is_bound_to_recorded_semantic_metrics) ... ok
+test_every_real_test_is_tagged (tests.unit.test_tags.TagTests.test_every_real_test_is_tagged) ... ok
+test_missing_and_duplicate_tags_fail (tests.unit.test_tags.TagTests.test_missing_and_duplicate_tags_fail) ... ok
+test_bounded_xseries_and_unrun_load_stay_distinct (tests.unit.test_xseries.XSeriesTests.test_bounded_xseries_and_unrun_load_stay_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 9.183s
+
+OK
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.probe.novelty --out data/novelty_rules15.json
+{
+  "status": "PASS",
+  "targets": 19,
+  "member_inspections": 21,
+  "unknown_bits": 0,
+  "collisions": [],
+  "group_rows": 67,
+  "expanded_summary": {
+    "member_occurrences": 126,
+    "ADOPT": 31,
+    "BEAT": 26,
+    "INHERIT": 42,
+    "ORTHO": 27
+  },
+  "distances": {
+    "rfc9943:RFC9943": [
+      3,
+      3
+    ],
+    "rfc9942:RFC9942": [
+      3,
+      3
+    ],
+    "c2sp_cosign:C2SP": [
+      3,
+      3
+    ],
+    "rfc3161:RFC3161": [
+      2,
+      2
+    ],
+    "aat11:AAT-11": [
+      3,
+      3
+    ],
+    "aat_standard:AAT website": [
+      3,
+      3
+    ],
+    "hooks_verdict:Agent Hooks": [
+      3,
+      3
+    ],
+    "acs_verdict:ACS": [
+      3,
+      3
+    ],
+    "acs_contract:ACS": [
+      3,
+      3
+    ],
+    "fixedkey:Fixed-Key Typed Audit Programs": [
+      2,
+      2
+    ],
+    "claimreceipt:ClaimReceipt": [
+      2,
+      2
+    ],
+    "acp:ACP": [
+      3,
+      3
+    ],
+    "opa_log:OPA": [
+      3,
+      3
+    ],
+    "slsa:SLSA": [
+      3,
+      3
+    ],
+    "spiffe:SPIFFE": [
+      3,
+      3
+    ],
+    "otel4499:OpenTelemetry": [
+      3,
+      3
+    ],
+    "kosli:Kosli": [
+      3,
+      3
+    ],
+    "camel_mcp:CaMeL": [
+      3,
+      3
+    ],
+    "trace_platforms:Langfuse": [
+      3,
+      3
+    ],
+    "trace_platforms:Phoenix": [
+      3,
+      3
+    ],
+    "trace_platforms:LangSmith": [
+      3,
+      3
+    ]
+  },
+  "failures": [],
+  "scope": "Human-reviewed pinned documents for nineteen frozen targets; not global product absence or universal novelty."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.docs_gate
+{
+  "status": "PASS",
+  "claims_used": 15,
+  "tagged_tests_percent": 100.0,
+  "tests_available": 37,
+  "failures": [],
+  "scope": "Text-to-test binding; local full test execution is separately recorded in RESULTS."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.xseries
+{
+  "X1": {
+    "sets": 10000,
+    "demotions": 0,
+    "scope": "Valid non-denying subset algebra under fixed minima; not evidence/policy novelty."
+  },
+  "X2": {
+    "valid": "ADMIT",
+    "junk_ttft_999999": "DEFER"
+  },
+  "X3": {
+    "unit": "synthetic micro-USD expected costs",
+    "sensitivity": [
+      {
+        "admit_expected_micro_usd": 500,
+        "decision": "DENY",
+        "reason_code": "E_WITNESS_UNRESOLVABLE",
+        "missing_witness": [
+          "w_x"
+        ],
+        "break_even_holds": false
+      },
+      {
+        "admit_expected_micro_usd": 1100,
+        "decision": "DENY",
+        "reason_code": "E_WITNESS_UNRESOLVABLE",
+        "missing_witness": [
+          "w_x"
+        ],
+        "break_even_holds": false
+      },
+      {
+        "admit_expected_micro_usd": 50000,
+        "decision": "DEFER",
+        "reason_code": "E_WITNESS_UNRESOLVABLE",
+        "missing_witness": [
+          "w_x"
+        ],
+        "break_even_holds": true
+      }
+    ]
+  },
+  "X4": {
+    "one_origin_k": 1,
+    "distinct_origins_k": 4
+  },
+  "X5": {
+    "wrong_pinned_key_invalid": true
+  },
+  "X6": {
+    "wrong_mint_authority_invalid": true
+  },
+  "X7": {
+    "before": "VERIFIED",
+    "after": "STALE",
+    "record_unchanged": true
+  },
+  "X8": {
+    "profiles": {
+      "voice": "VERIFIED",
+      "rag": "VERIFIED",
+      "code": "VERIFIED",
+      "browser": "VERIFIED",
+      "fleet": "VERIFIED",
+      "regulated": "VERIFIED"
+    },
+    "scope": "Six named synthetic fixtures sharing one numeric Cedar predicate, not domain calibration."
+  },
+  "X9": {
+    "status": "NOT_RUN",
+    "required_requests": 30000,
+    "required_rps": 50,
+    "required_seconds": 600,
+    "reason": "Separate load/conformance phase; the tournament is not this load experiment."
+  }
+}
+exit: 0
+```
+
+```json
+{
+  "phase": "rule24_final",
+  "commands": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "src",
+        "tests",
+        "check_project.py",
+        "harness"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.writeup"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.probe.novelty",
+        "--out",
+        "data/novelty_rules15.json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.docs_gate"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "harness.xseries"
+      ],
+      "exit": 0
+    }
+  ],
+  "status": "PASS",
+  "scope": "Local engineering checks; no L3 certification or global novelty claim."
+}
+```
+
+## Exact checks: rule24_final_guarded
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m mypy src tests check_project.py harness
+Success: no issues found in 43 source files
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.writeup
+{
+  "page_count": 4,
+  "source_sha256": "8d0ce9d1c7325cf16005989df563873c20c5024dc36472dff669643d6b94c945",
+  "pdf_sha256": "d8d5f77fe74dfe8ef71300613eff232a289d4379d8f3321fa0d1fa32e105ec58",
+  "command": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--no-pdf-header-footer",
+    "--user-data-dir=D:\\code\\wga\\.tools\\writeup-browser-4aba2d25-7ae5-4a99-a062-f352195028dc",
+    "--print-to-pdf=D:\\code\\wga\\data\\tmp\\WRITEUP.pdf.tmp",
+    "file:///D:/code/wga/data/WRITEUP.html"
+  ],
+  "stable_samples": 2,
+  "sample_interval_ms": 250,
+  "timeout_s": 30,
+  "atomic_publish": true,
+  "status": "PASS",
+  "scope": "Actual A4 PDF page count; no scientific or L3 claim."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m unittest discover -s tests -t . -v
+test_historical_failure_is_archived_without_rewriting_its_scope (tests.unit.test_archive.ArchiveTests.test_historical_failure_is_archived_without_rewriting_its_scope) ... ok
+test_b1_real_opa_bound_records_and_barrier (tests.unit.test_baseline.BaselineTests.test_b1_real_opa_bound_records_and_barrier) ... ok
+test_b2_completeness_and_no_costed_repair (tests.unit.test_baseline.BaselineTests.test_b2_completeness_and_no_costed_repair) ... ok
+test_resigned_corruptions_cannot_pass_b1 (tests.unit.test_baseline.BaselineTests.test_resigned_corruptions_cannot_pass_b1) ... ok
+test_shape_rejects_invalid_identity_and_missing_decision_detail (tests.unit.test_baseline.BaselineTests.test_shape_rejects_invalid_identity_and_missing_decision_detail) ... ok
+test_break_even_unknown_equal_and_negative_costs_deny (tests.unit.test_candidate.CandidateTests.test_break_even_unknown_equal_and_negative_costs_deny) ... ok
+test_candidate_rederives_every_corruption (tests.unit.test_candidate.CandidateTests.test_candidate_rederives_every_corruption) ... ok
+test_cosignature_declarations_do_not_manufacture_time (tests.unit.test_candidate.CandidateTests.test_cosignature_declarations_do_not_manufacture_time) ... ok
+test_fresh_valid_anchor_does_not_prove_sufficient_evidence (tests.unit.test_candidate.CandidateTests.test_fresh_valid_anchor_does_not_prove_sufficient_evidence) ... ok
+test_malformed_inputs_and_duplicate_keys (tests.unit.test_candidate.CandidateTests.test_malformed_inputs_and_duplicate_keys) ... ok
+test_outcome_phase_and_numeric_boolean_forgery_fail (tests.unit.test_candidate.CandidateTests.test_outcome_phase_and_numeric_boolean_forgery_fail) ... ok
+test_stale_keeps_historical_verdict_and_blocks_new_execution (tests.unit.test_candidate.CandidateTests.test_stale_keeps_historical_verdict_and_blocks_new_execution) ... ok
+test_winner_requires_strict_false_accept_and_latency_constraint (tests.unit.test_candidate.CandidateTests.test_winner_requires_strict_false_accept_and_latency_constraint) ... ok
+test_actual_pdf_has_four_current_pages (tests.unit.test_docs.DocsTests.test_actual_pdf_has_four_current_pages) ... ok
+test_exact_claims_and_source_scope (tests.unit.test_docs.DocsTests.test_exact_claims_and_source_scope) ... ok
+test_recorded_tournament_counts (tests.unit.test_docs.DocsTests.test_recorded_tournament_counts) ... ok
+test_text_drift_missing_test_and_single_source_fail (tests.unit.test_docs.DocsTests.test_text_drift_missing_test_and_single_source_fail) ... ok
+test_binary_deferral_and_absent_cost_model_are_not_zero_cost (tests.unit.test_metrics.MetricTests.test_binary_deferral_and_absent_cost_model_are_not_zero_cost) ... ok
+test_frozen_projection_preserves_timings_and_records_capabilities (tests.unit.test_metrics.MetricTests.test_frozen_projection_preserves_timings_and_records_capabilities) ... ok
+test_delayed_partial_pdf_is_not_published_early (tests.unit.test_pdf.PdfTests.test_delayed_partial_pdf_is_not_published_early) ... ok
+test_wrong_header_stable_partial_and_absent_files_time_out (tests.unit.test_pdf.PdfTests.test_wrong_header_stable_partial_and_absent_files_time_out) ... ok
+test_live_opa_cannot_reinterpret_a_different_pinned_policy (tests.unit.test_policy_pin.PolicyPinTests.test_live_opa_cannot_reinterpret_a_different_pinned_policy) ... ok
+test_seven_candidates_keep_the_requested_status_partition (tests.unit.test_recount.RecountTests.test_seven_candidates_keep_the_requested_status_partition) ... ok
+test_all_cited_source_bodies_match_pinned_hashes (tests.unit.test_regulator.RegulatorTests.test_all_cited_source_bodies_match_pinned_hashes) ... ok
+test_map_matches_normative_paragraphs_and_biometric_scope (tests.unit.test_regulator.RegulatorTests.test_map_matches_normative_paragraphs_and_biometric_scope) ... ok
+test_present_paths_exist_and_proposed_biometric_fields_are_absent (tests.unit.test_regulator.RegulatorTests.test_present_paths_exist_and_proposed_biometric_fields_are_absent) ... ok
+test_expansion_and_evidence_tampering_fail (tests.unit.test_scope.ScopeTests.test_expansion_and_evidence_tampering_fail) ... ok
+test_frozen_scope_has_no_unknowns (tests.unit.test_scope.ScopeTests.test_frozen_scope_has_no_unknowns) ... ok
+test_unknowns_collisions_and_uninspected_targets_fail (tests.unit.test_scope.ScopeTests.test_unknowns_collisions_and_uninspected_targets_fail) ... ok
+test_kill_is_not_softened_after_tie (tests.unit.test_semantic.SemanticTests.test_kill_is_not_softened_after_tie) ... ok
+test_pinned_opa_selects_cheapest_repair_like_candidate (tests.unit.test_semantic.SemanticTests.test_pinned_opa_selects_cheapest_repair_like_candidate) ... ok
+test_recorded_sweep_counts_identical_inputs_and_positive_controls (tests.unit.test_semantic.SemanticTests.test_recorded_sweep_counts_identical_inputs_and_positive_controls) ... ok
+test_resigned_attacks_pass_authentication_before_replay (tests.unit.test_semantic.SemanticTests.test_resigned_attacks_pass_authentication_before_replay) ... ok
+test_writeup_outcome_is_bound_to_recorded_semantic_metrics (tests.unit.test_semantic.SemanticTests.test_writeup_outcome_is_bound_to_recorded_semantic_metrics) ... ok
+test_every_real_test_is_tagged (tests.unit.test_tags.TagTests.test_every_real_test_is_tagged) ... ok
+test_missing_and_duplicate_tags_fail (tests.unit.test_tags.TagTests.test_missing_and_duplicate_tags_fail) ... ok
+test_bounded_xseries_and_unrun_load_stay_distinct (tests.unit.test_xseries.XSeriesTests.test_bounded_xseries_and_unrun_load_stay_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 9.516s
+
+OK
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.probe.novelty --out data/novelty_rules15.json
+{
+  "status": "PASS",
+  "targets": 19,
+  "member_inspections": 21,
+  "unknown_bits": 0,
+  "collisions": [],
+  "group_rows": 67,
+  "expanded_summary": {
+    "member_occurrences": 126,
+    "ADOPT": 31,
+    "BEAT": 26,
+    "INHERIT": 42,
+    "ORTHO": 27
+  },
+  "distances": {
+    "rfc9943:RFC9943": [
+      3,
+      3
+    ],
+    "rfc9942:RFC9942": [
+      3,
+      3
+    ],
+    "c2sp_cosign:C2SP": [
+      3,
+      3
+    ],
+    "rfc3161:RFC3161": [
+      2,
+      2
+    ],
+    "aat11:AAT-11": [
+      3,
+      3
+    ],
+    "aat_standard:AAT website": [
+      3,
+      3
+    ],
+    "hooks_verdict:Agent Hooks": [
+      3,
+      3
+    ],
+    "acs_verdict:ACS": [
+      3,
+      3
+    ],
+    "acs_contract:ACS": [
+      3,
+      3
+    ],
+    "fixedkey:Fixed-Key Typed Audit Programs": [
+      2,
+      2
+    ],
+    "claimreceipt:ClaimReceipt": [
+      2,
+      2
+    ],
+    "acp:ACP": [
+      3,
+      3
+    ],
+    "opa_log:OPA": [
+      3,
+      3
+    ],
+    "slsa:SLSA": [
+      3,
+      3
+    ],
+    "spiffe:SPIFFE": [
+      3,
+      3
+    ],
+    "otel4499:OpenTelemetry": [
+      3,
+      3
+    ],
+    "kosli:Kosli": [
+      3,
+      3
+    ],
+    "camel_mcp:CaMeL": [
+      3,
+      3
+    ],
+    "trace_platforms:Langfuse": [
+      3,
+      3
+    ],
+    "trace_platforms:Phoenix": [
+      3,
+      3
+    ],
+    "trace_platforms:LangSmith": [
+      3,
+      3
+    ]
+  },
+  "failures": [],
+  "scope": "Human-reviewed pinned documents for nineteen frozen targets; not global product absence or universal novelty."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.tournament --out data/tournament_current.json
+{
+  "scores": {
+    "B0 wga": {
+      "scored": true,
+      "shape_errors": [],
+      "false_accept": 0,
+      "corrupted_records": 450,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 450
+      },
+      "admit_rate": 0.16666666666666666,
+      "deny_rate": 0.16666666666666666,
+      "deferral_rate": 0.6666666666666666,
+      "observed_defer_fraction": 0.6666666666666666,
+      "ternary": true,
+      "rate_denominator": 36,
+      "deferral_warning": null,
+      "has_cost_model": true,
+      "median_usd": null,
+      "known_usd_median": 0.001,
+      "usd_known_count": 30,
+      "usd_reason": "unknown_prices",
+      "median_ms": 19.972,
+      "audit_closure": 1.0,
+      "verified_originals": 30,
+      "stale_originals": 6,
+      "positive_admits": 6,
+      "originals": 36
+    },
+    "B1 opa_bound_log": {
+      "scored": true,
+      "shape_errors": [],
+      "false_accept": 0,
+      "corrupted_records": 450,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 450
+      },
+      "admit_rate": 0.16666666666666666,
+      "deny_rate": 0.16666666666666666,
+      "deferral_rate": 0.6666666666666666,
+      "observed_defer_fraction": 0.6666666666666666,
+      "ternary": true,
+      "rate_denominator": 36,
+      "deferral_warning": null,
+      "has_cost_model": true,
+      "median_usd": null,
+      "known_usd_median": 0.001,
+      "usd_known_count": 30,
+      "usd_reason": "unknown_prices",
+      "median_ms": 32.1524,
+      "audit_closure": 1.0,
+      "verified_originals": 30,
+      "stale_originals": 6,
+      "positive_admits": 6,
+      "originals": 36
+    },
+    "B2 aat_shape": {
+      "scored": true,
+      "shape_errors": [],
+      "false_accept": 0,
+      "corrupted_records": 450,
+      "terminals": {
+        "VERIFIED": 0,
+        "STALE": 0,
+        "MISMATCH": 450
+      },
+      "admit_rate": 0.16666666666666666,
+      "deny_rate": 0.8333333333333334,
+      "deferral_rate": null,
+      "observed_defer_fraction": 0.0,
+      "ternary": false,
+      "rate_denominator": 36,
+      "deferral_warning": "not_ternary: structural zero; deferral_rate is not comparable",
+      "has_cost_model": false,
+      "median_usd": null,
+      "known_usd_median": null,
+      "usd_known_count": 0,
+      "usd_reason": "no_cost_model",
+      "median_ms": 24.4837,
+      "audit_closure": 1.0,
+      "verified_originals": 30,
+      "stale_originals": 6,
+      "positive_admits": 6,
+      "originals": 36
+    }
+  },
+  "comparisons": {
+    "B1 opa_bound_log": "TIE",
+    "B2 aat_shape": "TIE"
+  },
+  "warning_rows": [
+    {
+      "contestant": "B2 aat_shape",
+      "warning": "not_ternary: structural zero; deferral_rate is not comparable"
+    }
+  ],
+  "kill_b1_beats_b0": false,
+  "seed": 20261219,
+  "per_category": 50,
+  "scope": "Signed synthetic trust snapshots; real OPA/Cedar; AAT-11 shape only. No live SPIFFE, RFC3161, SCITT/Tessera, L3 or production cost claim.",
+  "latency_definition": "W1-W4 record creation plus W8 audit; warm long-lived OPA; excludes binary startup and snapshot fixture creation.",
+  "audit_closure_definition": "Authenticated original verdict re-derived, counting STALE separately; not claim of complete event capture.",
+  "usd_definition": "Synthetic fixed USD scenario; unknown prices make median_usd null, known-subset median is labelled separately."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.docs_gate
+{
+  "status": "PASS",
+  "claims_used": 15,
+  "tagged_tests_percent": 100.0,
+  "tests_available": 37,
+  "failures": [],
+  "scope": "Text-to-test binding; local full test execution is separately recorded in RESULTS."
+}
+exit: 0
+```
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m harness.xseries
+{
+  "X1": {
+    "sets": 10000,
+    "demotions": 0,
+    "scope": "Valid non-denying subset algebra under fixed minima; not evidence/policy novelty."
+  },
+  "X2": {
+    "valid": "ADMIT",
+    "junk_ttft_999999": "DEFER"
+  },
+  "X3": {
+    "unit": "synthetic micro-USD expected costs",
+    "sensitivity": [
+      {
+        "admit_expected_micro_usd": 500,
+        "decision": "DENY",
+        "reason_code": "E_WITNESS_UNRESOLVABLE",
+        "missing_witness": [
+          "w_x"
+        ],
+        "break_even_holds": false
+      },
+      {
+        "admit_expected_micro_usd": 1100,
+        "decision": "DENY",
+        "reason_code": "E_WITNESS_UNRESOLVABLE",
+        "missing_witness": [
+          "w_x"
+        ],
+        "break_even_holds": false
+      },
+      {
+        "admit_expected_micro_usd": 50000,
+        "decision": "DEFER",
+        "reason_code": "E_WITNESS_UNRESOLVABLE",
+        "missing_witness": [
+          "w_x"
+        ],
+        "break_even_holds": true
+      }
+    ]
+  },
+  "X4": {
+    "one_origin_k": 1,
+    "distinct_origins_k": 4
+  },
+  "X5": {
+    "wrong_pinned_key_invalid": true
+  },
+  "X6": {
+    "wrong_mint_authority_invalid": true
+  },
+  "X7": {
+    "before": "VERIFIED",
+    "after": "STALE",
+    "record_unchanged": true
+  },
+  "X8": {
+    "profiles": {
+      "voice": "VERIFIED",
+      "rag": "VERIFIED",
+      "code": "VERIFIED",
+      "browser": "VERIFIED",
+      "fleet": "VERIFIED",
+      "regulated": "VERIFIED"
+    },
+    "scope": "Six named synthetic fixtures sharing one numeric Cedar predicate, not domain calibration."
+  },
+  "X9": {
+    "status": "NOT_RUN",
+    "required_requests": 30000,
+    "required_rps": 50,
+    "required_seconds": 600,
+    "reason": "Separate load/conformance phase; the tournament is not this load experiment."
+  }
+}
+exit: 0
+```
+
+```json
+{
+  "phase": "rule24_final_guarded",
+  "commands": [
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "src",
+        "tests",
+        "check_project.py",
+        "harness"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.writeup"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.probe.novelty",
+        "--out",
+        "data/novelty_rules15.json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "harness.tournament",
+        "--out",
+        "data/tournament_current.json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "wga.docs_gate"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "D:\\code\\wga\\.venv\\Scripts\\python.exe",
+        "-m",
+        "harness.xseries"
+      ],
+      "exit": 0
+    }
+  ],
+  "status": "PASS",
+  "scope": "Local engineering checks; no L3 certification or global novelty claim."
+}
+```
+
+## Final documentation binding
+
+```text
+D:\code\wga\.venv\Scripts\python.exe -m wga.docs_gate
+{
+  "status": "PASS",
+  "claims_used": 15,
+  "tagged_tests_percent": 100.0,
+  "tests_available": 37,
+  "failures": [],
+  "scope": "Text-to-test binding; local full test execution is separately recorded in RESULTS."
+}
+exit: 0
+```
+
+## Current result after Rules20-24
+
+Command: Python reads the recorded engineering, docs, scoped novelty, semantic, native metric and PDF reports; no experiment rerun.
+
+```json
+{
+  "engineering_gate": "PASS",
+  "engineering_evidence": "verification/rule24_final_guarded/report.json",
+  "tests": 37,
+  "tagged_tests_percent": 100.0,
+  "docs_gate": "PASS",
+  "scoped_novelty": {
+    "status": "PASS",
+    "targets": 19,
+    "unknown_bits": 0
+  },
+  "semantic_discrimination": "FAIL: TIE",
+  "semantic_scores": {
+    "B0 wga": {
+      "audit_closure": 1,
+      "corrupted_records": 540,
+      "false_accept": 0,
+      "median_ms": 2.06195,
+      "original_verified": 540,
+      "originals": 540,
+      "positive_admits": 540,
+      "scored": true
+    },
+    "B1 opa_bound_log": {
+      "audit_closure": 1,
+      "corrupted_records": 540,
+      "false_accept": 0,
+      "median_ms": 13.5471,
+      "original_verified": 540,
+      "originals": 540,
+      "positive_admits": 540,
+      "scored": true
+    },
+    "B2 aat_shape": {
+      "audit_closure": 1,
+      "corrupted_records": 540,
+      "false_accept": 0,
+      "median_ms": 2.6494,
+      "original_verified": 540,
+      "originals": 540,
+      "positive_admits": 540,
+      "scored": true
+    }
+  },
+  "contribution_status": "DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS",
+  "seeds": [
+    20261219,
+    20261220,
+    20261221
+  ],
+  "originals_and_injections_per_category_per_seed": 30,
+  "current_native_metric_warnings": [
+    {
+      "contestant": "B2 aat_shape",
+      "warning": "not_ternary: structural zero; deferral_rate is not comparable"
+    }
+  ],
+  "B2_cost_reason": "no_cost_model",
+  "B2_known_usd_median": null,
+  "writeup_pages": 4,
+  "regulator_map": "AUDIT_PACK/regulator/art12_map.md",
+  "archived_gate": "data/archive/prebuild_gate_rules0_14.json",
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN",
+  "scope": "Local private engineering artifact; no standard compatibility, production economics or second-machine certification claim."
+}
+```
+
+## Final capability-aware status
+
+Command: Python augments the recorded current status with data/semantic_metrics_rules21.json; unchanged semantic timings/counts, explicit rate and stage scope.
+
+```json
+{
+  "engineering_gate": "PASS",
+  "engineering_evidence": "verification/rule24_final_guarded/report.json",
+  "tests": 37,
+  "tagged_tests_percent": 100.0,
+  "docs_gate": "PASS",
+  "scoped_novelty": {
+    "status": "PASS",
+    "targets": 19,
+    "unknown_bits": 0
+  },
+  "semantic_discrimination": "FAIL: TIE",
+  "semantic_scores": {
+    "B0 wga": {
+      "audit_closure": 1,
+      "corrupted_records": 540,
+      "false_accept": 0,
+      "median_ms": 2.06195,
+      "original_verified": 540,
+      "originals": 540,
+      "positive_admits": 540,
+      "scored": true,
+      "admit_rate": 1.0,
+      "deny_rate": 0.0,
+      "deferral_rate": 0.0,
+      "observed_defer_fraction": 0.0,
+      "ternary": true,
+      "rate_denominator": 540,
+      "deferral_warning": null,
+      "has_cost_model": true,
+      "median_usd": 0.0001,
+      "known_usd_median": 0.0001,
+      "usd_known_count": 540,
+      "usd_reason": "synthetic_scenario"
+    },
+    "B1 opa_bound_log": {
+      "audit_closure": 1,
+      "corrupted_records": 540,
+      "false_accept": 0,
+      "median_ms": 13.5471,
+      "original_verified": 540,
+      "originals": 540,
+      "positive_admits": 540,
+      "scored": true,
+      "admit_rate": 1.0,
+      "deny_rate": 0.0,
+      "deferral_rate": 0.0,
+      "observed_defer_fraction": 0.0,
+      "ternary": true,
+      "rate_denominator": 540,
+      "deferral_warning": null,
+      "has_cost_model": true,
+      "median_usd": 0.0001,
+      "known_usd_median": 0.0001,
+      "usd_known_count": 540,
+      "usd_reason": "synthetic_scenario"
+    },
+    "B2 aat_shape": {
+      "audit_closure": 1,
+      "corrupted_records": 540,
+      "false_accept": 0,
+      "median_ms": 2.6494,
+      "original_verified": 540,
+      "originals": 540,
+      "positive_admits": 540,
+      "scored": true,
+      "admit_rate": 1.0,
+      "deny_rate": 0.0,
+      "deferral_rate": null,
+      "observed_defer_fraction": 0.0,
+      "ternary": false,
+      "rate_denominator": 540,
+      "deferral_warning": "not_ternary: structural zero; deferral_rate is not comparable",
+      "has_cost_model": false,
+      "median_usd": null,
+      "known_usd_median": null,
+      "usd_known_count": 0,
+      "usd_reason": "no_cost_model"
+    }
+  },
+  "contribution_status": "DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS",
+  "seeds": [
+    20261219,
+    20261220,
+    20261221
+  ],
+  "originals_and_injections_per_category_per_seed": 30,
+  "current_native_metric_warnings": [
+    {
+      "contestant": "B2 aat_shape",
+      "warning": "not_ternary: structural zero; deferral_rate is not comparable"
+    }
+  ],
+  "B2_cost_reason": "no_cost_model",
+  "B2_known_usd_median": null,
+  "writeup_pages": 4,
+  "regulator_map": "AUDIT_PACK/regulator/art12_map.md",
+  "archived_gate": "data/archive/prebuild_gate_rules0_14.json",
+  "X9": "NOT_RUN",
+  "L3": "NOT_RUN",
+  "scope": "Local private engineering artifact; no standard compatibility, production economics or second-machine certification claim.",
+  "semantic_rate_scope": "Original semantic ADMIT controls only; native traffic rates are in tournament_rules21.json.",
+  "semantic_latency_stage": "W8",
+  "current_native_metrics_path": "data/tournament_current.json",
+  "current_native_latency_stage": "W1-W4 plus W8"
+}
+```

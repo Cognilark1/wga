@@ -1,5 +1,8 @@
 # WGA local tournament
 
+<!-- claim:C10 -->
+The pre-registered semantic tournament ended in TIE: B0, real OPA B1 and AAT-shaped B2 each verified and admitted 540 original controls and rejected all 540 operator-re-signed injections. The contribution therefore becomes documented extension to OPA-bound logs. No exclusive semantic re-derivation advantage was measured.
+
 <!-- claim:C01 -->
 The local tournament compares B0 WGA, a real OPA bound-log adapter B1, and an AAT-shaped adapter B2 using the same signed snapshots, witness inputs and execution barrier. The anchor is a synthetic signed test authority; live SPIFFE, RFC3161, SCITT and Tessera integration are not measured.
 

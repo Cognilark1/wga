@@ -24,7 +24,7 @@ def main() -> None:
     if (root / "harness").is_dir():
         commands[1].append("harness")
     if args.tournament:
-        tournament = ["-m", "harness.tournament", "--out", "data/tournament_b1.json" if args.b1_only else "data/tournament.json"]
+        tournament = ["-m", "harness.tournament", "--out", "data/tournament_b1_current.json" if args.b1_only else "data/tournament_current.json"]
         if args.b1_only:
             tournament.append("--b1-only")
         commands.append(tournament)
