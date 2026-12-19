@@ -1,5 +1,33 @@
 # Contribution recount: two strong candidates, three contested, two covered
 
+## Rule20 pre-registration (before semantic results)
+
+Seeds are fixed at 20261219, 20261220 and 20261221. Each S1-S6 category has
+30 original controls and 30 operator-re-signed injections per seed. Every
+contestant audits identical post-attack bytes against the same independently
+pinned snapshot, roots and execution barrier. B2 receives a renewed completeness
+statement and its full re-check; B1 retains real, pinned OPA policy replay.
+
+The hypotheses, not expected outcomes, are: S1 RESIGNED_VERDICT may expose B2;
+S2 SET_TRUNCATE_RESIGN may expose B2/B1; S3 INDEPENDENCE_COLLAPSE,
+S4 ANCHOR_DECLARED_ONLY, S5 BREAK_EVEN_FORGED and S6 CHEAPER_REPAIR_EXISTS may
+expose B1/B2. Existing shared checks will not be removed to obtain discrimination.
+An integrity/signature-only rejection is distinguished from a semantic rejection.
+
+Kill condition: if B0, B1 and B2 all have zero false accepts in all six categories
+across all three seeds, the contribution becomes **documented extension to
+OPA-bound logs** and WRITEUP is rewritten. If B0 has zero false accepts everywhere
+and B1 has at least one in a semantic category, semantic re-derivation remains a
+candidate contribution, subject to the unchanged latency rule. Any B0 false
+accept defeats the tested B0 assurance claim. B0 wins only at strictly fewer
+false accepts and no more than 2x the baseline median_ms. More than 2x latency
+is reported as technically correct, practically expensive, not a win.
+
+`--require-discrimination` is a research diagnostic and exits1 when every
+comparison is TIE. The user's Rules20-24 explicitly require writing a TIE and
+then completing PDF, archive and Art12 work; that diagnostic does not stop those
+authorized steps or become a conformance PASS.
+
 These labels rank investigation priority. STRONG does not mean demonstrated
 novelty or superiority. The current bounded tournament gives B0-B1 and B0-B2
 TIE on the prescribed false-accept/latency rule; measured results are in RESULTS.
