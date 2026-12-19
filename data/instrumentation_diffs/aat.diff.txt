@@ -1,0 +1,23 @@
+diff --git a/harness/aat.py b/harness/aat.py
+index 2b76857..6bec6d2 100644
+--- a/harness/aat.py
++++ b/harness/aat.py
+@@ -4,6 +4,8 @@ import hashlib
+ import uuid
+ from typing import Any
+ 
++from harness import common
++
+ from harness.common import Fixture
+ from harness.schema import shape_errors
+ from wga.witness.hash import canonical, digest, sign, valid_signature
+@@ -30,7 +32,7 @@ def verify_completeness(packet: dict[str, Any], snapshot: dict[str, Any]) -> Non
+         "set_digest_alg": "sha-256-merkle"}
+     if shape_errors(statement) or not valid_signature(statement, snapshot["operator_pem"]):
+         raise ValueError("completeness shape/signature")
+-    if canonical(detail) != canonical(expected) or statement["session_id"] != record["session_id"]:
++    if not common.comparison_at("binding.completeness.detail", detail, expected) or not common.comparison_at("binding.completeness.session_id", statement["session_id"], record["session_id"], "python"):
+         raise ValueError("completeness scope/count/root")
+-    if statement["parent_record_id"] != record["record_id"] or statement["prev_hash"] != digest(record):
++    if not common.comparison_at("binding.completeness.parent_record_id", statement["parent_record_id"], record["record_id"], "python") or not common.comparison_at("binding.completeness.prev_hash", statement["prev_hash"], digest(record), "python"):
+         raise ValueError("completeness chain parent")

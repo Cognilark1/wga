@@ -1,0 +1,17 @@
+# Instrumentation link
+
+The frozen input SHA256 is not a Git revision. Git identifies first publication commit `209d537e241e335cbd050d83d18e01a063500392`; the runtime commit was not recorded. The post-hoc controls do not reproduce the frozen tournament with validated logic.
+
+Function pins cover all 34 comparison sites plus the shared comparison helper. Source text changes are distinguished from demonstrated acceptance or ordering changes. Dependencies beyond these enclosing functions are not runtime-attested.
+
+| File / hunk | Classification | Effect |
+| --- | --- | --- |
+| `harness/common.py @@ -6,6 +6,7 @@ import hashlib` | additive control code | Import only; no predicate changed. |
+| `harness/common.py @@ -129,23 +130,32 @@ def repack(record: dict[str, Any], sample: Fixture) -> dict[str, Any]:` | comparison-logic change | Origin check moved after shared binding; first rejection order changes for multi-fault packets. Wrapper predicates preserve well-shaped equality. |
+| `harness/common.py @@ -157,17 +167,57 @@ def closure(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:` | comparison-logic change | Per-field binding instrumentation and shared replay added. Decision comparisons now use sorted field order; B0/B1/B2 already had presence guards. Origin and B2 completeness ordering changed. |
+| `harness/aat.py @@ -4,6 +4,8 @@ import hashlib` | additive control code | Import only; no predicate changed. |
+| `harness/aat.py @@ -30,7 +32,7 @@ def verify_completeness(packet: dict[str, Any], snapshot: dict[str, Any]) -> Non` | comparison-logic change | Inline predicates replaced by mutation seams; canonical/Python equality preserved on well-shaped values. |
+
+`comparison_logic_unchanged: false`. Origin-first ordering became binding-first for multi-fault inputs. B0, B1 and B2 all already rejected absent decision fields; that predicate did not change. B2 completeness now precedes origin, reversing their historical order. The remaining wrapper substitutions preserve the recorded equality relations on well-shaped inputs, but source equality and runtime provenance are unproved.
+
+Raw diff hunks: `data/instrumentation_diffs/`; exact snippets: `data/site_logic_sources/`; per-site pins: `data/site_logic_pins.json`. No tournament was run.

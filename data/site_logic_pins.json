@@ -1,0 +1,1388 @@
+{
+  "catalog_sha256": "1339531944d4ed5355c2eadcf0f85b0245b1e886ea3e17b00e95a539cf7eb242",
+  "sites": [
+    {
+      "site": "binding.anchor.authority",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "authenticate",
+        "start_line": 146,
+        "end_line": 153,
+        "function_sha256": "9b8236828eab266c1e46321128b5b02f2083b028c004c7922781f1654b27f809",
+        "snippet": "data/site_logic_sources/9b8236828eab266c1e46321128b5b02f2083b028c004c7922781f1654b27f809.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "authenticate",
+          "start_line": 132,
+          "end_line": 139,
+          "function_sha256": "c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe",
+          "snippet": "data/site_logic_sources/c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "authenticate",
+          "start_line": 132,
+          "end_line": 139,
+          "function_sha256": "c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe",
+          "snippet": "data/site_logic_sources/c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "authenticate",
+          "start_line": 132,
+          "end_line": 139,
+          "function_sha256": "c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe",
+          "snippet": "data/site_logic_sources/c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.anchor.record_digest",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "authenticate",
+        "start_line": 146,
+        "end_line": 153,
+        "function_sha256": "9b8236828eab266c1e46321128b5b02f2083b028c004c7922781f1654b27f809",
+        "snippet": "data/site_logic_sources/9b8236828eab266c1e46321128b5b02f2083b028c004c7922781f1654b27f809.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "authenticate",
+          "start_line": 132,
+          "end_line": 139,
+          "function_sha256": "c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe",
+          "snippet": "data/site_logic_sources/c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "authenticate",
+          "start_line": 132,
+          "end_line": 139,
+          "function_sha256": "c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe",
+          "snippet": "data/site_logic_sources/c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "authenticate",
+          "start_line": 132,
+          "end_line": 139,
+          "function_sha256": "c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe",
+          "snippet": "data/site_logic_sources/c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.anchor.timestamp_s",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "authenticate",
+        "start_line": 146,
+        "end_line": 153,
+        "function_sha256": "9b8236828eab266c1e46321128b5b02f2083b028c004c7922781f1654b27f809",
+        "snippet": "data/site_logic_sources/9b8236828eab266c1e46321128b5b02f2083b028c004c7922781f1654b27f809.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "authenticate",
+          "start_line": 132,
+          "end_line": 139,
+          "function_sha256": "c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe",
+          "snippet": "data/site_logic_sources/c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "authenticate",
+          "start_line": 132,
+          "end_line": 139,
+          "function_sha256": "c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe",
+          "snippet": "data/site_logic_sources/c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "authenticate",
+          "start_line": 132,
+          "end_line": 139,
+          "function_sha256": "c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe",
+          "snippet": "data/site_logic_sources/c9d3744eff49f004f303b37b4af7328fd481ad738bb876de39ba6e73c6157efe.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.request",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.domain",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.witness_set",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.witness_hashes",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.resolver_refs",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.policy_digest",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.profile_digest",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.independence_k",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.witness_valid",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.settle_cost",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.costs_digest",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.witness_mint",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.witness_ttl",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.barrier_token",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.falsifier",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.parent_record_id",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.prev_hash",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.action_type",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.record_phase",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.outcome",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/common.py",
+        "function": "shared_binding",
+        "start_line": 156,
+        "end_line": 179,
+        "function_sha256": "474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954",
+        "snippet": "data/site_logic_sources/474e1d2bd8c790656d1d98ab4eb39f16e5c06c3e3c130d0a545714de38499954.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "origin.actual_origin",
+      "stage": "control_origin_appraisal",
+      "current": {
+        "file": "harness/common.py",
+        "function": "control_origin_appraisal",
+        "start_line": 182,
+        "end_line": 186,
+        "function_sha256": "7285f5afb440f8a2d6d23e786f44070ed1053a17b5ee3a109ce361163b04baa9",
+        "snippet": "data/site_logic_sources/7285f5afb440f8a2d6d23e786f44070ed1053a17b5ee3a109ce361163b04baa9.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/common.py",
+          "function": "closure",
+          "start_line": 142,
+          "end_line": 168,
+          "function_sha256": "02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268",
+          "snippet": "data/site_logic_sources/02806c5b8e280ae7897f6b12b51cb6ac156a8f6b8711769388808e5297f9d268.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.completeness.detail",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/aat.py",
+        "function": "verify_completeness",
+        "start_line": 26,
+        "end_line": 38,
+        "function_sha256": "7bee5ae76306c2d21ff98d9879530a1f62e7fe72851380db567b7532fb67c60a",
+        "snippet": "data/site_logic_sources/7bee5ae76306c2d21ff98d9879530a1f62e7fe72851380db567b7532fb67c60a.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B2 aat_shape": {
+          "file": "harness/aat.py",
+          "function": "verify_completeness",
+          "start_line": 24,
+          "end_line": 36,
+          "function_sha256": "99222109ea17296b83f08a34ccb4612f06a5bd6d87bf73a524de470e2ffcce9b",
+          "snippet": "data/site_logic_sources/99222109ea17296b83f08a34ccb4612f06a5bd6d87bf73a524de470e2ffcce9b.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.completeness.session_id",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/aat.py",
+        "function": "verify_completeness",
+        "start_line": 26,
+        "end_line": 38,
+        "function_sha256": "7bee5ae76306c2d21ff98d9879530a1f62e7fe72851380db567b7532fb67c60a",
+        "snippet": "data/site_logic_sources/7bee5ae76306c2d21ff98d9879530a1f62e7fe72851380db567b7532fb67c60a.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B2 aat_shape": {
+          "file": "harness/aat.py",
+          "function": "verify_completeness",
+          "start_line": 24,
+          "end_line": 36,
+          "function_sha256": "99222109ea17296b83f08a34ccb4612f06a5bd6d87bf73a524de470e2ffcce9b",
+          "snippet": "data/site_logic_sources/99222109ea17296b83f08a34ccb4612f06a5bd6d87bf73a524de470e2ffcce9b.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.completeness.parent_record_id",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/aat.py",
+        "function": "verify_completeness",
+        "start_line": 26,
+        "end_line": 38,
+        "function_sha256": "7bee5ae76306c2d21ff98d9879530a1f62e7fe72851380db567b7532fb67c60a",
+        "snippet": "data/site_logic_sources/7bee5ae76306c2d21ff98d9879530a1f62e7fe72851380db567b7532fb67c60a.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B2 aat_shape": {
+          "file": "harness/aat.py",
+          "function": "verify_completeness",
+          "start_line": 24,
+          "end_line": 36,
+          "function_sha256": "99222109ea17296b83f08a34ccb4612f06a5bd6d87bf73a524de470e2ffcce9b",
+          "snippet": "data/site_logic_sources/99222109ea17296b83f08a34ccb4612f06a5bd6d87bf73a524de470e2ffcce9b.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "binding.completeness.prev_hash",
+      "stage": "shared_closure_binding",
+      "current": {
+        "file": "harness/aat.py",
+        "function": "verify_completeness",
+        "start_line": 26,
+        "end_line": 38,
+        "function_sha256": "7bee5ae76306c2d21ff98d9879530a1f62e7fe72851380db567b7532fb67c60a",
+        "snippet": "data/site_logic_sources/7bee5ae76306c2d21ff98d9879530a1f62e7fe72851380db567b7532fb67c60a.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B2 aat_shape": {
+          "file": "harness/aat.py",
+          "function": "verify_completeness",
+          "start_line": 24,
+          "end_line": 36,
+          "function_sha256": "99222109ea17296b83f08a34ccb4612f06a5bd6d87bf73a524de470e2ffcce9b",
+          "snippet": "data/site_logic_sources/99222109ea17296b83f08a34ccb4612f06a5bd6d87bf73a524de470e2ffcce9b.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "semantic.break_even_holds",
+      "stage": "semantic_rederivation",
+      "current": {
+        "file": "harness/common.py",
+        "function": "audit_record",
+        "start_line": 195,
+        "end_line": 218,
+        "function_sha256": "6ca36a991bc8ce801cfe0cb64fe9cd59eb71a22b25db40038ab72cd6784f0eb6",
+        "snippet": "data/site_logic_sources/6ca36a991bc8ce801cfe0cb64fe9cd59eb71a22b25db40038ab72cd6784f0eb6.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "src/wga/audit/derive.py",
+          "function": "derive",
+          "start_line": 13,
+          "end_line": 24,
+          "function_sha256": "d748d8ee5b38db93ebb45d9deb050a560253ac9f087423548dda52c4307fff29",
+          "snippet": "data/site_logic_sources/d748d8ee5b38db93ebb45d9deb050a560253ac9f087423548dda52c4307fff29.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/b1.py",
+          "function": "derive",
+          "start_line": 22,
+          "end_line": 31,
+          "function_sha256": "d9c3f91e25ac1df463749b183ff81403cce09c0cc876e5af058d7b9e0f274491",
+          "snippet": "data/site_logic_sources/d9c3f91e25ac1df463749b183ff81403cce09c0cc876e5af058d7b9e0f274491.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/b2.py",
+          "function": "derive",
+          "start_line": 24,
+          "end_line": 33,
+          "function_sha256": "1e3677dfe01b15b5d417d122adfa474cf88b1d6eac9960b972bae93e9ea7a4e1",
+          "snippet": "data/site_logic_sources/1e3677dfe01b15b5d417d122adfa474cf88b1d6eac9960b972bae93e9ea7a4e1.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "semantic.decision",
+      "stage": "semantic_rederivation",
+      "current": {
+        "file": "harness/common.py",
+        "function": "audit_record",
+        "start_line": 195,
+        "end_line": 218,
+        "function_sha256": "6ca36a991bc8ce801cfe0cb64fe9cd59eb71a22b25db40038ab72cd6784f0eb6",
+        "snippet": "data/site_logic_sources/6ca36a991bc8ce801cfe0cb64fe9cd59eb71a22b25db40038ab72cd6784f0eb6.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "src/wga/audit/derive.py",
+          "function": "derive",
+          "start_line": 13,
+          "end_line": 24,
+          "function_sha256": "d748d8ee5b38db93ebb45d9deb050a560253ac9f087423548dda52c4307fff29",
+          "snippet": "data/site_logic_sources/d748d8ee5b38db93ebb45d9deb050a560253ac9f087423548dda52c4307fff29.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/b1.py",
+          "function": "derive",
+          "start_line": 22,
+          "end_line": 31,
+          "function_sha256": "d9c3f91e25ac1df463749b183ff81403cce09c0cc876e5af058d7b9e0f274491",
+          "snippet": "data/site_logic_sources/d9c3f91e25ac1df463749b183ff81403cce09c0cc876e5af058d7b9e0f274491.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/b2.py",
+          "function": "derive",
+          "start_line": 24,
+          "end_line": 33,
+          "function_sha256": "1e3677dfe01b15b5d417d122adfa474cf88b1d6eac9960b972bae93e9ea7a4e1",
+          "snippet": "data/site_logic_sources/1e3677dfe01b15b5d417d122adfa474cf88b1d6eac9960b972bae93e9ea7a4e1.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "semantic.missing_witness",
+      "stage": "semantic_rederivation",
+      "current": {
+        "file": "harness/common.py",
+        "function": "audit_record",
+        "start_line": 195,
+        "end_line": 218,
+        "function_sha256": "6ca36a991bc8ce801cfe0cb64fe9cd59eb71a22b25db40038ab72cd6784f0eb6",
+        "snippet": "data/site_logic_sources/6ca36a991bc8ce801cfe0cb64fe9cd59eb71a22b25db40038ab72cd6784f0eb6.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "src/wga/audit/derive.py",
+          "function": "derive",
+          "start_line": 13,
+          "end_line": 24,
+          "function_sha256": "d748d8ee5b38db93ebb45d9deb050a560253ac9f087423548dda52c4307fff29",
+          "snippet": "data/site_logic_sources/d748d8ee5b38db93ebb45d9deb050a560253ac9f087423548dda52c4307fff29.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/b1.py",
+          "function": "derive",
+          "start_line": 22,
+          "end_line": 31,
+          "function_sha256": "d9c3f91e25ac1df463749b183ff81403cce09c0cc876e5af058d7b9e0f274491",
+          "snippet": "data/site_logic_sources/d9c3f91e25ac1df463749b183ff81403cce09c0cc876e5af058d7b9e0f274491.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/b2.py",
+          "function": "derive",
+          "start_line": 24,
+          "end_line": 33,
+          "function_sha256": "1e3677dfe01b15b5d417d122adfa474cf88b1d6eac9960b972bae93e9ea7a4e1",
+          "snippet": "data/site_logic_sources/1e3677dfe01b15b5d417d122adfa474cf88b1d6eac9960b972bae93e9ea7a4e1.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "semantic.reason_code",
+      "stage": "semantic_rederivation",
+      "current": {
+        "file": "harness/common.py",
+        "function": "audit_record",
+        "start_line": 195,
+        "end_line": 218,
+        "function_sha256": "6ca36a991bc8ce801cfe0cb64fe9cd59eb71a22b25db40038ab72cd6784f0eb6",
+        "snippet": "data/site_logic_sources/6ca36a991bc8ce801cfe0cb64fe9cd59eb71a22b25db40038ab72cd6784f0eb6.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "src/wga/audit/derive.py",
+          "function": "derive",
+          "start_line": 13,
+          "end_line": 24,
+          "function_sha256": "d748d8ee5b38db93ebb45d9deb050a560253ac9f087423548dda52c4307fff29",
+          "snippet": "data/site_logic_sources/d748d8ee5b38db93ebb45d9deb050a560253ac9f087423548dda52c4307fff29.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/b1.py",
+          "function": "derive",
+          "start_line": 22,
+          "end_line": 31,
+          "function_sha256": "d9c3f91e25ac1df463749b183ff81403cce09c0cc876e5af058d7b9e0f274491",
+          "snippet": "data/site_logic_sources/d9c3f91e25ac1df463749b183ff81403cce09c0cc876e5af058d7b9e0f274491.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B2 aat_shape": {
+          "file": "harness/b2.py",
+          "function": "derive",
+          "start_line": 24,
+          "end_line": 33,
+          "function_sha256": "1e3677dfe01b15b5d417d122adfa474cf88b1d6eac9960b972bae93e9ea7a4e1",
+          "snippet": "data/site_logic_sources/1e3677dfe01b15b5d417d122adfa474cf88b1d6eac9960b972bae93e9ea7a4e1.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "semantic.repair_choice",
+      "stage": "semantic_rederivation",
+      "current": {
+        "file": "harness/common.py",
+        "function": "audit_record",
+        "start_line": 195,
+        "end_line": 218,
+        "function_sha256": "6ca36a991bc8ce801cfe0cb64fe9cd59eb71a22b25db40038ab72cd6784f0eb6",
+        "snippet": "data/site_logic_sources/6ca36a991bc8ce801cfe0cb64fe9cd59eb71a22b25db40038ab72cd6784f0eb6.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "src/wga/audit/derive.py",
+          "function": "derive",
+          "start_line": 13,
+          "end_line": 24,
+          "function_sha256": "d748d8ee5b38db93ebb45d9deb050a560253ac9f087423548dda52c4307fff29",
+          "snippet": "data/site_logic_sources/d748d8ee5b38db93ebb45d9deb050a560253ac9f087423548dda52c4307fff29.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/b1.py",
+          "function": "derive",
+          "start_line": 22,
+          "end_line": 31,
+          "function_sha256": "d9c3f91e25ac1df463749b183ff81403cce09c0cc876e5af058d7b9e0f274491",
+          "snippet": "data/site_logic_sources/d9c3f91e25ac1df463749b183ff81403cce09c0cc876e5af058d7b9e0f274491.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    },
+    {
+      "site": "semantic.repair_total_micro_usd",
+      "stage": "semantic_rederivation",
+      "current": {
+        "file": "harness/common.py",
+        "function": "audit_record",
+        "start_line": 195,
+        "end_line": 218,
+        "function_sha256": "6ca36a991bc8ce801cfe0cb64fe9cd59eb71a22b25db40038ab72cd6784f0eb6",
+        "snippet": "data/site_logic_sources/6ca36a991bc8ce801cfe0cb64fe9cd59eb71a22b25db40038ab72cd6784f0eb6.txt",
+        "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+      },
+      "published_epoch": {
+        "B0 wga": {
+          "file": "src/wga/audit/derive.py",
+          "function": "derive",
+          "start_line": 13,
+          "end_line": 24,
+          "function_sha256": "d748d8ee5b38db93ebb45d9deb050a560253ac9f087423548dda52c4307fff29",
+          "snippet": "data/site_logic_sources/d748d8ee5b38db93ebb45d9deb050a560253ac9f087423548dda52c4307fff29.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        },
+        "B1 opa_bound_log": {
+          "file": "harness/b1.py",
+          "function": "derive",
+          "start_line": 22,
+          "end_line": 31,
+          "function_sha256": "d9c3f91e25ac1df463749b183ff81403cce09c0cc876e5af058d7b9e0f274491",
+          "snippet": "data/site_logic_sources/d9c3f91e25ac1df463749b183ff81403cce09c0cc876e5af058d7b9e0f274491.txt",
+          "revision": "209d537e241e335cbd050d83d18e01a063500392"
+        }
+      },
+      "enclosing_source_unchanged": false
+    }
+  ],
+  "helper_functions": [
+    {
+      "file": "harness/common.py",
+      "function": "comparison_at",
+      "start_line": 133,
+      "end_line": 143,
+      "function_sha256": "759487866659a6a8b3363481613b20dfab6c90c7cd178d8e40da60f9b5e8e325",
+      "snippet": "data/site_logic_sources/759487866659a6a8b3363481613b20dfab6c90c7cd178d8e40da60f9b5e8e325.txt",
+      "revision": "working tree at fe4248758a6d40f2d3130aa1ab225f67840bdbfb"
+    }
+  ]
+}

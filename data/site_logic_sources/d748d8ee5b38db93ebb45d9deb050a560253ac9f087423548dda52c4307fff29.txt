@@ -1,0 +1,12 @@
+def derive(packet: Any, snapshot: Any) -> str:
+    try:
+        if not isinstance(packet, dict) or not isinstance(snapshot, dict):
+            return "MISMATCH"
+        appraisal = closure(packet, snapshot)
+        expected = decide(decision_input(snapshot, appraisal))
+        ext = packet["record"]["action_detail"]["wga_ext"]
+        if any(k not in ext or canonical(ext[k]) != canonical(v) for k, v in expected.items()):
+            return "MISMATCH"
+        return "STALE" if appraisal["stale"] else "VERIFIED"
+    except (ValueError, KeyError, TypeError, OverflowError, AttributeError, IndexError, RecursionError):
+        return "MISMATCH"

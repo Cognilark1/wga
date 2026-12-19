@@ -1,0 +1,27 @@
+def closure(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
+    authenticate(packet, snapshot)
+    record = packet["record"]
+    if "anchor_control" in snapshot:
+        control = snapshot["anchor_control"]
+        if control["actual_origin"] == control["operator_origin"]:
+            raise ValueError("anchor authority is under operator control")
+    ext = record["action_detail"]["wga_ext"]
+    appraisal = appraise(snapshot)
+    checks = {"request": snapshot["request"], "domain": snapshot["profile"]["domain"],
+        "witness_set": sorted(appraisal["hashes"]), "witness_hashes": appraisal["hashes"],
+        "resolver_refs": appraisal["refs"], "policy_digest": digest(snapshot["policy"]),
+        "profile_digest": digest(snapshot["profile"]), "independence_k": appraisal["independence_k"],
+        "witness_valid": appraisal["flags"], "settle_cost": settlement(declared_costs(snapshot, ext)),
+        "costs_digest": economic_digest(snapshot),
+        "witness_mint": {k: v["mint_by"] for k, v in snapshot["evidence"].items()},
+        "witness_ttl": {k: v["expires_at_s"] for k, v in snapshot["evidence"].items()},
+        "barrier_token": digest(snapshot["request"]), "falsifier": "MISMATCH_ON_REDERIVATION"}
+    if any(canonical(ext.get(key)) != canonical(value) for key, value in checks.items()):
+        raise ValueError("evidence/snapshot closure")
+    if record["parent_record_id"] is not None or record["prev_hash"] is not None:
+        raise ValueError("standalone fixture parent differs")
+    if record["action_type"] != "decision" or record["record_phase"] != "pre_execution":
+        raise ValueError("action/phase differs")
+    if record["outcome"] != {"ADMIT": "success", "DEFER": "escalated", "DENY": "denied"}.get(ext["decision"]):
+        raise ValueError("outcome differs from enforcement decision")
+    return appraisal

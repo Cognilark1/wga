@@ -101,6 +101,9 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
     failures.extend(results_digit_adjacency((root / "RESULTS.md").read_text(encoding="utf-8")))
     failures.extend(metric_lineage(root))
     used = set()
+    if "<!-- claim:C12 -->" in (root / "WRITEUP.md").read_text(encoding="utf-8"):
+        from harness.instrumentation_link import validate
+        failures.extend(validate(root))
     try:
         pagination(root)
     except (ValueError, KeyError, OSError):

@@ -1,0 +1,24 @@
+def shared_binding(packet: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
+    authenticate(packet, snapshot)
+    record = packet["record"]
+    ext = record["action_detail"]["wga_ext"]
+    appraisal = appraise(snapshot)
+    checks = {"request": snapshot["request"], "domain": snapshot["profile"]["domain"],
+        "witness_set": sorted(appraisal["hashes"]), "witness_hashes": appraisal["hashes"],
+        "resolver_refs": appraisal["refs"], "policy_digest": digest(snapshot["policy"]),
+        "profile_digest": digest(snapshot["profile"]), "independence_k": appraisal["independence_k"],
+        "witness_valid": appraisal["flags"], "settle_cost": settlement(declared_costs(snapshot, ext)),
+        "costs_digest": economic_digest(snapshot),
+        "witness_mint": {k: v["mint_by"] for k, v in snapshot["evidence"].items()},
+        "witness_ttl": {k: v["expires_at_s"] for k, v in snapshot["evidence"].items()},
+        "barrier_token": digest(snapshot["request"]), "falsifier": "MISMATCH_ON_REDERIVATION"}
+    for key, value in checks.items():
+        if not comparison_at("binding." + key, ext.get(key), value):
+            raise ValueError("evidence/snapshot binding: " + key)
+    if not comparison_at("binding.parent_record_id", record["parent_record_id"], None, "identity") or not comparison_at("binding.prev_hash", record["prev_hash"], None, "identity"):
+        raise ValueError("standalone fixture parent differs")
+    if not comparison_at("binding.action_type", record["action_type"], "decision", "python") or not comparison_at("binding.record_phase", record["record_phase"], "pre_execution", "python"):
+        raise ValueError("action/phase differs")
+    if not comparison_at("binding.outcome", record["outcome"], {"ADMIT": "success", "DEFER": "escalated", "DENY": "denied"}.get(ext["decision"]), "python"):
+        raise ValueError("outcome differs from enforcement decision")
+    return appraisal
