@@ -15,7 +15,9 @@ class PageBudgetTests(unittest.TestCase):
         self.assertTrue(result["page_budget"]["external"])
         self.assertEqual([r["claim_count"] for r in result["per_page"]], [4, 4, 6, 5])
         self.assertEqual(result["writeup_claims"], 19)
-        self.assertEqual(result["claim_bodies_preserved"], 19)
+        self.assertEqual(result["claim_bodies_preserved"], 18)
+        self.assertEqual(result["authorized_revisions"], ["C12"])
+        self.assertEqual(result["claim_bodies_accounted_for"], 19)
         self.assertEqual(result["claims_changed_or_lost"], [])
         self.assertEqual(result["claims_sacrificed_in_phase_m"], [])
 

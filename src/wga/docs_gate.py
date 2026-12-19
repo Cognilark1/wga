@@ -1,6 +1,7 @@
 """Exact claim text, existing tagged tests and WRITEUP source discipline."""
 
 import json
+import hashlib
 import re
 import unittest
 from pathlib import Path
@@ -63,6 +64,19 @@ def metric_lineage(root: Path) -> list[str]:
         for p in (root / "data").glob("semantic_metrics*.json")}
     artifacts = {name: value for name, value in artifacts.items() if value.get("version") == 2}
     failures = []
+    registry = root / "data/metric_lineage_epoch_o.json"
+    if registry.exists():
+        try:
+            nodes = json.loads(registry.read_bytes())["artifacts"]
+            if set(nodes) != set(artifacts):
+                failures.append("metric lineage overlay denominator differs from artifacts")
+            for name, node in nodes.items():
+                if name not in artifacts or hashlib.sha256((root / name).read_bytes()).hexdigest() != node["sha256"]:
+                    failures.append("metric lineage overlay source hash drift: " + name)
+                    continue
+                artifacts[name] = {**artifacts[name], **{key: node[key] for key in ("epoch", "state", "supersedes", "superseded_by")}}
+        except (OSError, KeyError, ValueError, TypeError):
+            failures.append("invalid metric lineage overlay")
     live = [name for name, value in artifacts.items() if value.get("state", "CURRENT") == "CURRENT"]
     for index, first in enumerate(live):
         for second in live[index + 1:]:

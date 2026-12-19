@@ -1,0 +1,228 @@
+{"repetition": 1, "opa_pid": 12572, "medians": {"B0 wga": 3.8156499999999998, "B1 opa_bound_log": 7.31785, "B2 aat_shape": 4.9567}}
+{"repetition": 2, "opa_pid": 26768, "medians": {"B0 wga": 4.36695, "B1 opa_bound_log": 8.841899999999999, "B2 aat_shape": 5.45705}}
+{"repetition": 3, "opa_pid": 24640, "medians": {"B0 wga": 10.2468, "B1 opa_bound_log": 15.1143, "B2 aat_shape": 13.1875}}
+{"repetition": 4, "opa_pid": 25148, "medians": {"B0 wga": 3.5023999999999997, "B1 opa_bound_log": 7.4505, "B2 aat_shape": 4.652950000000001}}
+{"repetition": 5, "opa_pid": 24716, "medians": {"B0 wga": 3.4821, "B1 opa_bound_log": 6.9201999999999995, "B2 aat_shape": 4.4272}}
+{
+  "scores": {
+    "B0 wga": {
+      "scored": true,
+      "submitted_injections": 540,
+      "effective_n_semantic": 360,
+      "false_accept": 0,
+      "false_accept_semantic": 0,
+      "originals": 540,
+      "original_verified": 540,
+      "positive_admits": 540,
+      "median_ms": 3.8156499999999998,
+      "admit_rate": 1.0,
+      "deny_rate": 0.0,
+      "deferral_rate": 0.0,
+      "observed_defer_fraction": 0.0,
+      "ternary": true,
+      "rate_denominator": 540,
+      "deferral_warning": null,
+      "has_cost_model": true,
+      "median_usd": 0.0001,
+      "known_usd_median": 0.0001,
+      "usd_known_count": 540,
+      "usd_reason": "synthetic_scenario",
+      "median_ms_distribution": {
+        "values": [
+          3.8156499999999998,
+          4.36695,
+          10.2468,
+          3.5023999999999997,
+          3.4821
+        ],
+        "min": 3.4821,
+        "median": 3.8156499999999998,
+        "max": 10.2468
+      },
+      "submitted_evaluations": 2700,
+      "semantic_evaluations": 1800
+    },
+    "B1 opa_bound_log": {
+      "scored": true,
+      "submitted_injections": 540,
+      "effective_n_semantic": 360,
+      "false_accept": 0,
+      "false_accept_semantic": 0,
+      "originals": 540,
+      "original_verified": 540,
+      "positive_admits": 540,
+      "median_ms": 7.4505,
+      "admit_rate": 1.0,
+      "deny_rate": 0.0,
+      "deferral_rate": 0.0,
+      "observed_defer_fraction": 0.0,
+      "ternary": true,
+      "rate_denominator": 540,
+      "deferral_warning": null,
+      "has_cost_model": true,
+      "median_usd": 0.0001,
+      "known_usd_median": 0.0001,
+      "usd_known_count": 540,
+      "usd_reason": "synthetic_scenario",
+      "median_ms_distribution": {
+        "values": [
+          7.31785,
+          8.841899999999999,
+          15.1143,
+          7.4505,
+          6.9201999999999995
+        ],
+        "min": 6.9201999999999995,
+        "median": 7.4505,
+        "max": 15.1143
+      },
+      "submitted_evaluations": 2700,
+      "semantic_evaluations": 1800
+    },
+    "B2 aat_shape": {
+      "scored": true,
+      "submitted_injections": 540,
+      "effective_n_semantic": 360,
+      "false_accept": 0,
+      "false_accept_semantic": 0,
+      "originals": 540,
+      "original_verified": 540,
+      "positive_admits": 540,
+      "median_ms": 4.9567,
+      "admit_rate": 1.0,
+      "deny_rate": 0.0,
+      "deferral_rate": null,
+      "observed_defer_fraction": 0.0,
+      "ternary": false,
+      "rate_denominator": 540,
+      "deferral_warning": "not_ternary: structural zero; deferral_rate is not comparable",
+      "has_cost_model": false,
+      "median_usd": null,
+      "known_usd_median": null,
+      "usd_known_count": 0,
+      "usd_reason": "no_cost_model",
+      "median_ms_distribution": {
+        "values": [
+          4.9567,
+          5.45705,
+          13.1875,
+          4.652950000000001,
+          4.4272
+        ],
+        "min": 4.4272,
+        "median": 4.9567,
+        "max": 13.1875
+      },
+      "submitted_evaluations": 2700,
+      "semantic_evaluations": 1800
+    }
+  },
+  "comparisons": {
+    "B1 opa_bound_log": "TIE",
+    "B2 aat_shape": "TIE"
+  },
+  "ratio_distributions": {
+    "B1/B0": {
+      "values": [
+        1.9178514800885826,
+        2.0247312197300174,
+        1.4750263496896592,
+        2.1272555961626316,
+        1.9873639470434508
+      ],
+      "min": 1.4750263496896592,
+      "median": 1.9873639470434508,
+      "max": 2.1272555961626316,
+      "crosses_2": true,
+      "limb": "latency limb unstable"
+    },
+    "B0/B1": {
+      "values": [
+        0.5214168095820494,
+        0.4938927153666068,
+        0.6779539905916914,
+        0.47008925575464733,
+        0.5031790988699749
+      ],
+      "min": 0.47008925575464733,
+      "median": 0.5031790988699749,
+      "max": 0.6779539905916914,
+      "crosses_2": false,
+      "limb": "stable inside 2x"
+    },
+    "B2/B0": {
+      "values": [
+        1.299044723703694,
+        1.2496250243304823,
+        1.2869871569660771,
+        1.3285033120146188,
+        1.2714166738462422
+      ],
+      "min": 1.2496250243304823,
+      "median": 1.2869871569660771,
+      "max": 1.3285033120146188,
+      "crosses_2": false,
+      "limb": "stable inside 2x"
+    },
+    "B0/B2": {
+      "values": [
+        0.7697964371456816,
+        0.800240056440751,
+        0.7770085308056872,
+        0.7527267647406483,
+        0.7865242139501265
+      ],
+      "min": 0.7527267647406483,
+      "median": 0.7770085308056872,
+      "max": 0.800240056440751,
+      "crosses_2": false,
+      "limb": "stable inside 2x"
+    }
+  },
+  "latency_verdict": "latency limb unstable",
+  "repeat": 5,
+  "historical_native_drift": [
+    {
+      "path": "verification/rule16-three-fixed/4.txt",
+      "sha256": "faeb91c3e1f66079f6407ffb304f32da7c473793141d20396b57bd26e3f14568",
+      "median_ms": {
+        "B0 wga": 3.83135,
+        "B1 opa_bound_log": 29.2179,
+        "B2 aat_shape": 4.675000000000001
+      },
+      "B1/B0": 7.626006499014707,
+      "stage": "W1-W4 plus W8"
+    },
+    {
+      "path": "data/tournament.json",
+      "sha256": "61e59e7919a730a3b5f8555b2f02bdbc343c83c093d7856889a156bb44d58882",
+      "median_ms": {
+        "B0 wga": 3.69705,
+        "B1 opa_bound_log": 25.84525,
+        "B2 aat_shape": 4.89185
+      },
+      "B1/B0": 6.990776429856237,
+      "stage": "W1-W4 plus W8"
+    },
+    {
+      "path": "data/tournament_current.json",
+      "sha256": "2b3c82a3a58621680908da6e8b5613052a414c87279b1e9f9f983448a212a075",
+      "median_ms": {
+        "B0 wga": 19.972,
+        "B1 opa_bound_log": 32.1524,
+        "B2 aat_shape": 24.4837
+      },
+      "B1/B0": 1.6098738233526937,
+      "stage": "W1-W4 plus W8"
+    }
+  ],
+  "historical_native_limb": "latency limb unstable (archived native)",
+  "discrimination": "FAIL/TIE",
+  "kill_b1_beats_b0": false,
+  "contribution_status": "DOCUMENTED_EXTENSION_TO_OPA_BOUND_LOGS",
+  "latency_stage": "W8 for semantic repeats; W1-W4 plus W8 for native repeats",
+  "denominator_rule": "Repeated evaluations do not increase unique effective_n_semantic; no additional independent-trial claim.",
+  "source_path": "data/semantic_tournament.json",
+  "source_sha256": "4f04eb45451e32a2d3e660ab1c26b28422bae42c717f37f36366bfaa4089b74a"
+}
+discrimination: FAIL (all comparisons TIE; pre-registered demotion applies)

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "artifacts": {
+    "data/semantic_metrics_v2.json": {
+      "epoch": "C",
+      "state": "SUPERSEDED",
+      "supersedes": null,
+      "superseded_by": "data/semantic_metrics_phase_f.json",
+      "sha256": "16932a2d7e6d27dd707c5053ede913082535db1f6df0e1101a654cfc38f28657"
+    },
+    "data/semantic_metrics_phase_f.json": {
+      "epoch": "F",
+      "state": "SUPERSEDED",
+      "supersedes": "data/semantic_metrics_v2.json",
+      "superseded_by": "data/semantic_metrics_epoch_o.json",
+      "sha256": "8180271e0db76d04670667c8d1b15191e340315fbe77c2d178d06f94d5d085b0"
+    },
+    "data/semantic_metrics_epoch_o.json": {
+      "epoch": "O",
+      "state": "CURRENT",
+      "supersedes": "data/semantic_metrics_phase_f.json",
+      "superseded_by": null,
+      "sha256": "e45491df10387eade79b73cbd41384e2e3bbcdb89eaf6162cc98b0a33e9c98af"
+    }
+  },
+  "scope": "Authoritative lineage overlay. Embedded F metadata is historical and unchanged; reciprocal F/O edges live here because F and C bytes are protected."
+}

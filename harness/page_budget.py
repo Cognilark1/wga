@@ -14,7 +14,14 @@ def report(root: Path) -> dict[str, Any]:
     text = (root / "WRITEUP.md").read_text(encoding="utf-8")
     current = dict(re.findall(r"<!-- claim:([A-Z0-9]+) -->\n(.*?)(?=\n\n|\Z)", text, re.S))
     changed = [key for key, body in prior.items() if body.split() != current.get(key, "").split()]
-    if changed:
+    revisions = root / "data/page_claim_revision_epoch_o.json"
+    authorized = []
+    if revisions.exists():
+        revision = json.loads(revisions.read_bytes())
+        if revision["claim_id"] == "C12" and revision["authorization"] == "Phase O.6" and revision["before_text"].split() == prior["C12"].split() and revision["after_text"].split() == current.get("C12", "").split():
+            authorized = ["C12"]
+    lost = [key for key in changed if key not in authorized]
+    if lost:
         raise ValueError("budget edit lost or changed claim/limitation text: " + str(changed))
     support = {"C11": ["C10", "C12"], "C21": ["C20"]}
     tables = [key for row in pages["page_claim_density"] for key in row["table_only_claims"]]
@@ -23,9 +30,10 @@ def report(root: Path) -> dict[str, Any]:
     return {"actual_page_count": pages["page_count"], "page_budget": pages["page_budget"],
         "source_sha256": pages["source_sha256"], "pdf_sha256": pages["pdf_sha256"],
         "per_page": pages["page_claim_density"], "writeup_claims": len(current),
-        "table_only_claims": support, "claim_bodies_preserved": len(prior), "claims_changed_or_lost": changed,
+        "table_only_claims": support, "claim_bodies_preserved": len(prior) - len(changed), "claims_changed_or_lost": lost,
+        "authorized_revisions": authorized, "claim_bodies_accounted_for": len(prior),
         "claims_sacrificed_in_phase_m": [], "secondary_claims_already_in_readme": ["C15", "C18"],
-        "scope": "Source-assigned claims per forced section page; actual four-page PDF and all four headings checked by renderer. Whole pre-M claim bodies are preserved, including limitation sentences. Table limitations remain in the named contextual prose claims."}
+        "scope": "Source-assigned claims per forced section page; actual four-page PDF and all four headings checked by renderer. Pre-M claim bodies are accounted for: unchanged bodies plus the explicit C12 provenance revision authorized by O.6. Its historical scope sentence remains in INSTRUMENTATION_LINK.md. Table limitations remain in the named contextual prose claims."}
 
 
 if __name__ == "__main__":

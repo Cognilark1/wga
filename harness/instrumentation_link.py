@@ -121,7 +121,18 @@ def validate(root: Path) -> list[str]:
             if sha(snippet.encode()) != pin["function_sha256"] or sha((root / pin["snippet"]).read_bytes()) != pin["function_sha256"]:
                 return ["coverage instrumentation function pin drift"]
         text = (root / "WRITEUP.md").read_text(encoding="utf-8")
-        if link["comparison_logic_unchanged"] is False and ("post-hoc" not in text or "not reproduced with validated logic" not in text):
+        if link.get("epoch_o_runtime_commit"):
+            from harness.epoch_o import validate_provenance
+            errors = validate_provenance(root)
+            if errors:
+                return errors
+            archive = (root / "INSTRUMENTATION_LINK.md").read_text(encoding="utf-8")
+            if "post-hoc" not in text or "do not reproduce the frozen tournament with validated logic" not in archive:
+                return ["coverage claim loses the original post-hoc limitation"]
+            outcome = "reproduced 0/360" if link["epoch_o_reproduced_0_of_360"] else "did not reproduce 0/360"
+            if "Epoch O" not in text or outcome not in text:
+                return ["coverage claim omits recorded epoch-O outcome"]
+        elif link["comparison_logic_unchanged"] is False and ("post-hoc" not in text or "not reproduced with validated logic" not in text):
             return ["coverage claim omits post-hoc instrumentation limitation"]
         if link["runtime_commit"] is None and "not recorded" not in text:
             return ["coverage claim omits runtime provenance gap"]

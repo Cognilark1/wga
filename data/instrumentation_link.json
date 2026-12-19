@@ -68,5 +68,8 @@
   "tournament_rerun": false,
   "limitation": "Validation is post-hoc; frozen results were not reproduced with validated logic. Function pins are source evidence, not runtime attestation or a transitive dependency proof.",
   "catalog_sha256": "1339531944d4ed5355c2eadcf0f85b0245b1e886ea3e17b00e95a539cf7eb242",
-  "hunks": 5
+  "hunks": 5,
+  "epoch_o_runtime_commit": "b4c1164369074f2a4984a687fa94e938c63cb444",
+  "epoch_o_reproduced_0_of_360": true,
+  "epoch_o_provenance": "data/epoch_o_provenance.json"
 }

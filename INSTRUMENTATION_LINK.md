@@ -1,5 +1,7 @@
 # Instrumentation link
 
+## Original phase-J evidence (historical)
+
 The frozen input SHA256 is not a Git revision. Git identifies first publication commit `209d537e241e335cbd050d83d18e01a063500392`; the runtime commit was not recorded. The post-hoc controls do not reproduce the frozen tournament with validated logic.
 
 Function pins cover all 34 comparison sites plus the shared comparison helper. Source text changes are distinguished from demonstrated acceptance or ordering changes. Dependencies beyond these enclosing functions are not runtime-attested.
@@ -15,3 +17,7 @@ Function pins cover all 34 comparison sites plus the shared comparison helper. S
 `comparison_logic_unchanged: false`. Origin-first ordering became binding-first for multi-fault inputs. B0, B1 and B2 all already rejected absent decision fields; that predicate did not change. B2 completeness now precedes origin, reversing their historical order. The remaining wrapper substitutions preserve the recorded equality relations on well-shaped inputs, but source equality and runtime provenance are unproved.
 
 Raw diff hunks: `data/instrumentation_diffs/`; exact snippets: `data/site_logic_sources/`; per-site pins: `data/site_logic_pins.json`. No tournament was run.
+
+## Epoch O: recorded-provenance rerun
+
+The original limitation above is retained. A new run at runtime commit `b4c1164369074f2a4984a687fa94e938c63cb444 reproduced zero false accepts over 360 unique semantic injections for all three contestants, in five repetitions. Runtime sources were clean before launch and unchanged through completion. The original run remains post-hoc; the new result is separately linked in data/epoch_o_provenance.json. The same frozen vectors are reused, so the epochs do not create independent statistical trials. Discrimination remains FAIL/TIE with exit 1; latency limb unstable remains the timing verdict.

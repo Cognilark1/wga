@@ -1,4 +1,4 @@
-# External WRITEUP page budget
+# External WRITEUP page budget (phase M, historical)
 
 The user acceptance requirement sets an external four-page limit. No font size or limitation sentence was reduced in this phase. No claim was sacrificed.
 
@@ -12,3 +12,5 @@ The user acceptance requirement sets an external four-page limit. No font size o
 19 WRITEUP claims fit 4 actual PDF pages. Every pre-M claim body is unchanged; all its limitation sentences remain. C11 is table-only with scope in C10/C12; C21 is table-only with machine-state limitations in C20. C15/C18 were already carried in README as secondary timing summaries before this phase.
 
 Source-assigned claims per forced section page; actual four-page PDF and all four headings checked by renderer. Whole pre-M claim bodies are preserved, including limitation sentences. Table limitations remain in the named contextual prose claims.
+
+Epoch O explicitly revised C12 to state the recorded-provenance outcome. The phase-M measurements above remain historical; their source and PDF copies are in data/page_budget_phase_m/. The current report accounts for 18 unchanged bodies and that one authorized revision.
