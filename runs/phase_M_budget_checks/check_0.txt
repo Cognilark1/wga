@@ -1,0 +1,28 @@
+F401 [*] `wga.writeup.document` imported but unused
+  --> src\wga\docs_gate.py:11:25
+   |
+ 9 | import yaml
+10 |
+11 | from wga.writeup import document, pagination
+   |                         ^^^^^^^^
+help: Remove unused import: `wga.writeup.document`
+   |
+10 |
+   - from wga.writeup import document, pagination
+11 + from wga.writeup import pagination
+12 |
+   |
+
+F402 Import `document` from line 11 shadowed by loop variable
+   --> src\wga\docs_gate.py:110:9
+    |
+108 |     failures.extend(results_digit_adjacency((root / "RESULTS.md").read_text(encoding="utf-8")))
+109 |     failures.extend(metric_lineage(root))
+110 |     for document in [*root.glob("*.md"), *(root / "AUDIT_PACK").rglob("*.md")]:
+    |         ^^^^^^^^
+111 |         failures.extend(mutation_count_claims(document.read_text(encoding="utf-8"), document.name))
+112 |     used = set()
+    |
+
+Found 2 errors.
+[*] 1 fixable with `--fix`.

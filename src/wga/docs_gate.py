@@ -8,7 +8,7 @@ from typing import Any
 
 import yaml
 
-from wga.writeup import pagination
+from wga.writeup import document, pagination
 
 
 def ids(suite: unittest.TestSuite) -> set[str]:
@@ -107,8 +107,8 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
     failures.extend(stale_result_claims((root / "RESULTS.md").read_text(encoding="utf-8")))
     failures.extend(results_digit_adjacency((root / "RESULTS.md").read_text(encoding="utf-8")))
     failures.extend(metric_lineage(root))
-    for document in [*root.glob("*.md"), *(root / "AUDIT_PACK").rglob("*.md")]:
-        failures.extend(mutation_count_claims(document.read_text(encoding="utf-8"), document.name))
+    for markdown_path in [*root.glob("*.md"), *(root / "AUDIT_PACK").rglob("*.md")]:
+        failures.extend(mutation_count_claims(markdown_path.read_text(encoding="utf-8"), markdown_path.name))
     used = set()
     if "<!-- claim:C12 -->" in (root / "WRITEUP.md").read_text(encoding="utf-8"):
         from harness.instrumentation_link import validate
@@ -119,6 +119,12 @@ def evaluate(root: Path, ledger: dict[str, Any] | None = None) -> dict[str, Any]
         failures.append("WRITEUP.md: missing, stale or excessive PDF pagination")
     for name in ("README.md", "SPEC.md", "WRITEUP.md"):
         text = (root / name).read_text(encoding="utf-8")
+        if name == "WRITEUP.md":
+            try:
+                _, text = document(text)
+            except ValueError:
+                failures.append("WRITEUP.md: invalid external page-budget metadata")
+                continue
         for block in text.split("\n\n"):
             if not block.strip() or block.startswith("#"):
                 continue

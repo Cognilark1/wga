@@ -1,3 +1,11 @@
+---
+page_budget:
+  limit: 4
+  external: true
+  authority: "User acceptance requirement: WRITEUP <= four pages; retained in the M3 revision"
+table_only_claims: [C11, C21]
+---
+
 # 1. The acceptance inversion
 
 <!-- claim:F01 -->
