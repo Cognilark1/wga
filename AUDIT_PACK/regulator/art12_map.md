@@ -7,8 +7,8 @@ publication_commit: "c1c1575"
 publication_commit_scope: "Map v2 publication commit; separate from the frozen tournament publication commit"
 revision_commit: "25d5f34"
 revision_commit_scope: "Map v3 revision commit; this v3.3 closure is a later change, not content published at that commit"
-this_commit: "e9e0af4423e8ef70791179fd54720dd2b776df91"
-this_commit_scope: "Exact v3.2 source in consolidated history; the v3.3 addition is not contained in that source. Original 1658c25 is retained on archive/pre-hardening"
+source_commit: "1658c2560591c4a494167ea60c0ef29de97c8809"
+source_commit_scope: "Exact published v3.2 source on archive/pre-hardening; the v3.3 addition is not contained in that source"
 content_pin: "data/regulator_map_v3_3.json"
 frozen_tournament_publication_commit: "209d537"
 supersedes_manifest: "data/regulator_map_v3_2.json"
@@ -20,33 +20,27 @@ consolidation_status: "Later amendments and corrigenda are not reflected; their 
 
 # Article 12, Article 19 and Article 26(6) evidence map
 
-This map addresses logging evidence, not a conformity assessment. The prototype
-has signed synthetic decision records, pinned snapshots and local re-derivation.
+This map addresses logging evidence, not a conformity assessment, and the prototype signs synthetic decision records and pins snapshots for local re-derivation.
 It has no production lifecycle collector, biometric subsystem or retention
-service. PARTIAL means that a field can support a review, not that an obligation
-is satisfied. NOT_IMPLEMENTED marks required evidence absent from this artifact.
+service. PARTIAL means that a field can support a review, not that an obligation is satisfied, while NOT_IMPLEMENTED marks required evidence absent from this artifact.
 FROZEN here means hash-pinned by `data/regulator_map_v3_3.json`, not membership
 of the 86-file frozen evidence set.
 
 ## Scope and source status
 
 The pinned legal text is the Commission service rendering, corroborated by an
-independent reproduction. No authentic Official Journal copy was fetched: EUR-Lex
-returned HTTP 202 without legal text. Paragraph
-hashes establish the identity of those reproductions, not official authenticity
+independent reproduction. EUR-Lex returned HTTP 202 without legal text, and no authentic OJ copy was fetched. Paragraph hashes establish the identity of those reproductions, not official authenticity
 or current consolidation.
 
 Article 12(1) concerns automatic logging over the lifetime of a **high-risk** AI
-system. Article 12(2)(a-c) identifies the purposes those logging capabilities must
-support. Article 12(3)(a-d) adds specific minimum fields only for the systems
+system, and Article 12(2)(a-c) identifies the purposes those logging capabilities must support. Article 12(3)(a-d) adds specific minimum fields only for the systems
 referred to in **Annex III point 1(a)**: remote biometric identification, insofar
 as its use is permitted by relevant law. Both the biometric-identification
 definition in Article 3(35) and the remote-system definition in Article 3(41)
 must be assessed. The latter says "without their active involvement, typically
-at a distance"; distance alone is not a mandatory yes/no classification test.
+at a distance", and distance alone is not a mandatory yes/no classification test.
 Annex III point 1(a) excludes biometric verification whose sole purpose is
-confirming a person's claimed identity, as distinct from identification;
-Article 3(36) defines that one-to-one verification. A local, actively used phone
+confirming a person's claimed identity, as distinct from identification. Article 3(36) defines that one-to-one verification. A local, actively used phone
 verification and remote database identification cannot be classified from the
 camera's presence alone. Every Article 12(3) row below is conditional on an
 assessed Annex III point 1(a) deployment.
@@ -55,29 +49,27 @@ Do not restrict the general Article 12 obligation to Annex III: Article 6(1)
 also identifies an Annex I product/safety-component route requiring both the
 listed-product condition and third-party conformity assessment. Article 6(2-3)
 addresses the Annex III route and its exceptions. Deployment classification and
-the applicable legal version must be determined before this map is used; WGA
+the applicable legal version must be determined before this map is used. WGA
 neither classifies a deployment nor establishes that a biometric use is lawful.
 
-This map covers only evidence fields WGA can supply as a component. The legal
-obligations concern the high-risk AI system and its responsible provider or
+This map covers only evidence fields WGA can supply as a component, and the legal obligations concern the high-risk AI system and its responsible provider or
 deployer, not WGA independently of that system. Their control over logs must be
 established separately for Article 19(1) (provider retention) and Article 26(6)
 (deployer retention). Article 19(2) separately requires relevant financial-institution
-providers to maintain logs within financial-services documentation; Article 26(6)'s
+providers to maintain logs within financial-services documentation. Article 26(6)'s
 second subparagraph does so for relevant financial-institution deployers.
 
 ### Active involvement and distance are separate evidence
 
 Article 3(41)'s **without active involvement** condition concerns how a person
 participates in the identification, not where the server runs. **Typically at a
-distance** describes the usual context; it is not an absolute distance threshold.
+distance** describes the usual context, without an absolute distance threshold.
 'Typically' qualifies distance only, not active involvement.
 The proposed review records both facts and their assessment evidence. Unknown or
-missing evidence for either blocks an assessed classification; a known near
+missing evidence for either blocks an assessed classification, although a known near
 distance alone does not exclude remote identification. Article 3(35)'s identification
 purpose and Article 3(36)'s one-to-one, sole-purpose verification exclusion must
-also be assessed. These examples screen the described event, not every use of a
-mixed-purpose deployment, Article 6 status or the legality of biometric use.
+also be assessed. These examples screen the described event. They do not assess every use of a mixed-purpose deployment, and Article 6 status and the legality of biometric use remain unassessed.
 
 | Example | Active involvement | Distance context | Proposed assessment of the described use |
 | --- | --- | --- | --- |
@@ -89,8 +81,7 @@ The offline `harness/biometric_contract.py` checks the proposed evidence structu
 and these screening rules. It does not decide a deployment's legal classification.
 
 Reference intended-purpose assumption: a synthetic host executes autonomous
-requests and retains decision evidence for later audit; it performs no biometric
-identification. This supports structural field mapping only. The actual
+requests and retains decision evidence for later audit without performing biometric identification, which supports structural field mapping only. The actual
 provider-declared intended purpose, context and conditions of use under Article
 3(12) remain unassessed. Thus every Article 12(2) PARTIAL row still needs a
 deployment-specific traceability and purpose assessment.
@@ -111,9 +102,7 @@ Each cited normative excerpt has its own path, normalized paragraph text and
 SHA-256 in `data/regulator_paragraphs_v3.json`, including separately pinned
 independent reproductions. Line numbers are auxiliary locators only; verification
 resolves the text pin and fails on changed or ambiguous text. Whitespace is
-collapsed for hashing; wording is unchanged. Independent-rendering inline
-definition expansions are identified as reproduction text, not new requirements.
-Summaries and navigation text are not used as the requirements.
+collapsed for hashing; wording is unchanged. Independent-rendering inline definition expansions are identified as reproduction text, not new requirements, while summaries and navigation text are excluded from the requirements.
 
 F28-F30 corroborate these additional clauses with the separately fetched
 independent reproduction. F31 concerns citation/date metadata only: the act is
@@ -122,16 +111,15 @@ date is not a claim about the Parliament or Council voting dates.
 The FLI publication page and independent encyclopedia corroborate the metadata,
 not legal authenticity. The fetched Commission policy page and independent
 metadata also identify later amending legislation (F32). Later amendments and
-corrigenda are not reflected here; their effect on the mapped clauses has not
-been verified. This is a selected baseline evidence map, not consolidated
+corrigenda are not reflected here. Their effect on the mapped clauses has not been verified. This is a selected baseline evidence map, not consolidated
 current law.
 
 The map v2 publication commit is `c1c1575`; the map v3 revision commit
 is `25d5f34`; the frozen tournament publication commit is `209d537`. The
 `review_base_commit` (`bebef72`) identifies the WGA artifact baseline used for
 the map review, not the commit carrying this map. These historical pointers resolve
-on `archive/pre-hardening`. The full `this_commit` pointer locates the v3.2 source
-in consolidated history; original publication `1658c25` remains on the archive branch.
+on `archive/pre-hardening`. The `source_commit` pointer locates the original published v3.2 source
+`1658c25` on the archive branch.
 This v3.3 closure retains `data/regulator_map_v3_2.json` as its historical predecessor
 and pins its own SHA-256 and Git blob identifier in `data/regulator_map_v3_3.json`.
 The blob identifier resolves the exact map bytes without claiming a file contains
@@ -192,10 +180,7 @@ and rejects reversed or timezone-free intervals. It cannot prove that the chosen
 boundaries satisfy the legal meaning of each use, that every event is linked or
 that a running window has been closed. Missing ends remain missing evidence.
 
-Opaque person URIs alone prove no distinctness. A resolver's signed assertion
-must be resolvable to its identity-resolution method and supporting evidence
-through authorized access, scoped to this use, and subject to issuer/key custody,
-rotation and revocation review. The offline checker rejects forged assertions,
+Opaque person URIs alone prove no distinctness. A resolver's signed assertion must be resolvable to its identity-resolution method and supporting evidence through authorized access. It must be scoped to this use and subject to issuer/key custody, rotation and revocation review. The offline checker rejects forged assertions,
 expired assertions, a different use/ref set and two aliases carrying the same
 subject token. Distinct tokens are an attestation, not independent proof of
 identity: a dishonest resolver can invent them. Qualification, independent
@@ -211,10 +196,7 @@ identity nor proof of two distinct qualified verifiers.
 
 ## Failure mode
 
-This mapping fails as evidence of compliance if the host omits events or a
-resolver's signed payload is false. It also fails if timestamps lack a validated
-independent time source, personal-data access cannot be justified, or stored records cannot be
-retrieved for the applicable period. Cryptographic binding and semantic replay
+This mapping fails as evidence of compliance if the host omits events, a resolver's signed payload is false, timestamps lack a validated independent time source, personal-data access cannot be justified, or stored records cannot be retrieved for the applicable period. Cryptographic binding and semantic replay
 can detect specified inconsistencies in supplied records; they do not prove
 payload truth, complete lifecycle capture, lawful biometric use or legal
 conformity. A reviewer must inspect the missing operational evidence in each row.
@@ -233,9 +215,6 @@ This map fails if a reviewer treats the proposed contract as implemented.
 - [Commission policy context](../../data/sources/regulator_v2/ai_act_commission_policy_v2.html): identifies later legislation; not a consolidated legal text.
 
 The offline tests verify the paragraph inventory, scope distinctions, present
-field paths, explicit implementation gaps and source/paragraph hashes. They also
-exercise UNASSESSED row activation, missing active-involvement/distance evidence,
-known near distance, unit/interval errors and signed distinctness assertions with
-alias, signature and context faults. These are proposed-contract semantics;
+field paths, explicit implementation gaps and source/paragraph hashes. They also exercise UNASSESSED row activation, missing active-involvement/distance evidence, known near distance and unit/interval errors. Signed distinctness assertions are tested for aliases and signature faults. Separate tests reject context mismatches. These are proposed-contract semantics;
 they do not implement a biometric collector or certify a legal interpretation.
 Passing those tests establishes the integrity of this map, not legal compliance.
