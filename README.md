@@ -33,3 +33,7 @@ Five W8 repetitions, each with a fresh OPA process, gave B1/B0 min 1.90349335676
 
 <!-- claim:C18 -->
 Five further W8 repetitions, each with a fresh OPA process, gave B1/B0 min 1.466811773145866, median 1.9818107888316616, max 2.0839975641112387; B2/B0 min 1.2667718696397943, median 1.2851976750428245, max 1.3125687871450584. The result is latency limb unstable, consistent with phase C. These are a separate measurement epoch. All three retained zero FA over 360 unique semantic injections and 540 verified original controls in every repetition; discrimination remains FAIL/TIE (exit 1).
+
+# Archived v3.2 source
+
+The v3.2 Article 12 map is commit [1658c25](https://github.com/Cognilark1/wga/tree/1658c2560591c4a494167ea60c0ef29de97c8809). Its original subject names freeze scope and system-purpose verification. The current v3.3 submission is on main.
