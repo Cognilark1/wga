@@ -137,7 +137,7 @@ class RegulatorTests(unittest.TestCase):
         self.assertEqual(metadata["frozen_tournament_publication_commit"], "209d537")
         self.assertEqual(manifest["supersedes"]["path"], "data/regulator_map_v3_2.json")
         self.assertEqual(hashlib.sha256(Path(manifest["supersedes"]["path"]).read_bytes()).hexdigest(), manifest["supersedes"]["sha256"])
-        self.assertEqual(metadata["this_commit"], "1658c2560591c4a494167ea60c0ef29de97c8809")
+        self.assertEqual(metadata["this_commit"], "e9e0af4423e8ef70791179fd54720dd2b776df91")
         published = subprocess.check_output(["git", "show", metadata["this_commit"] + ":AUDIT_PACK/regulator/art12_map.md"])
         previous = json.loads(Path(manifest["supersedes"]["path"]).read_bytes())
         self.assertEqual(hashlib.sha256(published).hexdigest(), previous["map"]["sha256"])

@@ -33,7 +33,7 @@ def project(report: dict[str, Any]) -> dict[str, Any]:
             "min": min(values), "median": statistics.median(values), "max": max(values)}
     return {"per_repetition": rows, "steps": steps, "primary_by_state": groups,
         "secondary_across_states": report["ratio_distributions"], "latency_verdict": "latency limb unstable",
-        "state_verdict": "ratio ≈2.0 in fast state, ≈1.48 in slow state; verdict depends on machine state, not contestant" if steps else "No common step detected; this does not establish a stable ratio.",
+        "state_verdict": "ratio \u22482.0 in fast state, \u22481.48 in slow state; verdict depends on machine state, not contestant" if steps else "No common step detected; this does not establish a stable ratio.",
         "scope": "Strict adjacent ratio >1.5 in all three contestants; descriptive common regime labels, not telemetry proof of the hardware cause. No cross-state averaging or latency winner."}
 
 
