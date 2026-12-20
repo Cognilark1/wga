@@ -1,14 +1,17 @@
 ---
-map_version: "3.2"
+map_version: "3.3"
 artifact_state: "FROZEN"
-reviewed_on: "2026-12-19"
+reviewed_on: "2026-12-20"
 review_base_commit: "bebef72196aba3c8572bb7a75d2ec5b624ec3f83"
 publication_commit: "c1c1575"
 publication_commit_scope: "Map v2 publication commit; separate from the frozen tournament publication commit"
 revision_commit: "25d5f34"
-revision_commit_scope: "Map v3 revision commit; this v3.2 closure is a later change, not content published at that commit"
+revision_commit_scope: "Map v3 revision commit; this v3.3 closure is a later change, not content published at that commit"
+this_commit: "1658c2560591c4a494167ea60c0ef29de97c8809"
+this_commit_scope: "Exact published v3.2 source being revised; the v3.3 addition is not contained in that prior commit"
+content_pin: "data/regulator_map_v3_3.json"
 frozen_tournament_publication_commit: "209d537"
-supersedes_manifest: "data/regulator_map_v3_1.json"
+supersedes_manifest: "data/regulator_map_v3_2.json"
 paragraph_pins: "data/regulator_paragraphs_v3.json"
 legal_baseline: "Regulation (EU) 2024/1689; act dated 13 June 2024"
 official_journal: "OJ L, 2024/1689, 12.7.2024"
@@ -22,7 +25,7 @@ has signed synthetic decision records, pinned snapshots and local re-derivation;
 it has no production lifecycle collector, biometric subsystem or retention
 service. PARTIAL means that a field can support a review, not that an obligation
 is satisfied. NOT_IMPLEMENTED marks required evidence absent from this artifact.
-FROZEN here means hash-pinned by `data/regulator_map_v3_2.json`, not membership
+FROZEN here means hash-pinned by `data/regulator_map_v3_3.json`, not membership
 of the 86-file frozen evidence set.
 
 ## Scope and source status
@@ -124,10 +127,13 @@ been verified. This is a selected baseline evidence map, not consolidated
 current law. The map v2 publication commit is `c1c1575`; the map v3 revision commit
 is `25d5f34`; the frozen tournament publication commit is `209d537`. The
 `review_base_commit` (`bebef72`) identifies the WGA artifact baseline used for
-the map review, not the commit carrying this map. This v3.2 closure retains
-`data/regulator_map_v3_1.json` as its historical predecessor and freezes its own
-map hash in `data/regulator_map_v3_2.json`. Neither commit metadata nor a text
-hash establishes legal authenticity or a runtime.
+the map review, not the commit carrying this map. The full `this_commit` pointer
+locates the exact published v3.2 source at `1658c25`, not this later v3.3 addition.
+This v3.3 closure retains `data/regulator_map_v3_2.json` as its historical predecessor
+and pins its own SHA-256 and Git blob identifier in `data/regulator_map_v3_3.json`.
+The blob identifier resolves the exact map bytes without claiming a file contains
+its own future commit hash. Neither commit metadata nor a text hash establishes
+legal authenticity or a runtime.
 
 ## Field mapping
 

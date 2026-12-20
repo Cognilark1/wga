@@ -1,6 +1,7 @@
 import hashlib
 import json
 import re
+import subprocess
 import unittest
 from pathlib import Path
 from typing import Any
@@ -123,7 +124,7 @@ class RegulatorTests(unittest.TestCase):
         self.assertFalse(result["tournament_rerun"])
         self.assertFalse(result["pdf_rendered"])
         metadata = manifest["metadata"]
-        self.assertEqual(metadata["map_version"], "3.2")
+        self.assertEqual(metadata["map_version"], "3.3")
         self.assertEqual(result["artifact_state"], "FROZEN")
         self.assertEqual(metadata["official_journal"], "OJ L, 2024/1689, 12.7.2024")
         self.assertIn("13 June 2024", metadata["legal_baseline"])
@@ -134,8 +135,17 @@ class RegulatorTests(unittest.TestCase):
         self.assertEqual(metadata["revision_commit"], "25d5f34")
         self.assertIn("Map v3 revision commit", metadata["revision_commit_scope"])
         self.assertEqual(metadata["frozen_tournament_publication_commit"], "209d537")
-        self.assertEqual(manifest["supersedes"]["path"], "data/regulator_map_v3_1.json")
+        self.assertEqual(manifest["supersedes"]["path"], "data/regulator_map_v3_2.json")
         self.assertEqual(hashlib.sha256(Path(manifest["supersedes"]["path"]).read_bytes()).hexdigest(), manifest["supersedes"]["sha256"])
+        self.assertEqual(metadata["this_commit"], "1658c2560591c4a494167ea60c0ef29de97c8809")
+        published = subprocess.check_output(["git", "show", metadata["this_commit"] + ":AUDIT_PACK/regulator/art12_map.md"])
+        previous = json.loads(Path(manifest["supersedes"]["path"]).read_bytes())
+        self.assertEqual(hashlib.sha256(published).hexdigest(), previous["map"]["sha256"])
+        self.assertNotEqual(hashlib.sha256(published).hexdigest(), manifest["map"]["sha256"])
+        self.assertIn("v3.3 addition is not contained", metadata["this_commit_scope"])
+        actual_blob = subprocess.check_output(["git", "hash-object", "--stdin", "--no-filters"],
+            input=Path("AUDIT_PACK/regulator/art12_map.md").read_bytes()).decode("ascii").strip()
+        self.assertEqual(actual_blob, manifest["map_git_blob_oid"])
 
     @level("L0")
     def test_proposed_biometric_fields_define_retrieval_and_distinct_persons(self) -> None:
