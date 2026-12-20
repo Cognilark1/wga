@@ -1,9 +1,9 @@
 {
   "map": {
     "path": "AUDIT_PACK/regulator/art12_map.md",
-    "sha256": "7877ebe089057888ea717921ed3a1dfaa25cf4e2b7dd6ec53411b7fdd9caf17a"
+    "sha256": "1009505939fb5aa822944cf5de8ab8f3218dfd3d6bb5bcfd0066c6fbe6adac32"
   },
-  "map_git_blob_oid": "a16b9dfb4e099ad09fdbcf5dd17d138cbe8bf7f7",
+  "map_git_blob_oid": "4a338b45c4174a5be132811dba71c483497ee4c3",
   "metadata": {
     "map_version": "3.3",
     "artifact_state": "FROZEN",
@@ -13,8 +13,8 @@
     "publication_commit_scope": "Map v2 publication commit; separate from the frozen tournament publication commit",
     "revision_commit": "25d5f34",
     "revision_commit_scope": "Map v3 revision commit; this v3.3 closure is a later change, not content published at that commit",
-    "this_commit": "1658c2560591c4a494167ea60c0ef29de97c8809",
-    "this_commit_scope": "Exact published v3.2 source being revised; the v3.3 addition is not contained in that prior commit",
+    "this_commit": "e9e0af4423e8ef70791179fd54720dd2b776df91",
+    "this_commit_scope": "Exact v3.2 source in consolidated history; the v3.3 addition is not contained in that source. Original 1658c25 is retained on archive/pre-hardening",
     "content_pin": "data/regulator_map_v3_3.json",
     "frozen_tournament_publication_commit": "209d537",
     "supersedes_manifest": "data/regulator_map_v3_2.json",
@@ -246,7 +246,7 @@
   },
   "paragraph_pins": {
     "path": "data/regulator_paragraphs_v3.json",
-    "sha256": "0349d6d4d72b2721a65ad17fa1209593324d9de8522eb06a9d73405d723ffcb0"
+    "sha256": "10ee455ace4b4cde5c32eff1ea3bfc38b84cffc81a8b1d8494fafaa59f5bf616"
   },
   "paragraph_count": 50,
   "requirement_rows": 11,

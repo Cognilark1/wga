@@ -7,8 +7,8 @@ publication_commit: "c1c1575"
 publication_commit_scope: "Map v2 publication commit; separate from the frozen tournament publication commit"
 revision_commit: "25d5f34"
 revision_commit_scope: "Map v3 revision commit; this v3.3 closure is a later change, not content published at that commit"
-this_commit: "1658c2560591c4a494167ea60c0ef29de97c8809"
-this_commit_scope: "Exact published v3.2 source being revised; the v3.3 addition is not contained in that prior commit"
+this_commit: "e9e0af4423e8ef70791179fd54720dd2b776df91"
+this_commit_scope: "Exact v3.2 source in consolidated history; the v3.3 addition is not contained in that source. Original 1658c25 is retained on archive/pre-hardening"
 content_pin: "data/regulator_map_v3_3.json"
 frozen_tournament_publication_commit: "209d537"
 supersedes_manifest: "data/regulator_map_v3_2.json"
@@ -21,8 +21,8 @@ consolidation_status: "Later amendments and corrigenda are not reflected; their 
 # Article 12, Article 19 and Article 26(6) evidence map
 
 This map addresses logging evidence, not a conformity assessment. The prototype
-has signed synthetic decision records, pinned snapshots and local re-derivation;
-it has no production lifecycle collector, biometric subsystem or retention
+has signed synthetic decision records, pinned snapshots and local re-derivation.
+It has no production lifecycle collector, biometric subsystem or retention
 service. PARTIAL means that a field can support a review, not that an obligation
 is satisfied. NOT_IMPLEMENTED marks required evidence absent from this artifact.
 FROZEN here means hash-pinned by `data/regulator_map_v3_3.json`, not membership
@@ -31,8 +31,8 @@ of the 86-file frozen evidence set.
 ## Scope and source status
 
 The pinned legal text is the Commission service rendering, corroborated by an
-independent reproduction; it is not an authentic Official Journal copy. EUR-Lex
-returned HTTP 202 without legal text; no authentic OJ copy was fetched. Paragraph
+independent reproduction. No authentic Official Journal copy was fetched: EUR-Lex
+returned HTTP 202 without legal text. Paragraph
 hashes establish the identity of those reproductions, not official authenticity
 or current consolidation.
 
@@ -124,11 +124,14 @@ not legal authenticity. The fetched Commission policy page and independent
 metadata also identify later amending legislation (F32). Later amendments and
 corrigenda are not reflected here; their effect on the mapped clauses has not
 been verified. This is a selected baseline evidence map, not consolidated
-current law. The map v2 publication commit is `c1c1575`; the map v3 revision commit
+current law.
+
+The map v2 publication commit is `c1c1575`; the map v3 revision commit
 is `25d5f34`; the frozen tournament publication commit is `209d537`. The
 `review_base_commit` (`bebef72`) identifies the WGA artifact baseline used for
-the map review, not the commit carrying this map. The full `this_commit` pointer
-locates the exact published v3.2 source at `1658c25`, not this later v3.3 addition.
+the map review, not the commit carrying this map. These historical pointers resolve
+on `archive/pre-hardening`. The full `this_commit` pointer locates the v3.2 source
+in consolidated history; original publication `1658c25` remains on the archive branch.
 This v3.3 closure retains `data/regulator_map_v3_2.json` as its historical predecessor
 and pins its own SHA-256 and Git blob identifier in `data/regulator_map_v3_3.json`.
 The blob identifier resolves the exact map bytes without claiming a file contains
@@ -208,9 +211,9 @@ identity nor proof of two distinct qualified verifiers.
 
 ## Failure mode
 
-This mapping fails as evidence of compliance if the host omits events, a
-resolver's signed payload is false, timestamps lack a validated independent time
-source, personal-data access cannot be justified, or stored records cannot be
+This mapping fails as evidence of compliance if the host omits events or a
+resolver's signed payload is false. It also fails if timestamps lack a validated
+independent time source, personal-data access cannot be justified, or stored records cannot be
 retrieved for the applicable period. Cryptographic binding and semantic replay
 can detect specified inconsistencies in supplied records; they do not prove
 payload truth, complete lifecycle capture, lawful biometric use or legal
