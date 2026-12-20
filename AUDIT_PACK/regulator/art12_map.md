@@ -83,7 +83,7 @@ and these screening rules. It does not decide a deployment's legal classificatio
 Reference intended-purpose assumption: a synthetic host executes autonomous
 requests and retains decision evidence for later audit without performing biometric identification, which supports structural field mapping only. The actual
 provider-declared intended purpose, context and conditions of use under Article
-3(12) remain unassessed. Thus every Article 12(2) PARTIAL row still needs a
+3(12) remain unassessed; thus every Article 12(2) PARTIAL row still needs a
 deployment-specific traceability and purpose assessment.
 
 F15 (Article 12 structure), F16 (Article 19 retention) and F27 (Article 6/Annex
@@ -117,8 +117,8 @@ current law.
 The map v2 publication commit is `c1c1575`; the map v3 revision commit
 is `25d5f34`; the frozen tournament publication commit is `209d537`. The
 `review_base_commit` (`bebef72`) identifies the WGA artifact baseline used for
-the map review, not the commit carrying this map. These historical pointers resolve
-on `archive/pre-hardening`. The `source_commit` pointer locates the original published v3.2 source
+the map review, not the commit carrying this map. These pointers resolve
+on `archive/pre-hardening`. `source_commit` locates the published v3.2 source
 `1658c25` on the archive branch.
 This v3.3 closure retains `data/regulator_map_v3_2.json` as its historical predecessor
 and pins its own SHA-256 and Git blob identifier in `data/regulator_map_v3_3.json`.

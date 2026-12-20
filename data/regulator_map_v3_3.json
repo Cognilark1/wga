@@ -1,9 +1,9 @@
 {
   "map": {
     "path": "AUDIT_PACK/regulator/art12_map.md",
-    "sha256": "104ba61f122ff621dcdcf7c88ad6527889a35a3fca801c902e2a774dd0524df7"
+    "sha256": "443a1a1b5538764e9bff3fbbfe789fa5c6e60218e0eee042557cc0891e0a5eb0"
   },
-  "map_git_blob_oid": "4807315388b972dbb2c155491eb8d768f4db6134",
+  "map_git_blob_oid": "89119493f68c6f3585e3918d13664ae1c4573c94",
   "metadata": {
     "map_version": "3.3",
     "artifact_state": "FROZEN",
