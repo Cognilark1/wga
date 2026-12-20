@@ -1,20 +1,18 @@
 {
   "map": {
     "path": "AUDIT_PACK/regulator/art12_map.md",
-    "sha256": "443a1a1b5538764e9bff3fbbfe789fa5c6e60218e0eee042557cc0891e0a5eb0"
+    "sha256": "4063f44b299a73731bb1b4334805b5b6c7f091ddfa2f6b97f3d4b4519257118b"
   },
-  "map_git_blob_oid": "89119493f68c6f3585e3918d13664ae1c4573c94",
+  "map_git_blob_oid": "e9067b61d877d9675b8bc3037b1ca40bf9c2718c",
   "metadata": {
     "map_version": "3.3",
     "artifact_state": "FROZEN",
     "reviewed_on": "2026-12-20",
     "review_base_commit": "bebef72196aba3c8572bb7a75d2ec5b624ec3f83",
     "publication_commit": "c1c1575",
-    "publication_commit_scope": "Map v2 publication commit; separate from the frozen tournament publication commit",
     "revision_commit": "25d5f34",
-    "revision_commit_scope": "Map v3 revision commit; this v3.3 closure is a later change, not content published at that commit",
     "source_commit": "1658c2560591c4a494167ea60c0ef29de97c8809",
-    "source_commit_scope": "Exact published v3.2 source on archive/pre-hardening; the v3.3 addition is not contained in that source",
+    "commit_scope": "c1c1575 published map v2, 25d5f34 published map v3, and 209d537 published the frozen tournament; 1658c25 is the v3.2 source on archive/pre-hardening, where the v3.3 addition is not contained.",
     "content_pin": "data/regulator_map_v3_3.json",
     "frozen_tournament_publication_commit": "209d537",
     "supersedes_manifest": "data/regulator_map_v3_2.json",

@@ -4,11 +4,9 @@ artifact_state: "FROZEN"
 reviewed_on: "2026-12-20"
 review_base_commit: "bebef72196aba3c8572bb7a75d2ec5b624ec3f83"
 publication_commit: "c1c1575"
-publication_commit_scope: "Map v2 publication commit; separate from the frozen tournament publication commit"
 revision_commit: "25d5f34"
-revision_commit_scope: "Map v3 revision commit; this v3.3 closure is a later change, not content published at that commit"
 source_commit: "1658c2560591c4a494167ea60c0ef29de97c8809"
-source_commit_scope: "Exact published v3.2 source on archive/pre-hardening; the v3.3 addition is not contained in that source"
+commit_scope: "c1c1575 published map v2, 25d5f34 published map v3, and 209d537 published the frozen tournament; 1658c25 is the v3.2 source on archive/pre-hardening, where the v3.3 addition is not contained."
 content_pin: "data/regulator_map_v3_3.json"
 frozen_tournament_publication_commit: "209d537"
 supersedes_manifest: "data/regulator_map_v3_2.json"
@@ -20,17 +18,19 @@ consolidation_status: "Later amendments and corrigenda are not reflected; their 
 
 # Article 12, Article 19 and Article 26(6) evidence map
 
-This map addresses logging evidence, not a conformity assessment, and the prototype signs synthetic decision records and pins snapshots for local re-derivation.
-It has no production lifecycle collector, biometric subsystem or retention
-service. PARTIAL means that a field can support a review, not that an obligation is satisfied, while NOT_IMPLEMENTED marks required evidence absent from this artifact.
-FROZEN here means hash-pinned by `data/regulator_map_v3_3.json`, not membership
-of the 86-file frozen evidence set.
+The prototype signs synthetic decision records and pins snapshots for local
+re-derivation, but has no production lifecycle collector, biometric subsystem or
+retention service. This map records the logging evidence it could supply; it is
+not a conformity assessment.
+
+PARTIAL marks fields that could support review, while NOT_IMPLEMENTED marks
+missing evidence. No row is claimed satisfied. The map is pinned independently
+of the 86-file tournament evidence set.
 
 ## Scope and source status
 
 The pinned legal text is the Commission service rendering, corroborated by an
-independent reproduction. EUR-Lex returned HTTP 202 without legal text, and no authentic OJ copy was fetched. Paragraph hashes establish the identity of those reproductions, not official authenticity
-or current consolidation.
+independent reproduction. EUR-Lex returned HTTP 202 without legal text, and no authentic OJ copy was fetched. Paragraph hashes identify the fetched reproductions. Official authenticity and current consolidation remain unverified.
 
 Article 12(1) concerns automatic logging over the lifetime of a **high-risk** AI
 system, and Article 12(2)(a-c) identifies the purposes those logging capabilities must support. Article 12(3)(a-d) adds specific minimum fields only for the systems
@@ -61,15 +61,15 @@ second subparagraph does so for relevant financial-institution deployers.
 
 ### Active involvement and distance are separate evidence
 
-Article 3(41)'s **without active involvement** condition concerns how a person
-participates in the identification, not where the server runs. **Typically at a
+Article 3(41)'s **without active involvement** condition assesses the person's
+participation in identification independently of the server's location. **Typically at a
 distance** describes the usual context, without an absolute distance threshold.
 'Typically' qualifies distance only, not active involvement.
 The proposed review records both facts and their assessment evidence. Unknown or
 missing evidence for either blocks an assessed classification, although a known near
 distance alone does not exclude remote identification. Article 3(35)'s identification
 purpose and Article 3(36)'s one-to-one, sole-purpose verification exclusion must
-also be assessed. These examples screen the described event. They do not assess every use of a mixed-purpose deployment, and Article 6 status and the legality of biometric use remain unassessed.
+also be assessed. The examples screen only the described event. Other uses of a mixed-purpose deployment, Article 6 status and the legality of biometric use remain unassessed.
 
 | Example | Active involvement | Distance context | Proposed assessment of the described use |
 | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ also be assessed. These examples screen the described event. They do not assess 
 | Actively used phone unlock, solely confirming a claimed identity | Present | Near | One-to-one sole-purpose verification; excluded from Annex III 1(a), not an exemption from every AI Act route |
 
 The offline `harness/biometric_contract.py` checks the proposed evidence structure
-and these screening rules. It does not decide a deployment's legal classification.
+and these screening rules.
 
 Reference intended-purpose assumption: a synthetic host executes autonomous
 requests and retains decision evidence for later audit without performing biometric identification, which supports structural field mapping only. The actual
@@ -87,8 +87,8 @@ provider-declared intended purpose, context and conditions of use under Article
 deployment-specific traceability and purpose assessment.
 
 F15 (Article 12 structure), F16 (Article 19 retention) and F27 (Article 6/Annex
-III scope) are CONFIRMED_2PLUS in VERIFY.md. This denotes corroborated published
-legal text, not two empirical studies. The Commission and independent FLI
+III scope) are CONFIRMED_2PLUS in VERIFY.md. The confirmations concern published
+legal text. The Commission and independent FLI
 reproductions were fetched and pinned in data/sources/index.json. Article 12
 normative paragraphs are at lines 408-417 of
 `data/sources/ai_act_service.readable.txt`; Article 19 paragraphs are at lines
@@ -108,8 +108,8 @@ F28-F30 corroborate these additional clauses with the separately fetched
 independent reproduction. F31 concerns citation/date metadata only: the act is
 dated 13 June 2024 and published in OJ L, 2024/1689 on 12 July 2024. That act
 date is not a claim about the Parliament or Council voting dates.
-The FLI publication page and independent encyclopedia corroborate the metadata,
-not legal authenticity. The fetched Commission policy page and independent
+The FLI publication page and independent encyclopedia corroborate the metadata.
+The fetched Commission policy page and independent
 metadata also identify later amending legislation (F32). Later amendments and
 corrigenda are not reflected here. Their effect on the mapped clauses has not been verified. This is a selected baseline evidence map, not consolidated
 current law.
@@ -122,9 +122,8 @@ on `archive/pre-hardening`. `source_commit` locates the published v3.2 source
 `1658c25` on the archive branch.
 This v3.3 closure retains `data/regulator_map_v3_2.json` as its historical predecessor
 and pins its own SHA-256 and Git blob identifier in `data/regulator_map_v3_3.json`.
-The blob identifier resolves the exact map bytes without claiming a file contains
-its own future commit hash. Neither commit metadata nor a text hash establishes
-legal authenticity or a runtime.
+The blob identifies the exact map bytes, while legal authenticity and runtime
+provenance require separate evidence.
 
 ## Field mapping
 
@@ -145,9 +144,9 @@ legal authenticity or a runtime.
 All `action_detail.biometric.*` paths above are proposed downstream evidence
 fields, not fields emitted by this repository. No biometric data or identities
 are included in the synthetic fixtures. The generic execution record's
-`principal` identifies a caller, not automatically the natural persons required
-by Article 12(3)(d). Re-deriving the decision does not create missing use periods,
-reference databases, matched inputs or retention evidence.
+`principal` supplies caller identity; verifier identity under Article 12(3)(d)
+requires separate evidence. Decision re-derivation leaves the gaps in use periods,
+reference databases, matched inputs and retention evidence unresolved.
 
 ## Proposed downstream field contract (not implemented)
 
@@ -184,8 +183,8 @@ Opaque person URIs alone prove no distinctness. A resolver's signed assertion mu
 expired assertions, a different use/ref set and two aliases carrying the same
 subject token. Distinct tokens are an attestation, not independent proof of
 identity: a dishonest resolver can invent them. Qualification, independent
-verification and lawful identity processing remain additional evidence, not
-properties established by the signature or this prototype.
+verification and lawful identity processing require evidence beyond this
+prototype's signature.
 
 Article 14(5)'s two-person requirement does not apply to the specified law
 enforcement, migration, border control or asylum uses **where Union or national
